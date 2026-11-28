@@ -253,8 +253,8 @@
         "related": "Explore the related workflow",
         "cases": [
           [
-            "Investment research",
-            "Citing the right passage in a research report"
+            "Financial Research",
+            "Trace every Q&A answer to the right issue and passage"
           ],
           [
             "Document processing",
@@ -277,18 +277,18 @@
               "Find passage",
               "Cite answer"
             ],
-            "publication": "Industry weekly",
-            "supply": "Supply",
-            "supplyText": "Deliveries steadied.",
-            "demand": "Demand",
-            "demandText": "Orders picked up.",
-            "query": "How did orders change?",
+            "publication": "Fixed Income Weekly",
+            "supply": "Funding",
+            "supplyText": "DR007 fell; funding eased.",
+            "demand": "Credit spreads",
+            "demandText": "City-investment spreads tightened.",
+            "query": "Did city-investment spreads tighten this week?",
             "source": "Source",
-            "question": "How can a researcher check which report and passage an answer came from?",
+            "question": "How does the analyst know which issue and which dimension a cited passage comes from?",
             "captions": [
-              "Read the columns as separate sections of the same report.",
-              "Retrieve the matching passage together with its section heading.",
-              "Keep the citation with the answer so a reader can check it."
+              "Separate the funding and credit-spread sections on a single research page.",
+              "When retrieving, keep the issue number and page of each relevant passage.",
+              "Show the source alongside the answer so the analyst can return to the original text."
             ]
           },
           "scan": {
@@ -298,20 +298,20 @@
               "Read table"
             ],
             "headers": [
-              "Item",
-              "Unit",
-              "Qty"
+              "Bond code",
+              "Rating",
+              "Weight"
             ],
             "rows": [
               [
-                "Sample A",
-                "piece",
-                "8"
+                "24-JIANGSU-MTN001",
+                "AA+",
+                "8.3%"
               ],
               [
-                "Sample B",
-                "box",
-                "3"
+                "23-SHANGHAI-SCP002",
+                "AAA",
+                "12.1%"
               ]
             ],
             "question": "How do you tell which heading a number belongs to after a table has been scanned?",
@@ -327,8 +327,8 @@
               "Match",
               "Trace issue"
             ],
-            "idA": "Order A",
-            "idB": "Order B",
+            "idA": "Order BUY-240318",
+            "idB": "Order BUY-240321",
             "posted": "Recorded",
             "matched": "Receipt matched",
             "missing": "Receipt missing",
@@ -373,12 +373,12 @@
           "delivery": "Project delivery notes",
           "report": {
             "short": "Research citations",
-            "task": "Check the claim that orders recovered",
-            "lead": "The same news appears in a weekly report and a later digest. A researcher needs a passage that supports the claim as of a specific date.",
-            "decision": "Retrieval identifies candidate passages. Dates and source quality inform their order. Retaining page references and layout positions lets a reviewer check whether a passage describes supply or demand.",
+            "task": "Verify the 'spread tightening' citation",
+            "lead": "The 'city-investment spreads tightening' conclusion appears in both the primary weekly and a second-hand digest. The analyst must confirm which issue and page supports the call as of the cutoff date.",
+            "decision": "Retrieval first finds candidate passages, then ranks by publication date and source type. Passages retain issue number and page so the reviewer can return to the original text and check whether it covers funding or credit spreads.",
             "navShort": "Sources",
-            "check": "Run the same question at the two different reporting dates. Verify that the evidence was public by each cutoff and follow the page reference to the passage. Measure retrieval and latency separately.",
-            "review": "Keep the sources available to the researcher when only secondary coverage is available, or when reports disagree. A later summary adds no new survey evidence."
+            "check": "Run the same query constrained to each of the two weekly publication dates. Verify that the cited evidence was publicly available before the cutoff; trace back to the original passage by issue and page. Record recall count and response latency separately.",
+            "review": "If only a digest paraphrase is found, or different reports disagree on the spread direction for the same period, preserve both sources for the analyst to compare — do not treat a second-hand summary as a new primary finding."
           },
           "scan": {
             "short": "Scanned tables",
@@ -416,7 +416,7 @@
         "labs": {
           "report": {
             "brief": "Set the cutoff date, then check the source, passage and page.",
-            "question": "How were orders trending as of the cutoff?",
+            "question": "As of the selected date, how have city-investment spreads moved?",
             "materials": "Candidate documents",
             "sortLabel": "Order candidates by",
             "sortOptions": {
@@ -425,51 +425,51 @@
             },
             "periodLabel": "Answer as of",
             "periodOptions": {
-              "early": "March 8",
-              "late": "March 15"
+              "early": "Mar 8",
+              "late": "Mar 15"
             },
-            "criteria": "Use material published by the cutoff. Prefer the latest first-hand interviews and cite a passage about orders.",
+            "criteria": "The source must be published on or before the cutoff. Prefer the latest primary weekly; cite the paragraph directly addressing credit spreads.",
             "candidate": "Proposed citation",
             "check": "Check this citation",
             "pickPassage": "Choose a passage to cite",
             "docs": {
               "earlier": {
-                "title": "Manufacturing weekly · Earlier issue",
-                "date": "March 6",
-                "kind": "First-hand interviews",
+                "title": "Fixed Income Weekly · Issue 9",
+                "date": "Mar 6",
+                "kind": "Primary research",
                 "supply": {
-                  "ref": "p. 3 · Supply",
-                  "text": "Logistics delays continued to disrupt delivery of some materials."
+                  "ref": "p.3 · Funding",
+                  "text": "Interbank funding tightened; DR007 weekly average rose to 2.08%, up 12bp week-on-week. Institutions cut leverage amid caution."
                 },
                 "demand": {
-                  "ref": "p. 4 · Demand",
-                  "text": "Interviewed factories reported flat new orders compared with the previous week, with no clear recovery."
+                  "ref": "p.4 · Credit spreads",
+                  "text": "Surveyed institutions report AAA city-investment bond spreads widened ~8bp this week; secondary market turnover light, buy-side in wait-and-see mode."
                 }
               },
               "latest": {
-                "title": "Manufacturing weekly · Later issue",
-                "date": "March 13",
-                "kind": "First-hand interviews",
+                "title": "Fixed Income Weekly · Issue 10",
+                "date": "Mar 13",
+                "kind": "Primary research",
                 "supply": {
-                  "ref": "p. 2 · Supply",
-                  "text": "Key materials arrived more reliably, shortening the wait for production."
+                  "ref": "p.2 · Funding",
+                  "text": "PBOC injected net CNY 320bn this week; funding eased materially, DR007 fell to 1.91%. Institutions' appetite for leverage recovering."
                 },
                 "demand": {
-                  "ref": "p. 5 · Demand",
-                  "text": "Interviewed factories reported a recovery in new orders, driven mainly by repeat purchases."
+                  "ref": "p.5 · Credit spreads",
+                  "text": "Multiple institutions note AAA city-investment spreads tightened ~12bp this week; buy-side clearly re-entering, turnover up week-on-week."
                 }
               },
               "digest": {
-                "title": "Market observer · Weekly digest",
-                "date": "March 15",
-                "kind": "Secondary summary",
+                "title": "Bond Market Observer · Weekly Digest",
+                "date": "Mar 15",
+                "kind": "Secondary digest",
                 "supply": {
-                  "ref": "p. 1 · Summary",
-                  "text": "The digest quotes the March 6 weekly on delays in material deliveries."
+                  "ref": "p.1 · Funding summary",
+                  "text": "Digest paraphrases Issue 9: funding tight, DR007 at 2.08% — not updated to reflect the latest easing."
                 },
                 "demand": {
-                  "ref": "p. 2 · Summary",
-                  "text": "The digest quotes the flat orders reported in the March 6 interviews. It contains no new survey."
+                  "ref": "p.2 · Credit summary",
+                  "text": "Digest cites Issue 9 view that city-investment spreads widened ~8bp; does not incorporate Issue 10 findings of spread tightening."
                 }
               }
             },
@@ -499,7 +499,7 @@
           "scan": {
             "brief": "In this fictional materials slip, the vertical rule is missing and the unit on the second row sits farther right. Move the column boundary, inspect both rows, then check the output.",
             "sourceTitle": "Source positions",
-            "sheet": "Materials slip · Scan fragment",
+            "sheet": "Portfolio detail · Scan fragment",
             "boundary": "Unit–quantity boundary",
             "hint": "Tokens left of the rule belong to the unit column. Tokens to its right belong to quantity. Use the slider or the arrow keys.",
             "output": "Current reconstruction",
@@ -548,18 +548,18 @@
           },
           "tools": {
             "brief": "Count the pieces on slip IN-07 and inspect the inputs, outputs and validation for each run.",
-            "sourceTitle": "Warehouse receipt",
+            "sourceTitle": "Research holding detail",
             "pageLabel": "Document page",
             "pages": {
               "1": "Page 1 · Instructions",
               "2": "Page 2 · Items received"
             },
-            "sheetCaption": "Receiving log",
+            "sheetCaption": "Bond investment log",
             "fields": {
-              "batch": "Batch",
-              "pieces": "Pieces received"
+              "batch": "Bond type",
+              "pieces": "Face value (10k)"
             },
-            "cover": "Use one row per batch. Count each item in pieces. The receiving log is on page 2.",
+            "cover": "Instructions: one row per bond, record face value in CNY 10k. See page 2 for detailed holdings.",
             "modeLabel": "Table extraction rule",
             "modes": {
               "keep": "Keep all detected columns",
