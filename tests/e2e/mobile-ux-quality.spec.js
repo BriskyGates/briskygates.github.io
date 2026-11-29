@@ -241,8 +241,8 @@ test.describe('Mobile UX Quality Matrix (320 / 375 / 390 x 6 languages)', () => 
                             { selector: '.mobile-bottom-nav .mobile-nav-item', requireWidth: true },
                             { selector: 'a.delivery-entry', requireWidth: true },
                             { selector: '.studio-feature-cta', requireWidth: true },
+                            { selector: '.studio-feature-site', requireWidth: true },
                             { selector: '.studio-feature-tabs button', requireWidth: true },
-                            { selector: '.work-try', requireWidth: true },
                             { selector: '.work-link', requireWidth: true },
                             { selector: '.casebook-index a', requireWidth: true },
                             { selector: '.casebook article:not([hidden]) .case-jumps button', requireWidth: true },
@@ -537,12 +537,12 @@ test.describe('Mobile Product Viewer Bottom Sheet Ergonomics & Gestures', () => 
                 await page.goto(`/?lang=${lang}`);
                 await waitForAppReady(page);
 
-                const card = page.locator('#card-glide');
-                await card.evaluate(el => el.scrollIntoView({ block: 'center', behavior: 'instant' }));
+                const launcher = page.locator('#launch-glide');
+                await page.evaluate(() => window.scrollTo({ top: 120, behavior: 'instant' }));
                 const originY = await page.evaluate(() => window.scrollY);
                 expect(originY).toBeGreaterThan(50);
 
-                await card.click();
+                await launcher.click();
                 const viewer = page.locator('dialog#project-viewer:modal');
                 await expect(viewer).toBeVisible();
 

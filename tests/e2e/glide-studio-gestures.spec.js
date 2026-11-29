@@ -142,10 +142,13 @@ for (const [width, height, project] of [[1440, 900, 'glide'], [375, 667, 'freigh
         test.use({ viewport: { width, height } });
         const other = project === 'glide' ? 'freight' : 'glide';
 
-        test('从作品卡试用、切换、返回和前进，保持原卡片位置', async ({ page }) => {
+        test('从产品舞台试用、切换、返回和前进，保持原入口位置', async ({ page }) => {
             const entryUrl = width === 1440 ? '/#showcase' : '/#work';
             await page.goto(entryUrl);
-            const source = page.locator(`#card-${project}`);
+            if (project === 'freight') {
+                await page.locator('#feature-tab-freight').click();
+            }
+            const source = page.locator(`#launch-${project}`);
             await expect(source).toHaveAttribute('aria-haspopup', 'dialog');
             await source.evaluate(el => el.scrollIntoView({ block: 'center', behavior: 'instant' }));
             const originY = await page.evaluate(() => window.scrollY);
@@ -168,7 +171,7 @@ for (const [width, height, project] of [[1440, 900, 'glide'], [375, 667, 'freigh
             await expect(page).toHaveURL(`/#desk-${other}`);
             await expect(viewer.locator(`#demo-${other}`)).toBeVisible();
 
-            // 两个作品共享本次打开的历史项，一次后退应回到最初的作品卡。
+            // 两个作品共享本次打开的历史项，一次后退应回到最初的作品入口。
             await waitForViewerReturn(page, () => page.goBack());
             await expect(page).toHaveURL(entryUrl);
             await expect(viewer).toHaveCount(0);
@@ -191,8 +194,8 @@ for (const [width, height, project] of [[1440, 900, 'glide'], [375, 667, 'freigh
             await expect(viewer.locator('.viewer-body')).toHaveJSProperty('scrollTop', 0);
             await close.click();
             await expect(viewer).toHaveCount(0);
-            // 首屏默认展示 Glide，搜买家的可见入口位于作品选集。
-            const shortcut = page.locator(project === 'glide' ? '#launch-glide' : '#card-freight');
+            // 关闭深链接弹窗后自动切到对应产品面板并聚焦入口按钮。
+            const shortcut = page.locator(`#launch-${project}`);
             await expect(shortcut).toBeFocused();
             await expect(shortcut).toBeInViewport();
             await page.keyboard.press('Enter');

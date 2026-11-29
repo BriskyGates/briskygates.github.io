@@ -18,16 +18,19 @@ test.describe('自研上线软件小栏位展示与跳转链接测试', () => {
         const productTiles = page.locator('.bento-product-tile');
         await expect(productTiles).toHaveCount(2);
 
-        // 验证 Glide
+        // 验证 Glide（默认展开）
         const glideTile = productTiles.nth(0);
+        await expect(glideTile).toBeVisible();
         await expect(glideTile.locator('.bento-product-name')).toHaveText('Glide');
         const glideLink = glideTile.locator('a.bento-product-link');
         await expect(glideLink).toHaveAttribute('href', 'https://www.glide-ai.fun/');
         await expect(glideLink).toHaveAttribute('target', '_blank');
         await expect(glideLink).toHaveAttribute('rel', 'noopener noreferrer');
 
-        // 验证 CrossLeads 搜买家
+        // 切换到 CrossLeads 搜买家并验证
+        await page.locator('#feature-tab-freight').click();
         const crossleadsTile = productTiles.nth(1);
+        await expect(crossleadsTile).toBeVisible();
         await expect(crossleadsTile.locator('.bento-product-name')).toContainText('搜买家');
         const crossleadsLink = crossleadsTile.locator('a.bento-product-link');
         await expect(crossleadsLink).toHaveAttribute('href', 'https://app.soumaijia.cn/');
@@ -43,9 +46,10 @@ test.describe('自研上线软件小栏位展示与跳转链接测试', () => {
         await expect(productTiles).toHaveCount(2);
 
         const glideTile = productTiles.nth(0);
-        await expect(glideTile.locator('.bento-product-subtitle')).toContainText(/Gestures|Copilot/i);
+        await expect(glideTile.locator('.bento-product-subtitle')).toContainText(/gesture|windows/i);
 
+        await page.locator('#feature-tab-freight').click();
         const crossleadsTile = productTiles.nth(1);
-        await expect(crossleadsTile.locator('.bento-product-subtitle')).toContainText(/Global Trade|Lead Generation/i);
+        await expect(crossleadsTile.locator('.bento-product-subtitle')).toContainText(/buyers|trade data/i);
     });
 });
