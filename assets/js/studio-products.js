@@ -37,41 +37,63 @@
     </div>`;
   }
 
-  function renderCard(item, copy) {
+  function renderFeaturePanel(item, index, featureCopy, demoCopy) {
     const art = Object.hasOwn(artworks, item.id) && artworks[item.id];
     const url = html(externalLink(item.url));
-    if (!art || !copy) {
-      return `<article class="work-card bento-product-tile"><h3 class="bento-product-name">${html(item.name)}</h3><h4 class="bento-product-subtitle">${html(item.title)}</h4><p class="work-summary">${html(item.description)}</p><a class="work-link bento-product-link" href="${url}" target="_blank" rel="noopener noreferrer">${html(item.cta || copy?.home || item.name)}</a></article>`;
+    if (!art || !demoCopy) {
+      return `<article class="work-card bento-product-tile"><h3 class="bento-product-name">${html(item.name)}</h3><h4 class="bento-product-subtitle">${html(item.title)}</h4><p class="work-summary">${html(item.description)}</p><a class="work-link bento-product-link" href="${url}" target="_blank" rel="noopener noreferrer">${html(item.cta || demoCopy?.home || item.name)}</a></article>`;
     }
     const key = art.key;
-    const alias = copy[key + 'Alias'];
+    const story = featureCopy?.[key] || {};
+    const alias = demoCopy[key + 'Alias'];
     const productName = String(item.name ?? '');
     const brand = alias && productName.endsWith(' ' + alias)
       ? productName.slice(0, -alias.length).trimEnd()
       : productName.replace(/\s+\([^()]*\)$/, '');
     const name = `<span${key === 'glide' ? ' class="bento-product-name"' : ''} lang="en">${html(brand)}</span>`;
     const aliasMarkup = alias ? ` <span class="work-brand-zh">${html(alias)}</span>` : '';
-    const cardTitle = key === 'glide' ? 'work-glide' : 'work-crossleads';
-    return `<article class="work-card bento-product-tile" data-work="${key}" data-platform="${html(item.platform)}" aria-labelledby="${cardTitle}">
-      <a id="card-${key}" class="work-entry" data-open="${key}" href="${url}" aria-label="${html(item.name + ' · ' + copy[key + 'Try'])}">
-        <div class="work-poster work-poster--${key}">
-          <div class="work-brand-line"><img class="work-mark" src="${images}${art.mark}" alt="" width="48" height="48">
-            <h3 class="work-brand${key === 'freight' ? ' bento-product-name' : ''}" id="${cardTitle}">${name}${aliasMarkup}</h3>${key === 'freight' ? `<small class="freight-shot-disclaimer">${html(copy.fictional)}</small>` : ''}
-          </div>
-          ${renderProductScene(key, copy)}
+    const headline = story.title || item.title;
+    const actionLabel = story.action || demoCopy[key + 'Try'];
+    const disclaimer = key === 'freight' ? `<small class="freight-shot-disclaimer">${html(demoCopy.fictional)}</small>` : '';
+
+    return `<article class="studio-feature-panel studio-feature-panel--${key} bento-product-tile" id="feature-panel-${key}" data-feature-panel="${key}" data-work="${key}" data-platform="${html(item.platform)}" data-intro="${html(item.title)}" role="tabpanel" aria-labelledby="feature-tab-${key}"${index === 0 ? '' : ' hidden'}>
+      <div class="studio-feature-copy">
+        <div class="studio-feature-brand">
+          <img class="work-mark" src="${images}${art.mark}" alt="" width="40" height="40">
+          <p class="studio-feature-product work-brand${key === 'freight' ? ' bento-product-name' : ''}">${name}${aliasMarkup}</p>
+          <span class="studio-feature-platform">${html(item.platform)}</span>
         </div>
-        <div class="work-copy"><h4 class="bento-product-subtitle">${html(item.title)}</h4><span class="work-try">${html(copy[key + 'Try'])}</span></div>
-      </a>
-      <p class="work-summary">${html(item.description)}</p>
-      <a class="work-link bento-product-link" href="${url}" target="_blank" rel="noopener noreferrer" aria-label="${html(item.cta || copy.home)}">${html(copy.home)}</a>
+        <h2>${html(headline)}</h2>
+        <p class="studio-feature-summary bento-product-subtitle">${html(item.description)}</p>
+        <div class="studio-feature-actions">
+          <a id="launch-${key}" class="studio-feature-cta" href="${url}" data-studio-demo="${key}" data-open="${key}">${html(actionLabel)}</a>
+          <a class="studio-feature-site work-link bento-product-link" href="${url}" target="_blank" rel="noopener noreferrer" aria-label="${html(item.cta || demoCopy.home)}"><span>${html(demoCopy.home)}</span><span class="studio-feature-site-arrow" aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <div class="studio-feature-visual studio-feature-visual--${key}">
+        ${disclaimer}
+        ${renderProductScene(key, demoCopy)}
+      </div>
     </article>`;
   }
 
   function renderStudioProducts(config, lang = 'zh') {
     const projects = config?.projects;
     if (!projects?.items?.length) return '';
-    const copy = config.ui?.studio?.productDemo;
-    return `<div class="studio-products"><h2 id="work-title">${html(projects.title)}</h2><div class="work-grid">${projects.items.map(item => renderCard(item, copy)).join('\n')}</div></div>` + (copy ? renderViewer(copy) : '');
+    const featureCopy = config.ui?.studio?.feature;
+    const demoCopy = config.ui?.studio?.productDemo;
+    const featuredItems = projects.items.filter(item => Object.hasOwn(artworks, item.id));
+    if (!featuredItems.length || !demoCopy) return '';
+    const tabLabels = { glide: 'Glide', freight: 'CrossLeads' };
+    const tabs = featuredItems.map((item, i) => {
+      const key = artworks[item.id].key;
+      return `<button type="button" role="tab" id="feature-tab-${key}" aria-controls="feature-panel-${key}" aria-selected="${i === 0}" tabindex="${i === 0 ? '0' : '-1'}" data-feature-select="${key}">${tabLabels[key] || html(item.name)}</button>`;
+    }).join('');
+    const panels = featuredItems.map((item, i) => renderFeaturePanel(item, i, featureCopy, demoCopy)).join('');
+    return `<div class="studio-feature-stage" aria-label="${html(projects.title)}">
+      <div class="studio-feature-frame">${panels}</div>
+      <div class="studio-feature-tabs" role="tablist" aria-label="${html(featureCopy?.choose || projects.title)}">${tabs}</div>
+    </div>` + renderViewer(demoCopy);
   }
 
   function renderViewer(messages) {
@@ -618,7 +640,7 @@
       title.textContent = displayName;
       viewer.querySelector('.viewer-platform').textContent = card.dataset.platform;
       viewer.querySelector('.viewer-icon').src = card.querySelector('.work-mark').src;
-      viewer.querySelector('.viewer-intro').textContent = card.querySelector('h4').textContent;
+      viewer.querySelector('.viewer-intro').textContent = card.dataset.intro || card.querySelector('.bento-product-subtitle')?.textContent || '';
       detail.open = false;
       detail.querySelector('p').textContent = panel.dataset.info;
       site.href = card.querySelector('.work-link').href;
@@ -640,6 +662,11 @@
       body.scrollTop = 0;
     }
 
+    function activateFeatureTab(name) {
+      const tab = document.getElementById('feature-tab-' + name);
+      if (tab && tab.getAttribute('aria-selected') !== 'true') tab.click();
+    }
+
     function hideProject() {
       if (!viewer.open || viewer.dataset.phase === 'closing') return;
       stopGesture();
@@ -658,6 +685,9 @@
         function restoreSource() {
           if (signal.aborted || viewer.open || location.href !== source.base) return;
           let el = document.getElementById(source.id);
+          if (el && !el.getClientRects().length && source.id.startsWith('launch-')) {
+            activateFeatureTab(source.id.slice('launch-'.length));
+          }
           if (!el?.getClientRects().length) el = document.getElementById(source.id.replace(/^launch-/, 'card-'));
           if (!el) return;
           el.focus({ preventScroll: true });
@@ -678,8 +708,7 @@
       if (!name) { hideProject(); return; }
       if (history.state?.studioViewer) origin = history.state.studioViewer;
       else if (!viewer.open) {
-        const shortcut = document.getElementById('launch-' + name);
-        const launcher = shortcut?.getClientRects().length ? shortcut : cards.get(name).querySelector('.work-entry');
+        const launcher = document.getElementById('launch-' + name) || cards.get(name)?.querySelector('a[data-open]');
         origin = { id: launcher.id, y: win.scrollY, base: location.href.split('#')[0], direct: true };
       }
       showProject(name);

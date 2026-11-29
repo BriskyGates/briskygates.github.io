@@ -17,27 +17,11 @@
         if (!copy) {
             return `<section id="home" class="studio-feature"><div class="studio-feature-intro"><p>${escape(config.profile?.name)}</p><h1 class="hero-title">${escape(config.profile?.heroTitle)}</h1></div></section>`;
         }
-        const tabs = products.map(({ key, label }, i) => `
-            <button type="button" role="tab" id="feature-tab-${key}" aria-controls="feature-panel-${key}" aria-selected="${i === 0}" tabindex="${i === 0 ? '0' : '-1'}" data-feature-select="${key}">${label}</button>`).join('');
-        const panels = products.map((product, i) => {
-            const story = copy[product.key];
-            const url = config.projects.items.find(item => item.id === product.id)?.url || '#case-studies';
-            return `<div class="studio-feature-panel studio-feature-panel--${product.key}" id="feature-panel-${product.key}" data-feature-panel="${product.key}" role="tabpanel" aria-labelledby="feature-tab-${product.key}" ${i === 0 ? '' : 'hidden'}>
-                <img class="studio-feature-photo" src="${product.image}" width="1440" height="810" ${i === 0 ? 'fetchpriority="high"' : 'loading="lazy"'} alt="${escape(story.alt)}">
-                <div class="studio-feature-copy">
-                    <p class="studio-feature-product">${escape(story.name)}</p>
-                    <h2>${escape(story.title)}</h2>
-                    <a id="launch-${product.key}" class="studio-feature-cta" href="${escape(url)}" data-studio-demo="${product.key}" data-open="${product.key}">${escape(story.action)}</a>
-                </div>
-            </div>`;
-        }).join('');
         const story = config.ui.studio.deliveryStory;
         const entry = story ? `<a class="delivery-entry" href="#glide-delivery">${escape(story.entryLabel)}</a>` : '';
         return `<section id="home" class="studio-feature" aria-labelledby="studio-main-title">
             <div class="studio-feature-intro"><div class="studio-byline"><p>${escape(copy.author)}</p>${entry}</div>
             <h1 class="hero-title" id="studio-main-title">${escape(config.profile?.heroTitle)}</h1></div>
-            <div class="studio-feature-tabs" role="tablist" aria-label="${escape(copy.choose)}">${tabs}</div>
-            <div class="studio-feature-frame">${panels}</div>
         </section>`;
     }
 
@@ -86,7 +70,8 @@
 
     function mountStudioHome(root) {
         function change(tab) {
-            const section = tab.closest('.studio-feature');
+            const section = tab.closest('.studio-feature-stage, .studio-feature');
+            if (!section) return;
             for (const option of section.querySelectorAll('[data-feature-select]')) {
                 const active = option === tab;
                 option.setAttribute('aria-selected', String(active));
@@ -123,7 +108,7 @@
                 return;
             }
             const frame = event.target.closest('.studio-feature-frame');
-            const section = frame?.closest('.studio-feature');
+            const section = frame?.closest('.studio-feature-stage, .studio-feature');
             if (!frame || !section || !root.contains(section)) {
                 swipeState = null;
                 return;
