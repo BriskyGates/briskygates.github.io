@@ -151,13 +151,14 @@
         "entryLabel": "Read how I shipped the Glide fix",
         "feedbackLabel": "User feedback on V2EX",
         "servicesLabel": "View all ways to work together",
-        "checksumLabel": "Installer checksum record"
+        "checksumLabel": "Installer checksum record",
+        "evolutionNote": "Evolved through v1.1.45: building on this wobble-safe state machine, Glide now packs 21 window snap layouts, Option-drag & nearest-corner resize from anywhere, independent wheel inversion with 120Hz smooth scrolling, 7-dimension Game Mode, and Glide Input Lab inside 25–50 MB of native RAM."
       },
       "workstation": "At my workbench",
       "imageAlt": "A vintage computer with a pixel-art border collie on its green screen.",
       "navigation": "Section navigation",
       "libraryTitle": "Studio handbook",
-      "libraryIntro": "I’m Abu. I run Abu Studio as a one-person company (OPC) in Shanghai. I develop Glide and CrossLeads and build tools for businesses to search financial reports, extract tables from PDFs and reconcile accounts.",
+      "libraryIntro": "I’m Abu. I run Abu Studio as a one-person company (OPC) in Shanghai, building Glide for macOS and CrossLeads for global B2B trade alongside production engines for financial report search, PDF extraction, and reconciliation.",
       "flowLabel": "Workflows",
       "homeLabel": "Back to home",
       "skipLabel": "Skip to content",
@@ -168,13 +169,27 @@
           "name": "Glide",
           "title": "One gesture. Windows in place.",
           "action": "Try a window gesture",
-          "alt": "A hand glides a white mouse across a deep blue desk."
+          "alt": "A hand glides a white mouse across a deep blue desk.",
+          "pills": [
+            "8-Way Gestures",
+            "21 Snaps + Option Drag",
+            "120Hz Wheel Inversion",
+            "25 MB Native · Free Core"
+          ],
+          "meta": "Native Swift 6 4-in-1 · Zero Screen Recording switcher · Input Lab"
         },
         "freight": {
           "name": "CrossLeads",
           "title": "Find your next buyer in shipping records.",
           "action": "Try a buyer search",
-          "alt": "A loaded container ship crosses open water in the evening light."
+          "alt": "A loaded container ship crosses open water in the evening light.",
+          "pills": [
+            "Customs & Public Trade Data",
+            "Verified Buyer Matching",
+            "Decision-Maker Discovery",
+            "Multilingual Outreach & Replies"
+          ],
+          "meta": "Closed-loop B2B workflow from shipment records to prospect pool & reply follow-up"
         }
       },
       "productDemo": {
@@ -190,13 +205,16 @@
         "freightTry": "Find a buyer",
         "glideAlias": "",
         "freightAlias": "",
-        "glideAlt": "An upward stroke turns left and snaps the window to the left half of the desktop.",
-        "freightAlt": "A fictional e-bike shipment matches a buyer in the Netherlands.",
+        "glideAlt": "An upward stroke turns left and snaps the window to the left half of the desktop under the Glide 1.1.45 menu bar.",
+        "freightAlt": "A fictional e-bike bill of lading matches a verified buyer in the Netherlands.",
         "sampleBill": "Bill of lading",
         "sampleMatch": "Matched buyer",
         "workNote": "Work notes",
-        "glideInfo": "Glide supports mice and trackpads. Set gestures for individual apps to switch windows, snap them into place, or run shortcuts.",
-        "freightInfo": "Teams can shortlist companies, prepare outreach in multiple languages, and follow up on buyer replies with the original and translated text side by side.",
+        "glideShotBar": "Glide 1.1.45 · 25 MB",
+        "glideShotMode": "21 Snaps · 120Hz Wheel",
+        "freightShotStep": "Verified Contact · Multilingual",
+        "glideInfo": "Built natively in Swift 6 (25–50 MB RAM, < 0.1% idle CPU), Glide v1.1.45 unifies 8-way mouse & trackpad gestures, independent external wheel inversion with 120Hz smooth scrolling, 21 window snap layouts plus Option-drag & nearest-corner resize, driverless side buttons, 7-dimension Game Mode, and a zero-Screen-Recording Option+Tab switcher — core free forever.",
+        "freightInfo": "CrossLeads turns customs bills of lading and public commercial data into qualified B2B pipeline: match active buyers by product category, verify company profiles and key decision-makers into a shared prospect pool, and follow up with multilingual outreach and side-by-side translated replies.",
         "glideDemo": "Glide gesture demo",
         "board": "Gesture pad",
         "reset": "Reset",
@@ -953,7 +971,7 @@
   },
   "projects": {
     "title": "Independent software",
-    "subtitle": "Software from my studio, available to use today.",
+    "subtitle": "Native macOS workspace control and global B2B buyer intelligence, live from my studio.",
     "status": "production",
     "items": [
       {
@@ -963,16 +981,17 @@
         "accent": "#6366f1",
         "url": "https://www.glide-ai.fun/",
         "repo": "wgestures_abu",
-        "platform": "macOS App",
-        "badge": "macOS Native · Live Now",
-        "title": "Window gestures for your Mac",
-        "description": "Draw a gesture to arrange your windows or circle anything on screen to search it with AI.",
+        "platform": "macOS 13+ · Swift 6",
+        "badge": "Native macOS · v1.1.45",
+        "title": "4-in-1 mouse gestures, smooth scroll & window snapping for Mac",
+        "description": "Combines 8-way mouse gestures, independent wheel inversion with 120Hz smooth scrolling, 21 layouts to snap windows plus Option-drag/resize, and a zero-Screen-Recording switcher in 25 MB RAM — core free forever.",
         "tags": [
-          "macOS Native",
-          "Swift / AppKit",
-          "Circle-to-Search",
-          "Window Snapping",
-          "Vision OCR"
+          "Native Swift 6",
+          "8-Way Mouse Gestures",
+          "21 Window Snaps",
+          "120Hz Wheel & Inversion",
+          "Option Drag & Resize",
+          "Zero-Permission Switcher"
         ],
         "cta": "Visit Glide",
         "cover": "assets/img/glide-gesture.webp"
@@ -984,16 +1003,16 @@
         "accent": "#0ea5e9",
         "url": "https://app.soumaijia.cn/",
         "repo": "freight-ai-agent",
-        "platform": "Web SaaS",
+        "platform": "Web SaaS · B2B Trade",
         "badge": "Commercial SaaS · Live",
-        "title": "Buyer search for global trade",
-        "description": "Find prospective buyers in trade data, identify the right contacts and draft a tailored first email.",
+        "title": "Match global buyers and decision-makers from customs trade data",
+        "description": "Find active overseas buyers in customs bills of lading and public trade data, verify key decision-makers into your prospect pool, and follow up with multilingual outreach and side-by-side translated replies.",
         "tags": [
-          "Global Trade SaaS",
-          "Customs Data Mining",
-          "Decision-Maker Intel",
-          "Automated Outreach",
-          "Sales Pipeline"
+          "B2B Export SaaS",
+          "Customs & Public Trade Data",
+          "Decision-Maker Discovery",
+          "Multilingual Outreach",
+          "Side-by-Side Reply Desk"
         ],
         "cta": "Open CrossLeads",
         "cover": "assets/img/crossleads-globe.webp"

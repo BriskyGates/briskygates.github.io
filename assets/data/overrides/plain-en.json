@@ -246,7 +246,8 @@
         "entryLabel": "Read how I shipped the Glide fix",
         "feedbackLabel": "User feedback on V2EX",
         "servicesLabel": "View all ways to work together",
-        "checksumLabel": "Installer checksum record"
+        "checksumLabel": "Installer checksum record",
+        "evolutionNote": "Since then, Glide has grown to v1.1.45 — adding 21 window snaps, Option-drag & resize from anywhere, and smooth 120Hz external wheel scrolling in one 25 MB native app."
       },
       "libraryIntro": "I’m Abu. I run a one-person company (OPC) in Shanghai. I make tools that help teams find the original passage in a report, read a scanned table or check the day’s accounts."
     }

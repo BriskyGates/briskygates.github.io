@@ -151,13 +151,14 @@
         "entryLabel": "读 Glide 的交付手记",
         "feedbackLabel": "V2EX 用户反馈",
         "servicesLabel": "查看全部合作方式",
-        "checksumLabel": "安装包校验记录"
+        "checksumLabel": "安装包校验记录",
+        "evolutionNote": "持续演进至 v1.1.45：在保留这套防抖状态机的基础上，新增 21 种分屏吸附、按住 Option 任意位置拖移与近角缩放、外接滚轮独立反向与 120Hz 平滑滚动、7 维游戏防误触及在线外设实验室，常驻内存仍控制在 25–50 MB。"
       },
       "workstation": "阿布的工作台",
       "imageAlt": "复古电脑的绿色屏幕上，一只像素边牧正看着你。",
       "navigation": "页面导航",
       "libraryTitle": "工作室手册",
-      "libraryIntro": "我是阿布，在上海经营一家做软件的一人公司（OPC）。我开发 Glide 和 CrossLeads 搜买家，也为企业做金融研报检索、复杂 PDF 解析和自动对账。",
+      "libraryIntro": "我是阿布，在上海经营一家做软件的一人公司（OPC）。我独立研发原生 macOS 桌面效率工具 Glide 妙划与外贸获客 SaaS CrossLeads 搜买家，也为企业交付金融研报检索、复杂 PDF 解析和自动对账系统。",
       "flowLabel": "业务流程",
       "homeLabel": "回到首页",
       "skipLabel": "跳到正文",
@@ -168,13 +169,27 @@
           "name": "Glide 妙划",
           "title": "一道手势，窗口就位。",
           "action": "试划窗口手势",
-          "alt": "一只手握着白色鼠标，在深蓝色桌面上轻划。"
+          "alt": "一只手握着白色鼠标，在深蓝色桌面上轻划。",
+          "pills": [
+            "八向手势 · 防抖右键",
+            "21 种分屏 + Option 拖移",
+            "滚轮独立反向 · 120Hz",
+            "25 MB 原生 · 核心免费"
+          ],
+          "meta": "Swift 6 原生四合一 · 零录屏权限窗口切换 · 在线外设实验室"
         },
         "freight": {
           "name": "CrossLeads 搜买家",
           "title": "从一票提单，找到下一位买家。",
           "action": "试找海外买家",
-          "alt": "夕照下，一艘满载集装箱的货轮驶过开阔的海面。"
+          "alt": "夕照下，一艘满载集装箱的货轮驶过开阔的海面。",
+          "pills": [
+            "海关提单与公开商业数据",
+            "目标采购商精准匹配",
+            "关键决策人多维核验",
+            "多语种开发信与双语跟进"
+          ],
+          "meta": "覆盖从提单检索、潜客池沉淀到开发信回复跟进的外贸获客闭环"
         }
       },
       "productDemo": {
@@ -190,13 +205,16 @@
         "freightTry": "试找买家",
         "glideAlias": "妙划",
         "freightAlias": "搜买家",
-        "glideAlt": "向上再左转的轨迹把窗口吸附到桌面左半屏。",
-        "freightAlt": "虚构例子：从电动自行车提单匹配荷兰的一家采购商。",
+        "glideAlt": "向上再左转的轨迹把窗口吸附到桌面左半屏，顶部状态栏显示 Glide 1.1.45 原生驻留。",
+        "freightAlt": "虚构例子：从电动自行车海关提单匹配荷兰采购商，并核验关键决策人信息。",
         "sampleBill": "海关提单",
         "sampleMatch": "匹配的采购商",
         "workNote": "工作笔记",
-        "glideInfo": "Glide 支持鼠标和触控板，可为不同 App 设置手势，用来切换窗口、吸附分屏或执行快捷键。",
-        "freightInfo": "团队可以整理目标企业、准备用不同语言发送的开发邮件，并对照原文和译文跟进买家回复。",
+        "glideShotBar": "Glide 1.1.45 · 25 MB",
+        "glideShotMode": "21 种分屏 · 120Hz 滚轮",
+        "freightShotStep": "决策人已核验 · 多语种跟进",
+        "glideInfo": "Glide v1.1.45 基于 Swift 6 原生开发（常驻内存约 25–50 MB，空闲 CPU < 0.1%）：把八向鼠标与触控板手势、外接滚轮独立反向与 120Hz 平滑滚动、21 种窗口吸附分屏 + 按住 Option 任意位置拖移与近角缩放、免驱侧键映射、7 维游戏防误触以及零录屏权限的 Option+Tab 窗口切换器合进同一款轻量工具；核心功能永久免费。",
+        "freightInfo": "CrossLeads 搜买家将海关提单与公开商业数据转化为可跟进的获客线索：按产品匹配真实海外采购商、补全企业画像与关键决策人联系方式、沉淀团队潜客池，并起草多语种开发信、对照原文与译文跟进买家回复。",
         "glideDemo": "Glide 妙划手势演练",
         "board": "手势画板",
         "reset": "复位",
@@ -953,7 +971,7 @@
   },
   "projects": {
     "title": "我做的产品",
-    "subtitle": "从桌面手势到外贸获客，这两款软件都可以直接体验。",
+    "subtitle": "从 Mac 原生鼠标手势与窗口效率，到外贸买家精准开发，两款自研软件均可在线体验。",
     "status": "production",
     "items": [
       {
@@ -963,18 +981,19 @@
         "accent": "#6366f1",
         "url": "https://www.glide-ai.fun/",
         "repo": "wgestures_abu",
-        "platform": "macOS App",
-        "badge": "macOS 原生 · 现已发布",
-        "title": "用手势给 Mac 窗口分屏",
-        "description": "用一道手势整理桌面窗口，或圈出屏幕上的内容，交给 AI 识别、搜索。",
+        "platform": "macOS 13+ · Swift 6",
+        "badge": "macOS 原生 · v1.1.45",
+        "title": "Mac 外接鼠标手势、平滑滚轮与窗口分屏四合一",
+        "description": "集八向鼠标手势、外接滚轮独立反向与 120Hz 平滑滚动、21 种分屏吸附 + Option 任意位置拖移缩放，以及零录屏权限窗口切换器于一体；25 MB 原生常驻，核心永久免费。",
         "tags": [
-          "macOS 原生",
-          "Swift / AppKit",
-          "画圈即搜 AI",
-          "窗口吸附分屏",
-          "Vision OCR"
+          "Swift 6 原生",
+          "八向鼠标手势",
+          "21 种分屏吸附",
+          "滚轮独立反向 · 120Hz",
+          "Option 任意拖移缩放",
+          "零录屏权限切换器"
         ],
-        "cta": "访问 Glide",
+        "cta": "访问 Glide 官网",
         "cover": "assets/img/glide-gesture.webp"
       },
       {
@@ -984,16 +1003,16 @@
         "accent": "#0ea5e9",
         "url": "https://app.soumaijia.cn/",
         "repo": "freight-ai-agent",
-        "platform": "Web SaaS",
+        "platform": "Web SaaS · 外贸获客",
         "badge": "商业 SaaS · 在线运行中",
-        "title": "找到采购过同类产品的海外买家",
-        "description": "从海关和公开商业数据里找到潜在买家、定位联系人，再起草第一封开发信。",
+        "title": "从海关提单锁定海外采购商与关键决策人",
+        "description": "结合海关提单与公开商业数据匹配采购过同类产品的海外买家，核验关键决策人信息并沉淀潜客池，再用多语种开发信与双语对照收件箱跟进回复。",
         "tags": [
-          "外贸出海 SaaS",
-          "海关商业数据挖掘",
-          "决策人深挖",
-          "开发信自动触达",
-          "销售线索闭环"
+          "外贸获客 SaaS",
+          "海关提单与公开商业数据",
+          "关键决策人查找",
+          "多语种开发信触达",
+          "双语回复跟进闭环"
         ],
         "cta": "打开搜买家",
         "cover": "assets/img/crossleads-globe.webp"

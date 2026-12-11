@@ -246,7 +246,8 @@
         "entryLabel": "读 Glide 的交付手记",
         "feedbackLabel": "V2EX 用户反馈",
         "servicesLabel": "查看全部合作方式",
-        "checksumLabel": "安装包校验记录"
+        "checksumLabel": "安装包校验记录",
+        "evolutionNote": "后续演进至 v1.1.45：把 21 种窗口分屏、按住 Option 任意位置拖窗缩放、外接鼠标滚轮独立反向与 120Hz 顺滑滚动也做进了同一个 25 MB 原生工具里。"
       },
       "libraryIntro": "我是阿布，在上海经营一人公司（OPC）。我给团队做省时间的工具，比如从研报里找原文、把扫描表格变成数据，或把每天的账核一遍。"
     }
