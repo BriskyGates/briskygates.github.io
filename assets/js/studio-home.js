@@ -18,9 +18,11 @@
             return `<section id="home" class="studio-feature"><div class="studio-feature-intro"><p>${escape(config.profile?.name)}</p><h1 class="hero-title">${escape(config.profile?.heroTitle)}</h1></div></section>`;
         }
         const story = config.ui.studio.deliveryStory;
-        const entry = story ? `<a class="delivery-entry" href="#glide-delivery">${escape(story.entryLabel)}</a>` : '';
+        const entry = story
+            ? `<a class="delivery-entry" href="#glide-delivery"><span class="delivery-entry-dot" aria-hidden="true"></span><span>${escape(story.entryLabel)}</span><span class="delivery-entry-arrow" aria-hidden="true">→</span></a>`
+            : '';
         return `<section id="home" class="studio-feature" aria-labelledby="studio-main-title">
-            <div class="studio-feature-intro"><div class="studio-byline"><p>${escape(copy.author)}</p>${entry}</div>
+            <div class="studio-feature-intro"><div class="studio-byline"><p class="studio-author-tag">${escape(copy.author)}</p>${entry}</div>
             <h1 class="hero-title" id="studio-main-title">${escape(config.profile?.heroTitle)}</h1></div>
         </section>`;
     }
@@ -28,9 +30,10 @@
     function renderDeliveryStory(config) {
         const story = config.ui.studio.deliveryStory;
         if (!story) return '';
-        const stages = story.steps.map(step =>
-            `<li><h3>${escape(step.title)}</h3><p>${escape(step.body)}</p></li>`
-        ).join('');
+        const stages = story.steps.map((step, index) => {
+            const num = String(index + 1).padStart(2, '0');
+            return `<li><div class="delivery-stage-head"><span class="delivery-step-num" aria-hidden="true">${num}</span><h3>${escape(step.title)}</h3></div><p>${escape(step.body)}</p></li>`;
+        }).join('');
         const checks = story.checks.map(([input, expected]) =>
             `<tr><th scope="row">${escape(input)}</th><td>${escape(expected)}</td></tr>`
         ).join('');
@@ -40,6 +43,9 @@
             return `<article><h4>${escape(service.title)}</h4><p>${escape(route.body)}</p>
                 <a href="#contact" data-delivery-route="${escape(route.icon)}">${escape(route.action)}</a></article>`;
         }).join('');
+        const evolution = story.evolutionNote
+            ? `<p class="delivery-evolution">${escape(story.evolutionNote)}</p>`
+            : '';
         return `<article id="glide-delivery" class="delivery-story" aria-labelledby="delivery-title">
             <header class="delivery-heading">
                 <p class="delivery-eyebrow">${escape(story.eyebrow)}</p>
@@ -58,6 +64,7 @@
                         <li><a href="https://glide-ai.fun/#changelog">${escape(story.releaseLabel)}</a></li>
                         <li><a href="https://glide-ai.fun/downloads/Glide_v1.1.8_arm64.dmg.sha256">${escape(story.checksumLabel)}</a></li>
                     </ul>
+                    ${evolution}
                 </aside>
             </div>
             <section class="delivery-collaboration" aria-labelledby="delivery-next">

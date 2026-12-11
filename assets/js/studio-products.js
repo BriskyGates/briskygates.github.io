@@ -25,15 +25,20 @@
 
   function renderProductScene(key, copy) {
     if (key === 'glide') {
+      const barText = copy.glideShotBar || 'Glide 1.1.45 · 25 MB';
+      const modeText = copy.glideShotMode || '';
       return `<div class="glide-shot" role="img" aria-label="${html(copy.glideAlt)}">
+        <div class="glide-shot-menubar"><span class="glide-shot-status"><i aria-hidden="true"></i>${html(barText)}</span>${modeText ? `<span class="glide-shot-spec">${html(modeText)}</span>` : ''}</div>
         <div class="glide-shot-window"><div class="glide-shot-bar"><i></i><i></i><i></i></div><div class="glide-shot-note"><b>${html(copy.workNote)}</b><i></i><i></i><i></i></div></div>
+        <div class="glide-shot-snapzone" aria-hidden="true"></div>
         <span class="glide-shot-stroke"><i></i></span><span class="glide-shot-label">${html(copy.left)}</span>
       </div>`;
     }
+    const stepText = copy.freightShotStep || '';
     return `<div class="freight-shot" role="img" aria-label="${html(copy.freightAlt)}">
       <div class="freight-shot-bill"><span>${html(copy.sampleBill)}</span><b>${html(copy.bikes)}</b><i></i><i></i></div>
       <i class="freight-shot-arrow"></i>
-      <div class="freight-shot-buyer"><span>${html(copy.sampleMatch)}</span><b>${html(copy.bikeName)}</b><small lang="en">NL</small></div>
+      <div class="freight-shot-buyer"><span>${html(copy.sampleMatch)}</span><b>${html(copy.bikeName)}</b><div class="freight-shot-tags"><small lang="en">NL</small>${stepText ? `<em class="freight-shot-step">${html(stepText)}</em>` : ''}</div></div>
     </div>`;
   }
 
@@ -55,6 +60,12 @@
     const headline = story.title || item.title;
     const actionLabel = story.action || demoCopy[key + 'Try'];
     const disclaimer = key === 'freight' ? `<small class="freight-shot-disclaimer">${html(demoCopy.fictional)}</small>` : '';
+    const pills = Array.isArray(story.pills) && story.pills.length
+      ? `<ul class="studio-feature-pills">${story.pills.map(pill => `<li>${html(pill)}</li>`).join('')}</ul>`
+      : '';
+    const meta = story.meta
+      ? `<p class="studio-feature-meta">${html(story.meta)}</p>`
+      : '';
 
     return `<article class="studio-feature-panel studio-feature-panel--${key} bento-product-tile" id="feature-panel-${key}" data-feature-panel="${key}" data-work="${key}" data-platform="${html(item.platform)}" data-intro="${html(item.title)}" role="tabpanel" aria-labelledby="feature-tab-${key}"${index === 0 ? '' : ' hidden'}>
       <div class="studio-feature-copy">
@@ -65,6 +76,8 @@
         </div>
         <h2>${html(headline)}</h2>
         <p class="studio-feature-summary bento-product-subtitle">${html(item.description)}</p>
+        ${pills}
+        ${meta}
         <div class="studio-feature-actions">
           <a id="launch-${key}" class="studio-feature-cta" href="${url}" data-studio-demo="${key}" data-open="${key}">${html(actionLabel)}</a>
           <a class="studio-feature-site work-link bento-product-link" href="${url}" target="_blank" rel="noopener noreferrer" aria-label="${html(item.cta || demoCopy.home)}"><span>${html(demoCopy.home)}</span><span class="studio-feature-site-arrow" aria-hidden="true">↗</span></a>
@@ -91,8 +104,8 @@
     }).join('');
     const panels = featuredItems.map((item, i) => renderFeaturePanel(item, i, featureCopy, demoCopy)).join('');
     return `<div class="studio-feature-stage" aria-label="${html(projects.title)}">
-      <div class="studio-feature-frame">${panels}</div>
       <div class="studio-feature-tabs" role="tablist" aria-label="${html(featureCopy?.choose || projects.title)}">${tabs}</div>
+      <div class="studio-feature-frame">${panels}</div>
     </div>` + renderViewer(demoCopy);
   }
 
