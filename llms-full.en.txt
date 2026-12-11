@@ -323,23 +323,23 @@ Fixed-scope modules: PDF coordinate parsing pipeline, temporal authority Rerank,
 
 ## Independent software
 
-> Software from my studio, available to use today.
+> Native macOS workspace control and global B2B buyer intelligence, live from my studio.
 
-### Glide (macOS App)
+### Glide (macOS 13+ · Swift 6)
 - 官网/体验链接: https://www.glide-ai.fun/
 - 本地仓库: wgestures_abu
-- 状态: macOS Native · Live Now
-- 概述: Window gestures for your Mac
-- 详情: Draw a gesture to arrange your windows or circle anything on screen to search it with AI.
-- 标签: macOS Native, Swift / AppKit, Circle-to-Search, Window Snapping, Vision OCR
+- 状态: Native macOS · v1.1.45
+- 概述: 4-in-1 mouse gestures, smooth scroll & window snapping for Mac
+- 详情: Combines 8-way mouse gestures, independent wheel inversion with 120Hz smooth scrolling, 21 layouts to snap windows plus Option-drag/resize, and a zero-Screen-Recording switcher in 25 MB RAM — core free forever.
+- 标签: Native Swift 6, 8-Way Mouse Gestures, 21 Window Snaps, 120Hz Wheel & Inversion, Option Drag & Resize, Zero-Permission Switcher
 
-### CrossLeads (SouMaiJia) (Web SaaS)
+### CrossLeads (SouMaiJia) (Web SaaS · B2B Trade)
 - 官网/体验链接: https://app.soumaijia.cn/
 - 本地仓库: freight-ai-agent
 - 状态: Commercial SaaS · Live
-- 概述: Buyer search for global trade
-- 详情: Find prospective buyers in trade data, identify the right contacts and draft a tailored first email.
-- 标签: Global Trade SaaS, Customs Data Mining, Decision-Maker Intel, Automated Outreach, Sales Pipeline
+- 概述: Match global buyers and decision-makers from customs trade data
+- 详情: Find active overseas buyers in customs bills of lading and public trade data, verify key decision-makers into your prospect pool, and follow up with multilingual outreach and side-by-side translated replies.
+- 标签: B2B Export SaaS, Customs & Public Trade Data, Decision-Maker Discovery, Multilingual Outreach, Side-by-Side Reply Desk
 
 ## Technical Philosophy
 

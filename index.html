@@ -484,40 +484,47 @@ description: 阿布在上海经营一人公司（OPC），开发 Glide 和 Cross
         </div></header>
         <main class="main-view" id="main-content">
             <div class="studio-hero-slot"><section id="home" class="studio-feature" aria-labelledby="studio-main-title">
-            <div class="studio-feature-intro"><div class="studio-byline"><p>阿布的一人公司（OPC） · 上海</p><a class="delivery-entry" href="#glide-delivery">读 Glide 的交付手记</a></div>
+            <div class="studio-feature-intro"><div class="studio-byline"><p class="studio-author-tag">阿布的一人公司（OPC） · 上海</p><a class="delivery-entry" href="#glide-delivery"><span class="delivery-entry-dot" aria-hidden="true"></span><span>读 Glide 的交付手记</span><span class="delivery-entry-arrow" aria-hidden="true">→</span></a></div>
             <h1 class="hero-title" id="studio-main-title">把重复的事，交给软件。</h1></div>
         </section></div>
             <section id="showcase" class="bento-card--products studio-product-slot"><div class="studio-feature-stage" aria-label="我做的产品">
-      <div class="studio-feature-frame"><article class="studio-feature-panel studio-feature-panel--glide bento-product-tile" id="feature-panel-glide" data-feature-panel="glide" data-work="glide" data-platform="macOS App" data-intro="用手势给 Mac 窗口分屏" role="tabpanel" aria-labelledby="feature-tab-glide">
+      <div class="studio-feature-tabs" role="tablist" aria-label="切换精选产品"><button type="button" role="tab" id="feature-tab-glide" aria-controls="feature-panel-glide" aria-selected="true" tabindex="0" data-feature-select="glide">Glide</button><button type="button" role="tab" id="feature-tab-freight" aria-controls="feature-panel-freight" aria-selected="false" tabindex="-1" data-feature-select="freight">CrossLeads</button></div>
+      <div class="studio-feature-frame"><article class="studio-feature-panel studio-feature-panel--glide bento-product-tile" id="feature-panel-glide" data-feature-panel="glide" data-work="glide" data-platform="macOS 13+ · Swift 6" data-intro="Mac 外接鼠标手势、平滑滚轮与窗口分屏四合一" role="tabpanel" aria-labelledby="feature-tab-glide">
       <div class="studio-feature-copy">
         <div class="studio-feature-brand">
           <img class="work-mark" src="assets/img/studio/glide-app-icon.webp" alt="" width="40" height="40">
           <p class="studio-feature-product work-brand"><span class="bento-product-name" lang="en">Glide</span> <span class="work-brand-zh">妙划</span></p>
-          <span class="studio-feature-platform">macOS App</span>
+          <span class="studio-feature-platform">macOS 13+ · Swift 6</span>
         </div>
         <h2>一道手势，窗口就位。</h2>
-        <p class="studio-feature-summary bento-product-subtitle">用一道手势整理桌面窗口，或圈出屏幕上的内容，交给 AI 识别、搜索。</p>
+        <p class="studio-feature-summary bento-product-subtitle">集八向鼠标手势、外接滚轮独立反向与 120Hz 平滑滚动、21 种分屏吸附 + Option 任意位置拖移缩放，以及零录屏权限窗口切换器于一体；25 MB 原生常驻，核心永久免费。</p>
+        <ul class="studio-feature-pills"><li>八向手势 · 防抖右键</li><li>21 种分屏 + Option 拖移</li><li>滚轮独立反向 · 120Hz</li><li>25 MB 原生 · 核心免费</li></ul>
+        <p class="studio-feature-meta">Swift 6 原生四合一 · 零录屏权限窗口切换 · 在线外设实验室</p>
         <div class="studio-feature-actions">
           <a id="launch-glide" class="studio-feature-cta" href="https://www.glide-ai.fun/" data-studio-demo="glide" data-open="glide">试划窗口手势</a>
-          <a class="studio-feature-site work-link bento-product-link" href="https://www.glide-ai.fun/" target="_blank" rel="noopener noreferrer" aria-label="访问 Glide"><span>产品官网</span><span class="studio-feature-site-arrow" aria-hidden="true">↗</span></a>
+          <a class="studio-feature-site work-link bento-product-link" href="https://www.glide-ai.fun/" target="_blank" rel="noopener noreferrer" aria-label="访问 Glide 官网"><span>产品官网</span><span class="studio-feature-site-arrow" aria-hidden="true">↗</span></a>
         </div>
       </div>
       <div class="studio-feature-visual studio-feature-visual--glide">
         
-        <div class="glide-shot" role="img" aria-label="向上再左转的轨迹把窗口吸附到桌面左半屏。">
+        <div class="glide-shot" role="img" aria-label="向上再左转的轨迹把窗口吸附到桌面左半屏，顶部状态栏显示 Glide 1.1.45 原生驻留。">
+        <div class="glide-shot-menubar"><span class="glide-shot-status"><i aria-hidden="true"></i>Glide 1.1.45 · 25 MB</span><span class="glide-shot-spec">21 种分屏 · 120Hz 滚轮</span></div>
         <div class="glide-shot-window"><div class="glide-shot-bar"><i></i><i></i><i></i></div><div class="glide-shot-note"><b>工作笔记</b><i></i><i></i><i></i></div></div>
+        <div class="glide-shot-snapzone" aria-hidden="true"></div>
         <span class="glide-shot-stroke"><i></i></span><span class="glide-shot-label">左半屏</span>
       </div>
       </div>
-    </article><article class="studio-feature-panel studio-feature-panel--freight bento-product-tile" id="feature-panel-freight" data-feature-panel="freight" data-work="freight" data-platform="Web SaaS" data-intro="找到采购过同类产品的海外买家" role="tabpanel" aria-labelledby="feature-tab-freight" hidden>
+    </article><article class="studio-feature-panel studio-feature-panel--freight bento-product-tile" id="feature-panel-freight" data-feature-panel="freight" data-work="freight" data-platform="Web SaaS · 外贸获客" data-intro="从海关提单锁定海外采购商与关键决策人" role="tabpanel" aria-labelledby="feature-tab-freight" hidden>
       <div class="studio-feature-copy">
         <div class="studio-feature-brand">
           <img class="work-mark" src="assets/img/studio/crossleads-mark.svg" alt="" width="40" height="40">
           <p class="studio-feature-product work-brand bento-product-name"><span lang="en">CrossLeads</span> <span class="work-brand-zh">搜买家</span></p>
-          <span class="studio-feature-platform">Web SaaS</span>
+          <span class="studio-feature-platform">Web SaaS · 外贸获客</span>
         </div>
         <h2>从一票提单，找到下一位买家。</h2>
-        <p class="studio-feature-summary bento-product-subtitle">从海关和公开商业数据里找到潜在买家、定位联系人，再起草第一封开发信。</p>
+        <p class="studio-feature-summary bento-product-subtitle">结合海关提单与公开商业数据匹配采购过同类产品的海外买家，核验关键决策人信息并沉淀潜客池，再用多语种开发信与双语对照收件箱跟进回复。</p>
+        <ul class="studio-feature-pills"><li>海关提单与公开商业数据</li><li>目标采购商精准匹配</li><li>关键决策人多维核验</li><li>多语种开发信与双语跟进</li></ul>
+        <p class="studio-feature-meta">覆盖从提单检索、潜客池沉淀到开发信回复跟进的外贸获客闭环</p>
         <div class="studio-feature-actions">
           <a id="launch-freight" class="studio-feature-cta" href="https://app.soumaijia.cn/" data-studio-demo="freight" data-open="freight">试找海外买家</a>
           <a class="studio-feature-site work-link bento-product-link" href="https://app.soumaijia.cn/" target="_blank" rel="noopener noreferrer" aria-label="打开搜买家"><span>产品官网</span><span class="studio-feature-site-arrow" aria-hidden="true">↗</span></a>
@@ -525,21 +532,20 @@ description: 阿布在上海经营一人公司（OPC），开发 Glide 和 Cross
       </div>
       <div class="studio-feature-visual studio-feature-visual--freight">
         <small class="freight-shot-disclaimer">虚构演示数据</small>
-        <div class="freight-shot" role="img" aria-label="虚构例子：从电动自行车提单匹配荷兰的一家采购商。">
+        <div class="freight-shot" role="img" aria-label="虚构例子：从电动自行车海关提单匹配荷兰采购商，并核验关键决策人信息。">
       <div class="freight-shot-bill"><span>海关提单</span><b>电动自行车</b><i></i><i></i></div>
       <i class="freight-shot-arrow"></i>
-      <div class="freight-shot-buyer"><span>匹配的采购商</span><b>鹿特丹自行车分销商</b><small lang="en">NL</small></div>
+      <div class="freight-shot-buyer"><span>匹配的采购商</span><b>鹿特丹自行车分销商</b><div class="freight-shot-tags"><small lang="en">NL</small><em class="freight-shot-step">决策人已核验 · 多语种跟进</em></div></div>
     </div>
       </div>
     </article></div>
-      <div class="studio-feature-tabs" role="tablist" aria-label="切换精选产品"><button type="button" role="tab" id="feature-tab-glide" aria-controls="feature-panel-glide" aria-selected="true" tabindex="0" data-feature-select="glide">Glide</button><button type="button" role="tab" id="feature-tab-freight" aria-controls="feature-panel-freight" aria-selected="false" tabindex="-1" data-feature-select="freight">CrossLeads</button></div>
     </div><dialog id="project-viewer" class="project-viewer" aria-labelledby="viewer-title">
     <div class="viewer-shell">
       <header class="viewer-bar"><span>作品体验</span><button type="button" class="viewer-close desk-back" autofocus>关闭</button></header>
       <div class="viewer-body" tabindex="-1">
         <div class="viewer-identity"><img class="viewer-icon" alt="" width="56" height="56"><div><p class="viewer-platform"></p><h2 id="viewer-title" tabindex="-1"></h2></div></div>
         <p class="viewer-intro"></p>
-        <section id="demo-glide" class="viewer-demo" data-project="glide" data-info="Glide 支持鼠标和触控板，可为不同 App 设置手势，用来切换窗口、吸附分屏或执行快捷键。" hidden>
+        <section id="demo-glide" class="viewer-demo" data-project="glide" data-info="Glide v1.1.45 基于 Swift 6 原生开发（常驻内存约 25–50 MB，空闲 CPU &lt; 0.1%）：把八向鼠标与触控板手势、外接滚轮独立反向与 120Hz 平滑滚动、21 种窗口吸附分屏 + 按住 Option 任意位置拖移与近角缩放、免驱侧键映射、7 维游戏防误触以及零录屏权限的 Option+Tab 窗口切换器合进同一款轻量工具；核心功能永久免费。" hidden>
           <section class="gdraw" data-glide-draw aria-label="Glide 妙划手势演练">
             <header class="gdraw-head"><h3 class="gdraw-title">手势画板</h3><button class="gdraw-reset" type="button" data-reset disabled>复位</button></header>
             <div class="gdraw-pad" data-pad tabindex="-1" role="group" aria-label="手势画板" aria-describedby="gdraw-help">
@@ -565,7 +571,7 @@ description: 阿布在上海经营一人公司（OPC），开发 Glide 和 Cross
             </div>
           </section>
         </section>
-        <section id="demo-freight" class="viewer-demo" data-project="freight" data-info="团队可以整理目标企业、准备用不同语言发送的开发邮件，并对照原文和译文跟进买家回复。" hidden>
+        <section id="demo-freight" class="viewer-demo" data-project="freight" data-info="CrossLeads 搜买家将海关提单与公开商业数据转化为可跟进的获客线索：按产品匹配真实海外采购商、补全企业画像与关键决策人联系方式、沉淀团队潜客池，并起草多语种开发信、对照原文与译文跟进买家回复。" hidden>
           <section class="freight-demo" data-freight-demo aria-label="搜买家互动演示">
             <header class="freight-demo__bar">
               <h3>买家工作台</h3>
@@ -760,7 +766,7 @@ description: 阿布在上海经营一人公司（OPC），开发 Glide 和 Cross
                 <h2 id="delivery-title">一次右键误判的修复</h2><p class="delivery-intro">我做 Glide，是想在 Mac 上用外接鼠标划一下就能控制窗口。公开试用后，有人反馈手稍微一动，浏览器的右键菜单就打不开了。我从复现这条反馈开始，一直跟到修复版发出。</p>
             </header>
             <div class="delivery-record">
-                <ol class="delivery-stages"><li><h3>先把误触重现出来</h3><p>我把同一个右键操作拆成原地轻点、带一点抖动的短按、按住划线三种输入。前两种都应该打开当前应用的菜单，第三种才可能触发窗口操作。</p></li><li><h3>把显示轨迹和执行动作分开</h3><p>我让 Glide 等拖动达到一定距离再显示轨迹，按住停留时仍可看提示。松手后，有明确方向或形成闭环的路径才算手势。一次轻点即使带着微抖，仍会把右键点击送回原应用。</p></li><li><h3>把边界写进测试，随版本交付</h3><p>我为点击、抖动和有效笔画写了回归测试，也修正了补发右键点击的时间戳和松开时序。Glide 1.1.8 在更新说明中记录了菜单修复，并提供 Apple 芯片版和通用版安装包。</p></li></ol>
+                <ol class="delivery-stages"><li><div class="delivery-stage-head"><span class="delivery-step-num" aria-hidden="true">01</span><h3>先把误触重现出来</h3></div><p>我把同一个右键操作拆成原地轻点、带一点抖动的短按、按住划线三种输入。前两种都应该打开当前应用的菜单，第三种才可能触发窗口操作。</p></li><li><div class="delivery-stage-head"><span class="delivery-step-num" aria-hidden="true">02</span><h3>把显示轨迹和执行动作分开</h3></div><p>我让 Glide 等拖动达到一定距离再显示轨迹，按住停留时仍可看提示。松手后，有明确方向或形成闭环的路径才算手势。一次轻点即使带着微抖，仍会把右键点击送回原应用。</p></li><li><div class="delivery-stage-head"><span class="delivery-step-num" aria-hidden="true">03</span><h3>把边界写进测试，随版本交付</h3></div><p>我为点击、抖动和有效笔画写了回归测试，也修正了补发右键点击的时间戳和松开时序。Glide 1.1.8 在更新说明中记录了菜单修复，并提供 Apple 芯片版和通用版安装包。</p></li></ol>
                 <aside class="delivery-proof" aria-labelledby="delivery-proof-title">
                     <div class="delivery-build"><div><img src="assets/img/studio/glide-app-icon.webp" width="36" height="36" alt="">
                         <strong lang="en">Glide <span>1.1.8</span></strong></div>
@@ -772,6 +778,7 @@ description: 阿布在上海经营一人公司（OPC），开发 Glide 和 Cross
                         <li><a href="https://glide-ai.fun/#changelog">看 Glide 1.1.8 更新说明</a></li>
                         <li><a href="https://glide-ai.fun/downloads/Glide_v1.1.8_arm64.dmg.sha256">安装包校验记录</a></li>
                     </ul>
+                    <p class="delivery-evolution">持续演进至 v1.1.45：在保留这套防抖状态机的基础上，新增 21 种分屏吸附、按住 Option 任意位置拖移与近角缩放、外接滚轮独立反向与 120Hz 平滑滚动、7 维游戏防误触及在线外设实验室，常驻内存仍控制在 25–50 MB。</p>
                 </aside>
             </div>
             <section class="delivery-collaboration" aria-labelledby="delivery-next">
