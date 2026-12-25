@@ -1,0 +1,97 @@
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://briskygates.github.io/services/document-intelligence/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "阿布软件工作室",
+          "item": "https://briskygates.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "工程服务",
+          "item": "https://briskygates.github.io/#services"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "文档智能与复杂扫描 PDF 表格提取管线",
+          "item": "https://briskygates.github.io/services/document-intelligence/"
+        }
+      ]
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://briskygates.github.io/services/document-intelligence/#webpage",
+      "url": "https://briskygates.github.io/services/document-intelligence/",
+      "name": "文档智能与复杂扫描 PDF 表格提取解析管线 · 阿布软件工作室",
+      "description": "专攻金融研报、扫描件、无框线表格、盖章水印与多级目录的文档智能与 PDF 表格提取管线：结合底层坐标逆向抽取、OCR-VL 版面分析与空列粘连校验，输出干净可溯源的结构化 Markdown 与 JSON。",
+      "inLanguage": "zh-CN",
+      "dateModified": "2026-12-25",
+      "isPartOf": {
+        "@id": "https://briskygates.github.io/#website"
+      },
+      "breadcrumb": {
+        "@id": "https://briskygates.github.io/services/document-intelligence/#breadcrumb"
+      }
+    },
+    {
+      "@type": "Service",
+      "@id": "https://briskygates.github.io/services/document-intelligence/#service",
+      "name": "文档智能与复杂扫描 PDF 表格提取管线",
+      "serviceType": "Document Intelligence and PDF Table Extraction",
+      "description": "专攻金融研报、扫描件、无框线表格、盖章水印与多级目录的文档智能与 PDF 表格提取管线：结合底层坐标逆向抽取、OCR-VL 版面分析与空列粘连校验，输出干净可溯源的结构化 Markdown 与 JSON。",
+      "url": "https://briskygates.github.io/services/document-intelligence/",
+      "areaServed": [
+        "CN",
+        "US",
+        "SG",
+        "HK",
+        "TW"
+      ],
+      "provider": {
+        "@type": "Organization",
+        "@id": "https://briskygates.github.io/#organization",
+        "name": "阿布软件工作室",
+        "url": "https://briskygates.github.io"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://briskygates.github.io/services/document-intelligence/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "能处理带公章、倾斜扫描、双栏排版或嵌图表的中文金融与合同 PDF 吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "可以。这正是管线的核心目标场景——已覆盖金融研报、债券公告、持仓明细表、领料单与带章扫描合同，上线前可用你们手里最难的 30–50 份真实文件现场跑分验真。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "解析结果可以输出哪些格式？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "支持面向 RAG 知识库的带页码锚点 Markdown、面向数据库/BI 统计的结构化 JSON/CSV，以及保留原页坐标框（bounding box）的审计中间文件。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "单机或内网 GPU 有限时也能跑得动吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "可以。通过“原生 PDF 规则坐标优先 + 仅扫描/复杂页触发 OCR-VL + Celery 异步队列削峰”，极大降低算力消耗，中小团队的常规服务器即可稳定支撑日均数千页解析。"
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>

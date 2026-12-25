@@ -1,27 +1,124 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://briskygates.github.io/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://briskygates.github.io/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://briskygates.github.io/zh-hant/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://briskygates.github.io/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://briskygates.github.io/en/"/>
     <lastmod>2026-12-11</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://briskygates.github.io/llms.txt</loc>
+    <loc>https://briskygates.github.io/en/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://briskygates.github.io/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://briskygates.github.io/zh-hant/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://briskygates.github.io/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://briskygates.github.io/en/"/>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://briskygates.github.io/zh-hant/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://briskygates.github.io/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://briskygates.github.io/zh-hant/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://briskygates.github.io/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://briskygates.github.io/en/"/>
     <lastmod>2026-12-11</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://briskygates.github.io/llms-full.txt</loc>
-    <lastmod>2026-12-11</lastmod>
+    <loc>https://briskygates.github.io/services/enterprise-rag/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://briskygates.github.io/services/enterprise-rag/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://briskygates.github.io/en/services/enterprise-rag/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://briskygates.github.io/en/services/enterprise-rag/"/>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://briskygates.github.io/llms-full.en.txt</loc>
-    <lastmod>2026-12-11</lastmod>
+    <loc>https://briskygates.github.io/en/services/enterprise-rag/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://briskygates.github.io/services/enterprise-rag/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://briskygates.github.io/en/services/enterprise-rag/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://briskygates.github.io/en/services/enterprise-rag/"/>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://briskygates.github.io/services/ai-automation/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://briskygates.github.io/services/ai-automation/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://briskygates.github.io/en/services/ai-automation-consultant/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://briskygates.github.io/en/services/ai-automation-consultant/"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://briskygates.github.io/en/services/ai-automation-consultant/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://briskygates.github.io/services/ai-automation/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://briskygates.github.io/en/services/ai-automation-consultant/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://briskygates.github.io/en/services/ai-automation-consultant/"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://briskygates.github.io/services/document-intelligence/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://briskygates.github.io/services/document-intelligence/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://briskygates.github.io/en/services/document-intelligence/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://briskygates.github.io/en/services/document-intelligence/"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://briskygates.github.io/en/services/document-intelligence/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://briskygates.github.io/services/document-intelligence/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://briskygates.github.io/en/services/document-intelligence/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://briskygates.github.io/en/services/document-intelligence/"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://briskygates.github.io/cases/financial-report-rag/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://briskygates.github.io/cases/financial-report-rag/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://briskygates.github.io/en/cases/financial-report-rag/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://briskygates.github.io/en/cases/financial-report-rag/"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://briskygates.github.io/en/cases/financial-report-rag/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://briskygates.github.io/cases/financial-report-rag/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://briskygates.github.io/en/cases/financial-report-rag/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://briskygates.github.io/en/cases/financial-report-rag/"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://briskygates.github.io/cases/glide-macos-window-manager/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://briskygates.github.io/cases/glide-macos-window-manager/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://briskygates.github.io/en/cases/glide-macos-window-manager/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://briskygates.github.io/en/cases/glide-macos-window-manager/"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://briskygates.github.io/en/cases/glide-macos-window-manager/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://briskygates.github.io/cases/glide-macos-window-manager/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://briskygates.github.io/en/cases/glide-macos-window-manager/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://briskygates.github.io/en/cases/glide-macos-window-manager/"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
   </url>
 </urlset>

@@ -1,0 +1,39 @@
+{
+  "siteUrl": "https://briskygates.github.io",
+  "customDomain": "",
+  "siteName": {
+    "zh": "阿布软件工作室 · 一人公司（OPC）",
+    "zh-Hant": "阿布軟件工作室 · 一人公司（OPC）",
+    "en": "Abu Studio · One-Person Software Company (OPC)"
+  },
+  "author": {
+    "nameZh": "阿布",
+    "nameEn": "Abu",
+    "handle": "BriskyGates",
+    "alternateNames": ["阿布", "Abu", "BriskyGates", "Abu Studio"],
+    "cityZh": "上海",
+    "cityEn": "Shanghai",
+    "country": "CN"
+  },
+  "ecosystem": {
+    "glideUrl": "https://www.glidemac.com/",
+    "glideLegacyUrls": [
+      "https://www.glide-ai.fun/"
+    ],
+    "crossleadsUrl": "https://app.soumaijia.cn/",
+    "linguabriefUrl": "https://linguabriefbot.com/",
+    "githubUrl": "https://github.com/BriskyGates",
+    "repoUrl": "https://github.com/BriskyGates/briskygates.github.io",
+    "afdianUrl": "https://afdian.com/a/abuai",
+    "v2exGlideThread": "https://www.v2ex.com/t/1244175?p=1#r_18126913"
+  },
+  "verification": {
+    "googleMeta": "",
+    "googleHtmlFile": "googleba2439275fc52107.html",
+    "bingMeta": "",
+    "indexNowKey": "abustudio2026indexnow8f4c9d2e7a1b"
+  },
+  "dates": {
+    "created": "2026-06-07"
+  }
+}

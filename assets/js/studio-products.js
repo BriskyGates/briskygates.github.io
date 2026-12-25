@@ -1,7 +1,7 @@
 (function (host) {
   'use strict';
 
-  const images = 'assets/img/studio/';
+  const images = '/assets/img/studio/';
   const artworks = {
     glide_ai: { key: 'glide', mark: 'glide-app-icon.webp' },
     crossleads_soumaijia: { key: 'freight', mark: 'crossleads-mark.svg' }

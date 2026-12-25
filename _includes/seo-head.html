@@ -1,12 +1,24 @@
 {% assign seo_title = page.title | default: site.title %}
 {% assign seo_description = page.description | default: site.description %}
-{% assign seo_url = page.url | replace: 'index.html', '' | absolute_url %}
+{% if page.page_canonical %}
+  {% assign seo_url = page.page_canonical | absolute_url %}
+{% else %}
+  {% assign seo_url = page.url | replace: 'index.html', '' | absolute_url %}
+{% endif %}
 {% assign seo_image = '/assets/img/og-cover.png' | absolute_url %}
+{% assign seo_locale = page.og_locale | default: 'zh_CN' %}
 <link rel="canonical" href="{{ seo_url }}">
-<meta name="robots" content="index, follow, max-image-preview:large">
+{% if page.hreflang_zh %}<link rel="alternate" hreflang="zh-Hans" href="{{ page.hreflang_zh | absolute_url }}">{% endif %}
+{% if page.hreflang_zh_hant %}<link rel="alternate" hreflang="zh-Hant" href="{{ page.hreflang_zh_hant | absolute_url }}">{% endif %}
+{% if page.hreflang_en %}<link rel="alternate" hreflang="en" href="{{ page.hreflang_en | absolute_url }}">{% endif %}
+{% if page.hreflang_default %}<link rel="alternate" hreflang="x-default" href="{{ page.hreflang_default | absolute_url }}">{% endif %}
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <meta name="author" content="{{ site.author | default: site.title }}">
-{% if site.google_site_verification != "" %}
+{% if site.google_site_verification and site.google_site_verification != "" %}
 <meta name="google-site-verification" content="{{ site.google_site_verification }}">
+{% endif %}
+{% if site.bing_site_verification and site.bing_site_verification != "" %}
+<meta name="msvalidate.01" content="{{ site.bing_site_verification }}">
 {% endif %}
 <meta property="og:type" content="website">
 <meta property="og:url" content="{{ seo_url }}">
@@ -17,7 +29,10 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="{{ seo_title }}">
-<meta property="og:locale" content="zh_CN">
+<meta property="og:locale" content="{{ seo_locale }}">
+{% if seo_locale != 'en_US' and page.hreflang_en %}<meta property="og:locale:alternate" content="en_US">{% endif %}
+{% if seo_locale != 'zh_CN' and page.hreflang_zh %}<meta property="og:locale:alternate" content="zh_CN">{% endif %}
+{% if seo_locale != 'zh_TW' and page.hreflang_zh_hant %}<meta property="og:locale:alternate" content="zh_TW">{% endif %}
 <meta property="og:site_name" content="{{ site.title }}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{{ seo_title }}">

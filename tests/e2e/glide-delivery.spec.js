@@ -29,8 +29,8 @@ for (const [lang, config] of versions) {
         const hrefs = await story.locator('a[href]').evaluateAll(links => links.map(link => link.href));
         for (const source of [
             /^https:\/\/(www\.)?v2ex\.com\/t\/1244175(?:[?#].*)?$/i,
-            /^https:\/\/(www\.)?glide-ai\.fun\/#changelog$/i,
-            /^https:\/\/(www\.)?glide-ai\.fun\/downloads\/Glide_v1\.1\.8_arm64\.dmg\.sha256$/
+            /^https:\/\/(www\.)?glidemac\.com\/#changelog$/i,
+            /^https:\/\/(www\.)?glidemac\.com\/downloads\/Glide_v1\.1\.8_arm64\.dmg\.sha256$/
         ]) {
             expect(hrefs.some(href => source.test(href)), `missing public evidence ${source}`).toBe(true);
         }

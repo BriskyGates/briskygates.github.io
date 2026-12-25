@@ -1,7 +1,7 @@
 {
   "ui": {
     "pageTitle": "阿布的一人公司（OPC） · 幫團隊少翻資料、少做重複活",
-    "pageDescription": "我是阿布，一個人在上海經營軟件工作室。這裡用實際例子講講，我怎樣幫團隊找研報原文、讀掃描表格和核對賬目。",
+    "pageDescription": "我是阿布，在上海一個人經營軟件工作室。這裡用真實業務例子和可試用的小工具，講講我怎樣幫投研、運營與外貿團隊快速找準研報原文、準確讀取複雜掃描件表格、核對每筆交易賬目並減少每天重複人工錄入，同時也能體驗自研的 Mac 鼠標手勢分屏工具與外貿搜買家軟件。",
     "labelSuffix": "：",
     "searchPlaceholder": "看問題、看工具、聊需求",
     "heroCtaPrimary": "看看小工具",
@@ -1086,7 +1086,7 @@
         "name": "Glide",
         "icon": "🚀",
         "accent": "#6366f1",
-        "url": "https://www.glide-ai.fun/",
+        "url": "https://www.glidemac.com/",
         "repo": "wgestures_abu",
         "platform": "macOS 13+ · Swift 6",
         "badge": "macOS 原生 · v1.1.45",

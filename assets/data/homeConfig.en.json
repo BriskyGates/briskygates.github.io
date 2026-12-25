@@ -1,7 +1,7 @@
 {
   "ui": {
-    "pageTitle": "Abu Studio · Products and engineering from a one-person company (OPC)",
-    "pageDescription": "I run Abu Studio, a one-person company (OPC) in Shanghai. Try Glide and CrossLeads, or explore my work on financial report search, PDF extraction and account reconciliation.",
+    "pageTitle": "Abu Studio · Enterprise RAG, PDF Extraction & AI Automation OPC",
+    "pageDescription": "Shanghai one-person software studio (OPC) building Glide for macOS & CrossLeads, plus private enterprise RAG consulting, PDF table extraction & AI automation.",
     "labelSuffix": ": ",
     "searchPlaceholder": "Explore $2K Audit, FTE Turnkey Delivery, and Production Cases…",
     "heroCtaPrimary": "Explore my work",
@@ -979,7 +979,7 @@
         "name": "Glide",
         "icon": "🚀",
         "accent": "#6366f1",
-        "url": "https://www.glide-ai.fun/",
+        "url": "https://www.glidemac.com/",
         "repo": "wgestures_abu",
         "platform": "macOS 13+ · Swift 6",
         "badge": "Native macOS · v1.1.45",

@@ -3,6 +3,7 @@
 
 const {
     getBasePath,
+    detectPathLanguage,
     detectCurrentLanguage,
     getConfigPathForLang,
     getDocumentLang,
@@ -49,10 +50,18 @@ function updatePageMeta(config) {
     }
     if (config.ui.pageTitle) {
         document.title = config.ui.pageTitle;
+        const ogTitle = document.querySelector('meta[property="og:title"]');
+        if (ogTitle) ogTitle.setAttribute('content', config.ui.pageTitle);
+        const twTitle = document.querySelector('meta[name="twitter:title"]');
+        if (twTitle) twTitle.setAttribute('content', config.ui.pageTitle);
     }
     const metaDesc = document.querySelector('meta[name="description"]');
     if (metaDesc && config.ui.pageDescription) {
         metaDesc.setAttribute('content', config.ui.pageDescription);
+        const ogDesc = document.querySelector('meta[property="og:description"]');
+        if (ogDesc) ogDesc.setAttribute('content', config.ui.pageDescription);
+        const twDesc = document.querySelector('meta[name="twitter:description"]');
+        if (twDesc) twDesc.setAttribute('content', config.ui.pageDescription);
     }
     document.documentElement.lang = getDocumentLang(currentLang);
 }
@@ -200,6 +209,48 @@ function renderWithVue(config) {
                 if (this.currentLang === 'en' || this.currentLang === 'plain-en') return 'Try again';
                 if (this.currentLang === 'zh-Hant' || this.currentLang === 'plain-Hant') return '重試發送';
                 return '重试发送';
+            },
+            footerTopicsLabel() {
+                if (this.currentLang === 'en' || this.currentLang === 'plain-en') {
+                    return 'Services, Case Studies & Editions';
+                }
+                if (this.currentLang === 'zh-Hant' || this.currentLang === 'plain-Hant') {
+                    return '深度專題與語言版本';
+                }
+                return '深度专题与语言版本';
+            },
+            footerTopics() {
+                if (this.currentLang === 'en' || this.currentLang === 'plain-en') {
+                    return [
+                        { label: 'Enterprise RAG Consulting', href: '/en/services/enterprise-rag/' },
+                        { label: 'AI Automation Consultant', href: '/en/services/ai-automation-consultant/' },
+                        { label: 'Document Intelligence & PDF', href: '/en/services/document-intelligence/' },
+                        { label: 'Financial Report RAG Case', href: '/en/cases/financial-report-rag/' },
+                        { label: 'Glide macOS Window Manager', href: '/en/cases/glide-macos-window-manager/' },
+                        { label: '简体中文', href: '/' },
+                        { label: '繁體中文', href: '/zh-hant/' }
+                    ];
+                }
+                if (this.currentLang === 'zh-Hant' || this.currentLang === 'plain-Hant') {
+                    return [
+                        { label: '企業級 RAG 架構諮詢', href: '/services/enterprise-rag/' },
+                        { label: 'AI 自動化工程顧問', href: '/services/ai-automation/' },
+                        { label: '複雜 PDF 文檔智能', href: '/services/document-intelligence/' },
+                        { label: '金融研報 RAG 案例', href: '/cases/financial-report-rag/' },
+                        { label: 'Glide macOS 分屏手記', href: '/cases/glide-macos-window-manager/' },
+                        { label: '简体中文', href: '/' },
+                        { label: 'English', href: '/en/' }
+                    ];
+                }
+                return [
+                    { label: '企业级 RAG 架构咨询', href: '/services/enterprise-rag/' },
+                    { label: 'AI 自动化工程顾问', href: '/services/ai-automation/' },
+                    { label: '复杂 PDF 文档智能', href: '/services/document-intelligence/' },
+                    { label: '金融研报 RAG 案例', href: '/cases/financial-report-rag/' },
+                    { label: 'Glide macOS 分屏手记', href: '/cases/glide-macos-window-manager/' },
+                    { label: 'English', href: '/en/' },
+                    { label: '繁體中文', href: '/zh-hant/' }
+                ];
             }
         },
         mounted() {
@@ -1433,7 +1484,27 @@ async function applyLanguage(lang, config, options = {}) {
 
     if (syncUrl) {
         const url = new URL(window.location.href);
-        if (lang === 'zh') {
+        const pathLang = detectPathLanguage ? detectPathLanguage(url.pathname) : null;
+        if (pathLang) {
+            const basePath = getBasePath(url.pathname);
+            if (lang === 'zh') {
+                url.searchParams.delete('lang');
+                const cleanSearch = url.searchParams.toString();
+                window.history.pushState({ lang }, '', (basePath || '') + '/' + (cleanSearch ? '?' + cleanSearch : '') + url.hash);
+            } else if (lang === 'en') {
+                url.searchParams.delete('lang');
+                const cleanSearch = url.searchParams.toString();
+                window.history.pushState({ lang }, '', `${basePath}/en/` + (cleanSearch ? '?' + cleanSearch : '') + url.hash);
+            } else if (lang === 'zh-Hant') {
+                url.searchParams.delete('lang');
+                const cleanSearch = url.searchParams.toString();
+                window.history.pushState({ lang }, '', `${basePath}/zh-hant/` + (cleanSearch ? '?' + cleanSearch : '') + url.hash);
+            } else {
+                url.searchParams.set('lang', lang);
+                const searchStr = url.searchParams.toString();
+                window.history.pushState({ lang }, '', url.pathname + (searchStr ? '?' + searchStr : '') + url.hash);
+            }
+        } else if (lang === 'zh') {
             if (url.searchParams.has('lang')) {
                 url.searchParams.delete('lang');
                 const cleanSearch = url.searchParams.toString();
@@ -1477,7 +1548,7 @@ async function setLanguage(newLang) {
 }
 
 async function initApp() {
-    currentLang = detectCurrentLanguage(window.location.search, null, false);
+    currentLang = detectCurrentLanguage(window.location.search, null, false, window.location.pathname);
     if (new URLSearchParams(window.location.search).get('lang') === 'zh') {
         const url = new URL(window.location.href);
         url.searchParams.delete('lang');
@@ -1501,7 +1572,8 @@ async function handlePopState() {
     const lang = detectCurrentLanguage(
         window.location.search,
         null,
-        false
+        false,
+        window.location.pathname
     );
 
     if (lang === currentLang) {

@@ -1,13 +1,14 @@
-# Jekyll 配置文件
-title: "阿布软件工作室 · 一人公司（OPC）"
-description: "阿布在上海经营一人公司（OPC），开发 Glide 和 CrossLeads 搜买家，也为企业做研报检索、文档解析和自动对账。"
+# Jekyll 配置文件（url / title / description / verification 由 npm run build 依据 site.config.json 同步）
+title: "阿布软件工作室 · 企业级 RAG、PDF 文档解析与一人公司（OPC）工程案例"
+description: "阿布（BriskyGates）在上海经营软件一人公司（OPC），独立研发 macOS 鼠标手势分屏工具 Glide 与外贸海关数据获客系统 CrossLeads 搜买家，并为企业私有化交付金融研报检索（RAG）、复杂扫描 PDF 表格坐标解析、AI 工作流自动化与交易自动对账系统，提供 50 份真实样本基准集客观验收。"
 url: https://briskygates.github.io
 baseurl: ""
 author: 阿布
 lang: zh-CN
 
-# Google Search Console 验证（在 Search Console 获取 meta 内容后填入，留空则不输出）
-google_site_verification: "googleba2439275fc52107"
+# 站长验证（由 site.config.json 同步；留空则不输出对应 meta 标签）
+google_site_verification: ""
+bing_site_verification: ""
 
 # 构建设置
 markdown: kramdown
@@ -18,7 +19,7 @@ plugins:
 # 主题设置（使用空白主题，自定义样式）
 theme: null
 
-# 排除文件（避免无关页面进入 sitemap）
+# 排除文件（避免测试、草稿、超大未引用图进入站点构建产物）
 exclude:
   - Gemfile
   - Gemfile.lock
@@ -29,12 +30,21 @@ exclude:
   - vendor/ruby/
   - DEPLOY.md
   - README.md
+  - AGENTS.md
+  - site.config.json
   - tests/
+  - test-results/
   - scripts/
+  - docs/
+  - design-preview/
+  - simple_intro_app/
+  - .workbuddy/
   - package.json
   - package-lock.json
   - playwright.config.js
   - .github/
+  - 318b16fd5db097f56bc41e41a1da6149.png
+  - "*.jpeg"
 
 # 包含文件（纯静态，不经 Jekyll 模板渲染）
 include:
@@ -45,6 +55,7 @@ include:
   - llms.txt
   - llms-full.txt
   - llms-full.en.txt
+  - abustudio2026indexnow8f4c9d2e7a1b.txt
 
 # 默认设置
 defaults:

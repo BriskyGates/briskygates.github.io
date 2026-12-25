@@ -1,0 +1,97 @@
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://briskygates.github.io/services/enterprise-rag/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "阿布软件工作室",
+          "item": "https://briskygates.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "工程服务",
+          "item": "https://briskygates.github.io/#services"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "企业级 RAG 架构咨询与私有化交付",
+          "item": "https://briskygates.github.io/services/enterprise-rag/"
+        }
+      ]
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://briskygates.github.io/services/enterprise-rag/#webpage",
+      "url": "https://briskygates.github.io/services/enterprise-rag/",
+      "name": "企业级 RAG 架构咨询与私有化研报知识库交付 · 阿布软件工作室",
+      "description": "面向投研、金融与知识密集型团队的企业级 RAG 架构咨询与私有化交付：解决扫描 PDF 失真、二手摘编误引与时效错乱，Docker 容器一键部署，P95 延迟压至 320ms，50 份真实样例基准集客观验收。",
+      "inLanguage": "zh-CN",
+      "dateModified": "2026-12-25",
+      "isPartOf": {
+        "@id": "https://briskygates.github.io/#website"
+      },
+      "breadcrumb": {
+        "@id": "https://briskygates.github.io/services/enterprise-rag/#breadcrumb"
+      }
+    },
+    {
+      "@type": "Service",
+      "@id": "https://briskygates.github.io/services/enterprise-rag/#service",
+      "name": "企业级 RAG 架构咨询与私有化交付",
+      "serviceType": "Enterprise RAG Consulting and Private Deployment",
+      "description": "面向投研、金融与知识密集型团队的企业级 RAG 架构咨询与私有化交付：解决扫描 PDF 失真、二手摘编误引与时效错乱，Docker 容器一键部署，P95 延迟压至 320ms，50 份真实样例基准集客观验收。",
+      "url": "https://briskygates.github.io/services/enterprise-rag/",
+      "areaServed": [
+        "CN",
+        "US",
+        "SG",
+        "HK",
+        "TW"
+      ],
+      "provider": {
+        "@type": "Organization",
+        "@id": "https://briskygates.github.io/#organization",
+        "name": "阿布软件工作室",
+        "url": "https://briskygates.github.io"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://briskygates.github.io/services/enterprise-rag/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "我们已经有现成向量库和知识库了，需要推倒重来吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "不需要。可以先做「现状技术诊断包」，用你们最容易答错的 30 份真实文档做闭门跑分，定位问题究竟出在解析进料、分块、召回还是重排网关，只重构真正卡脖子的模块。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "数据非常敏感，能完全断网或私有化部署在企业内部服务器吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "可以。全套 FastAPI 网关、Celery 异步解析队列、向量数据库与 Rerank 服务均支持 Docker 镜像私有化交付，可对接本地开源模型或企业已有专有模型端点，业务数据不出内网。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "合作周期和验收边界怎么约定？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "一般先通过 15 分钟在线澄清确认是否匹配；进入关键模块交付前，双方先锁定输入样例、期望输出和 50 份封存基准测试集，按固定范围与客观指标验收，杜绝范围蔓延。"
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>

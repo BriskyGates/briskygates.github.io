@@ -1,7 +1,7 @@
 {
   "ui": {
     "pageTitle": "Abu Studio · A one-person company (OPC) helping teams cut busywork",
-    "pageDescription": "I run a one-person software studio in Shanghai. See how I help teams find the original report, read a scanned table and match payments to orders.",
+    "pageDescription": "I run a one-person software studio in Shanghai building Glide for Mac & CrossLeads, helping teams find source reports, read scanned tables & reconcile orders.",
     "labelSuffix": ": ",
     "searchPlaceholder": "Problems, tools, and your next step",
     "heroCtaPrimary": "Explore tools",
@@ -1086,7 +1086,7 @@
         "name": "Glide",
         "icon": "🚀",
         "accent": "#6366f1",
-        "url": "https://www.glide-ai.fun/",
+        "url": "https://www.glidemac.com/",
         "repo": "wgestures_abu",
         "platform": "macOS 13+ · Swift 6",
         "badge": "Native macOS · v1.1.45",

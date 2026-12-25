@@ -1,0 +1,636 @@
+{
+  "groups": [
+    {
+      "id": "enterprise-rag",
+      "category": "service",
+      "zh": {
+        "path": "/services/enterprise-rag/",
+        "title": "企业级 RAG 架构咨询与私有化研报知识库交付 · 阿布软件工作室",
+        "description": "面向投研、金融与知识密集型团队的企业级 RAG 架构咨询与私有化交付：解决扫描 PDF 失真、二手摘编误引与时效错乱，Docker 容器一键部署，P95 延迟压至 320ms，50 份真实样例基准集客观验收。",
+        "keywords": ["企业级 RAG", "RAG 架构咨询", "金融研报知识库", "私有化 RAG 部署", "Rerank 时效重排"],
+        "eyebrow": "服务专题 · 企业级 RAG 与知识库工程",
+        "h1": "企业级 RAG 架构咨询与私有化交付",
+        "lead": "90% 的企业知识库翻车，不是大模型不够聪明，而是进料文档坐标丢失、分块切断上下文，以及检索缺乏时效与来源权威排序。阿布软件工作室直接用你们最脏的 50 份业务文档做基准跑分，交付可审计、可回看原文页码的私有化检索系统。",
+        "heroCtaPrimary": { "label": "去主页体验研报核验台", "href": "/#case-fastapi_celery_kb" },
+        "heroCtaSecondary": { "label": "约 15 分钟需求澄清", "href": "/#contact" },
+        "metrics": [
+          { "value": "320ms", "label": "私有化检索 P95 端到端延迟" },
+          { "value": "99%", "label": "投研复核引用精准度" },
+          { "value": "50 份", "label": "真实脏样本封存基准集验收" },
+          { "value": "200%+", "label": "标杆团队当年现金 ROI" }
+        ],
+        "sections": [
+          {
+            "heading": "为什么多数企业 RAG 在 Demo 很惊艳、上线就翻车？",
+            "paragraphs": [
+              "把 PDF 直接交给通用切块工具再丢进向量库，往往只能跑通干净的纯文本样稿。一旦进入真实业务，三大死穴会立刻暴露：第一，复杂跨页表格和扫描件被压扁成乱码，指标和行标题错位；第二，二手周摘编或旧版制度因为发布时间更晚或字面更匹配，盖过了一手最新原文；第三，生成的结论没有页码和段落坐标，复核人每次都要重新翻全文，团队很快放弃使用。",
+              "真正能上生产的企业级 RAG，本质是一条确定性数据工程管线：先守住文档结构与元数据，再做混合召回与时效权威重排，最后把“证据不足时拒答并交人工复核”写成硬规则。"
+            ]
+          },
+          {
+            "heading": "四层确定性 RAG 生产架构",
+            "list": [
+              "文档进料层：原生 PDF 底层坐标流抽取 + OCR-VL 版面分析，完整保留标题层级、跨页表格列边界与页码锚点。",
+              "元数据与分块层：保留文档期次、发布日期、一手/二手来源权重、公司与主体标签，表格与图表独立建索引并与正文双向关联。",
+              "混合召回与重排层：向量检索 + 关键词精确匹配双路召回，叠加截止日期过滤、一手来源加权与 Rerank 精排，杜绝拿二手转述冒充最新结论。",
+              "私有化交付与验收层：FastAPI + Celery + 向量库全套 Docker 镜像部署到企业内网，数据不出本地；上线前封存 50 份真实复杂样本做自动化回归评估。"
+            ]
+          }
+        ],
+        "comparison": {
+          "heading": "Demo 级知识库 vs 生产级企业 RAG 交付标准",
+          "columns": ["评估维度", "常见 Demo 方案", "阿布工作室私有化交付"],
+          "rows": [
+            ["扫描件与表格", "通用文本抽取，列边界错位、单位串行", "底层坐标逆向 + OCR-VL + 空列/粘连自动拦截"],
+            ["时效与出处控制", "按向量相似度硬排，常引用过时摘编", "截止日期硬过滤 + 一手来源优先重排 + 原文页码定位"],
+            ["数据安全与延迟", "依赖外部 SaaS API，响应波动大", "Docker 全私有化内网部署，P95 延迟压至 320ms"],
+            ["验收方式", "主观抽问几句“看着还行”", "封存 50 份企业最脏样本基准测试集，客观量化通过率"]
+          ]
+        },
+        "faq": [
+          {
+            "q": "我们已经有现成向量库和知识库了，需要推倒重来吗？",
+            "a": "不需要。可以先做「现状技术诊断包」，用你们最容易答错的 30 份真实文档做闭门跑分，定位问题究竟出在解析进料、分块、召回还是重排网关，只重构真正卡脖子的模块。"
+          },
+          {
+            "q": "数据非常敏感，能完全断网或私有化部署在企业内部服务器吗？",
+            "a": "可以。全套 FastAPI 网关、Celery 异步解析队列、向量数据库与 Rerank 服务均支持 Docker 镜像私有化交付，可对接本地开源模型或企业已有专有模型端点，业务数据不出内网。"
+          },
+          {
+            "q": "合作周期和验收边界怎么约定？",
+            "a": "一般先通过 15 分钟在线澄清确认是否匹配；进入关键模块交付前，双方先锁定输入样例、期望输出和 50 份封存基准测试集，按固定范围与客观指标验收，杜绝范围蔓延。"
+          }
+        ],
+        "schemaType": "Service",
+        "serviceType": "Enterprise RAG Consulting and Private Deployment",
+        "relatedIds": ["financial-report-rag", "document-intelligence", "ai-automation"]
+      },
+      "en": {
+        "path": "/en/services/enterprise-rag/",
+        "title": "Enterprise RAG Consulting & Private Knowledge Base Engineering · Abu Studio",
+        "description": "Senior enterprise RAG consulting from a Shanghai one-person software studio (OPC). Fix bad citations, broken PDF tables & stale excerpts with private Docker deployment, 320ms P95 latency, and 50-sample benchmark acceptance.",
+        "keywords": ["enterprise rag", "rag consulting", "private rag deployment", "financial research rag", "time-aware reranking"],
+        "eyebrow": "Service · Enterprise RAG & Retrieval Engineering",
+        "h1": "Enterprise RAG Consulting & Private Production Delivery",
+        "lead": "Most enterprise RAG pilots fail in production not because of the LLM, but because PDF coordinates collapse during ingestion, outdated secondary digests outrank primary sources, and answers lack verifiable page-level citations. I work directly with your 50 dirtiest documents to ship an auditable, privately hosted retrieval pipeline.",
+        "heroCtaPrimary": { "label": "Try the Interactive Citation Lab", "href": "/en/#case-fastapi_celery_kb" },
+        "heroCtaSecondary": { "label": "Book a 15-Min Triage Call", "href": "/en/#contact" },
+        "metrics": [
+          { "value": "320ms", "label": "End-to-end P95 retrieval latency" },
+          { "value": "99%", "label": "Verified citation precision with 1 reviewer" },
+          { "value": "50 Docs", "label": "Sealed dirty-sample benchmark sign-off" },
+          { "value": "200%+", "label": "First-year cash ROI on anchor deployment" }
+        ],
+        "sections": [
+          {
+            "heading": "Why Enterprise RAG Demos Break on Real Business Documents",
+            "paragraphs": [
+              "Dropping raw PDFs into a generic chunker and vector store works on clean blog posts, then collapses on financial filings, research reports, and SOP binders. Three failure modes repeat across almost every team: tables and multi-column scans lose row-to-column alignment; newer summaries citing stale reports outrank primary research; and reviewers cannot jump back to the exact issue, page, and paragraph.",
+              "Production enterprise RAG is a deterministic data engineering problem first and a prompt problem last. By preserving layout coordinates, enforcing cut-off dates, weighting primary evidence over digests, and flagging conflicts for human review, teams turn RAG from a noisy demo into a daily research system."
+            ]
+          },
+          {
+            "heading": "Four-Layer Deterministic RAG Pipeline",
+            "list": [
+              "Coordinate-Aware Ingestion: Low-level PDF text-coordinate extraction combined with OCR-VL layout recovery keeps tables, headers, footnotes, and exact page anchors intact.",
+              "Source & Freshness Metadata: Every chunk carries publication date, edition/issue ID, primary vs. digest authority weight, and linked chart/table references.",
+              "Hybrid Retrieval & Time-Aware Reranking: Dense vector + lexical recall filtered by as-of cut-off dates and reranked for source authority, eliminating stale citation leaks.",
+              "Private Docker Delivery & Objective Sign-Off: Delivered as self-hosted FastAPI + Celery + vector store containers with zero external data leakage, validated against a sealed 50-document test set."
+            ]
+          }
+        ],
+        "comparison": {
+          "heading": "Prototype RAG vs. Production Enterprise RAG Delivery",
+          "columns": ["Dimension", "Typical Prototype RAG", "Abu Studio Production Delivery"],
+          "rows": [
+            ["Complex PDFs & Tables", "Flat text extraction; columns merge and values drift", "Coordinate extraction + OCR-VL + empty-column validation"],
+            ["Freshness & Authority", "Pure vector similarity surfaces outdated summaries", "As-of date gating + primary-source reranking + page citations"],
+            ["Privacy & Latency", "Third-party hosted APIs with unpredictable lag", "Self-hosted Docker stack on your infra; 320ms P95 latency"],
+            ["Acceptance Criteria", "Subjective spot-checks on 3 easy prompts", "Sealed 50-sample benchmark of your hardest real files"]
+          ]
+        },
+        "faq": [
+          {
+            "q": "Do we need to rebuild our existing RAG stack from scratch?",
+            "a": "No. We can start with a Production Readiness Audit using 30 of your hardest real documents to pinpoint whether errors stem from PDF parsing, chunking, hybrid recall, or reranking—then fix only the bottleneck module."
+          },
+          {
+            "q": "Can the entire enterprise RAG pipeline run privately inside our VPC or on-premise servers?",
+            "a": "Yes. FastAPI gateways, Celery workers, Milvus/pgvector indices, and rerankers are packaged as private Docker images that connect to local open-weights models or approved private endpoints with zero external leakage."
+          },
+          {
+            "q": "How is RAG consulting scoped and accepted?",
+            "a": "We start with a 15-minute fit check using one redacted sample. Before engineering begins, we agree on exact module boundaries, target outputs, and a 50-document evaluation benchmark so acceptance is 100% objective."
+          }
+        ],
+        "schemaType": "Service",
+        "serviceType": "Enterprise RAG Consulting",
+        "relatedIds": ["financial-report-rag", "document-intelligence", "ai-automation"]
+      }
+    },
+    {
+      "id": "ai-automation",
+      "category": "service",
+      "zh": {
+        "path": "/services/ai-automation/",
+        "title": "AI 自动化工程顾问与企业工作流编排交付 · 阿布软件工作室",
+        "description": "上海一人公司（OPC）主理人阿布提供企业 AI 自动化工程顾问与关键模块交付：覆盖多智能体 MCP 工具编排、飞书与邮件 RPA 自动入库、高并发交易自动对账与风控闭环，让 AI 工作流稳定可审计上线。",
+        "keywords": ["AI 自动化顾问", "企业工作流自动化", "交易自动对账", "MCP 工具编排", "一人公司 OPC"],
+        "eyebrow": "服务专题 · AI 自动化与可审计工作流",
+        "h1": "AI 自动化工程顾问与生产级工作流交付",
+        "lead": "业务团队真正需要的不是又一个聊天对话框，而是把每天重复的邮件收件、表格核验、订单对账和跨系统同步变成「有日志、有拦截、异常交人工」的稳定自动化流水线。作为一人公司（OPC）工程师，我直接写生产代码并陪跑到上线。",
+        "heroCtaPrimary": { "label": "查看工具编排与对账交互案例", "href": "/#case-group_management_bot" },
+        "heroCtaSecondary": { "label": "约 15 分钟澄清流程痛点", "href": "/#contact" },
+        "metrics": [
+          { "value": "100%", "label": "每步输入输出与异常分支留痕" },
+          { "value": "3–4 人", "label": "标杆项目替代的重复手工岗位" },
+          { "value": "2 小时", "label": "月度技术顾问急诊响应承诺" },
+          { "value": "0 冗余", "label": "确定性代码能干的绝不瞎调大模型" }
+        ],
+        "sections": [
+          {
+            "heading": "为什么很多“智能体自动化”在真实业务里不敢放手跑？",
+            "paragraphs": [
+              "不少团队试图让单一 LLM Agent 直接包揽读取文件、判断金额、写入账本和发消息通知。一旦上游邮件少了一张凭证、表格多出一列空白，或者模型偶尔输出格式漂移，就会直接把未核销的订单标成已结清。",
+              "我的工程准则非常克制：把状态机、订单号核对、资金台账和校验闸门全部交给确定性代码（Python / FastAPI / Redis / Celery），只让模型和 MCP 工具负责最擅长的非结构化解析、归类与草稿生成；任何不满足校验规则的单据自动挂起并生成可追溯工单交人工复核。"
+            ]
+          },
+          {
+            "heading": "四类高频可复用的自动化交付模块",
+            "list": [
+              "交易与账目自动对账闭环：将订单账本、付款凭证与到账回执按唯一单号交叉核验，缺件或错配立即拦截建单，完整留存每次复核记录。",
+              "多工具可审计工作流编排（MCP + 校验闸门）：将选页、提表、空列审计与聚合拆分为独立步骤，支持单步重跑与历史快照回溯。",
+              "邮箱与飞书办公自动采集流水线：定时监听研报/单据邮箱、自动下载重命名、抽取关键字段、分类打标并推送到飞书多维表格或内部库。",
+              "月度常年架构顾问：作为外部技术合伙人参与周度架构评审、技术选型拍板、代码审计与线上突发故障急诊排障。"
+            ]
+          }
+        ],
+        "comparison": {
+          "heading": "四种清晰透明的合作路径（不写虚头巴脑的咨询 PPT）",
+          "columns": ["合作阶段", "适合什么场景", "核心交付与保障"],
+          "rows": [
+            ["15 分钟需求澄清", "刚开始评估，不确定该不该用 AI", "带 1 份脱敏样例在线直聊，明确问题归类与可行边界"],
+            ["现状技术诊断包", "已有系统效果差，但找不到根因", "30 份最脏数据闭门跑分 + 架构草图与优先级清单，签约全案全额抵扣"],
+            ["关键模块工程交付", "边界清晰，需要迅速攻克单一瓶颈", "固定范围与预算交付核心管线，50 份基准测试集客观验收"],
+            ["常年架构技术顾问", "团队需要长期外部 CTO 级把关", "按月协同架构评审、代码审计与 2 小时生产急诊响应"]
+          ]
+        },
+        "faq": [
+          {
+            "q": "作为一人公司（OPC）做顾问，和找外包团队有什么区别？",
+            "a": "没有销售转述和层层分包。从 15 分钟需求澄清、架构设计、核心代码编写到 50 份真实样本跑分验收，全程由阿布本人直接负责，沟通零损耗，交付的是你们自己能长期维护的干净代码与容器镜像。"
+          },
+          {
+            "q": "你们的自动化系统支持对接飞书、企业微信、Telegram 和内部 ERP 吗？",
+            "a": "支持。已有成熟的飞书机器人/审批、邮件 RPA、高并发社群风控与担保记账 Bot，以及 FastAPI + Celery 异步对接现有数据库和内部接口的工程底座。"
+          },
+          {
+            "q": "怎么防止自动化工作流误操作资金或发出错误通知？",
+            "a": "所有涉及资金、状态流转或对外发送的关键节点，均内置幂等锁、字段完整性校验与“人工确认兜底（异常工单队列）”，确保程序宁可挂起提醒，绝不静默出错。"
+          }
+        ],
+        "schemaType": "Service",
+        "serviceType": "AI Automation Consulting and Workflow Engineering",
+        "relatedIds": ["enterprise-rag", "document-intelligence", "financial-report-rag"]
+      },
+      "en": {
+        "path": "/en/services/ai-automation-consultant/",
+        "title": "AI Automation Consultant & Auditable Workflow Engineering · Abu Studio",
+        "description": "Hands-on AI automation consultant running a Shanghai one-person software company (OPC). Ship auditable multi-tool workflows, payment reconciliation bots, and document pipelines with deterministic guardrails and fixed-scope acceptance.",
+        "keywords": ["ai automation consultant", "one person company", "ai workflow automation", "mcp tool orchestration", "automated reconciliation"],
+        "eyebrow": "Service · AI Automation & Production Workflows",
+        "h1": "AI Automation Consultant for Auditable Production Workflows",
+        "lead": "Operations teams do not need another fragile chatbot demo. They need repetitive email ingestion, table checks, payment matching, and cross-system sync turned into deterministic pipelines with full audit logs and human-in-the-loop gates. As a one-person company (OPC) engineer, I design and ship the production code myself.",
+        "heroCtaPrimary": { "label": "Inspect the Reconciliation & Tools Labs", "href": "/en/#case-group_management_bot" },
+        "heroCtaSecondary": { "label": "Start with a 15-Min Fit Check", "href": "/en/#contact" },
+        "metrics": [
+          { "value": "100%", "label": "Traceable logs across every tool run & check" },
+          { "value": "3–4 FTEs", "label": "Manual busywork replaced in anchor projects" },
+          { "value": "2 Hours", "label": "Emergency triage SLA on monthly retainers" },
+          { "value": "Direct", "label": "Zero agency handoffs—senior engineer writes code" }
+        ],
+        "sections": [
+          {
+            "heading": "Why Naive AI Agents Fail in Real Operations",
+            "paragraphs": [
+              "Handing an unconstrained LLM agent direct control over file reading, payment verification, and ledger updates creates silent failure risk. One missing receipt, one misread page, or one empty column can mark an unpaid order as settled.",
+              "My approach pairs deterministic engineering with selective AI: state machines, order-ID verification, idempotency locks, and validation gates run in strict Python/FastAPI/Celery code, while LLMs and MCP tools handle unstructured extraction and drafting. Any ambiguous record halts cleanly into a review ticket with full attempt history."
+            ]
+          },
+          {
+            "heading": "Four Proven Automation Building Blocks",
+            "list": [
+              "Order & Payment Reconciliation Bots: Cross-match ledgers, payment slips, and bank/escrow receipts by order ID, blocking mismatched evidence and logging every reviewer action.",
+              "Auditable Multi-Tool Orchestration (MCP): Decouple page selection, table extraction, empty-column validation, and aggregation so every run can be inspected and replayed.",
+              "Inbox & Office RPA Pipelines: Watch research or invoice mailboxes on a schedule, extract structured fields, classify topics, and sync cleanly into Lark/Feishu, Notion, or internal APIs.",
+              "Fractional AI Advisory Retainer: Weekly architecture reviews, build-vs-buy decisions, code audits, and rapid production debugging without adding full-time executive overhead."
+            ]
+          }
+        ],
+        "comparison": {
+          "heading": "Transparent Engagement Models (No Slide-Deck Consulting)",
+          "columns": ["Engagement", "Best Fit", "Deliverable & Safeguard"],
+          "rows": [
+            ["15-Min Problem Triage", "Early evaluation before committing budget", "Bring 1 redacted sample; leave with clear feasibility & failure-point diagnosis"],
+            ["Readiness Audit Package", "Existing automation or RAG is underperforming", "Closed-door benchmark on 30 hardest samples + blueprint (100% credited to full build)"],
+            ["Modular Pipeline Delivery", "Clear bottleneck needing a fast, fixed-scope fix", "Self-hosted production module accepted against a sealed 50-sample test set"],
+            ["Fractional Advisory Retainer", "Teams needing ongoing senior architecture guardrails", "Monthly reviews, code audits, scope-creep prevention & 2-hour incident triage"]
+          ]
+        },
+        "faq": [
+          {
+            "q": "What is the advantage of hiring a one-person company (OPC) AI automation consultant over an agency?",
+            "a": "Zero account-manager telephone game and zero junior bait-and-switch. The same senior engineer who diagnoses your edge cases writes the Python/FastAPI code, tunes the validation gates, and runs the 50-sample benchmark sign-off."
+          },
+          {
+            "q": "Can your workflows integrate with our existing ERP, email, Slack, Lark/Feishu, or databases?",
+            "a": "Yes. Pipelines are delivered as standard FastAPI microservices and Celery workers inside Docker containers, integrating cleanly over REST, webhooks, IMAP/SMTP, PostgreSQL, or Redis."
+          },
+          {
+            "q": "How do you prevent AI automation from making silent financial or compliance mistakes?",
+            "a": "Every state transition enforces schema checks, cross-reference matching, and idempotency keys. Whenever confidence or evidence is incomplete, the workflow routes to a human review queue instead of guessing."
+          }
+        ],
+        "schemaType": "Service",
+        "serviceType": "AI Automation Consulting",
+        "relatedIds": ["enterprise-rag", "document-intelligence", "financial-report-rag"]
+      }
+    },
+    {
+      "id": "document-intelligence",
+      "category": "service",
+      "zh": {
+        "path": "/services/document-intelligence/",
+        "title": "文档智能与复杂扫描 PDF 表格提取解析管线 · 阿布软件工作室",
+        "description": "专攻金融研报、扫描件、无框线表格、盖章水印与多级目录的文档智能与 PDF 表格提取管线：结合底层坐标逆向抽取、OCR-VL 版面分析与空列粘连校验，输出干净可溯源的结构化 Markdown 与 JSON。",
+        "keywords": ["文档智能", "PDF 表格提取", "扫描 PDF 解析", "OCR 版面分析", "PDF 目录还原"],
+        "eyebrow": "服务专题 · 文档智能与复杂 PDF 抽取",
+        "h1": "文档智能与复杂扫描 PDF 表格提取管线",
+        "lead": "文字全认对了，导出的表格依然可能是错的。只要扫描件轻微偏移、缺少竖框线、跨页断表或被水印印章覆盖，下游检索和财务统计就会全线失真。我通过 PDF 底层坐标逆向 + OCR-VL 版面恢复 + 列边界自动质检，把“脏文档”变成可靠的下游数据。",
+        "heroCtaPrimary": { "label": "在线试玩扫描表格列界校准台", "href": "/#case-doc_intelligence" },
+        "heroCtaSecondary": { "label": "带 30 份最脏样稿来跑分", "href": "/#contact" },
+        "metrics": [
+          { "value": "坐标级", "label": "保留原页文字 X/Y 位置防错列" },
+          { "value": "多级降级", "label": "原生流 + OCR-VL + 规则校验" },
+          { "value": "全溯源", "label": "输出行/单元格可反查原页位置" },
+          { "value": "50 份", "label": "复杂脏样本回归测试集验收" }
+        ],
+        "sections": [
+          {
+            "heading": "文档智能工程里最常见的 5 个隐形坑",
+            "list": [
+              "无竖线/偏移扫描表格：第二行文字略微偏右，固定列界直接把「评级/单位」塞进「数量/占比」列，导致下游汇总全错。",
+              "跨页续表与合并表头：常规解析把一页当成一张孤立表，续页失去表头语义，无法在知识库里被整表召回。",
+              "多级目录层级坍塌：没有 PDF 书签或编号混乱的长报告，章节归属丢失，问答引用张冠李戴。",
+              "印章、底纹与复杂水印：直接送通用 OCR 导致关键数字漏认或插入噪点字符。",
+              "静默产出空列与粘连列：没有自动审计闸门，坏表格直接灌进数据库，几周后业务方才发现统计失真。"
+            ]
+          },
+          {
+            "heading": "坐标逆向 + OCR-VL + 质量闸门三段式管线",
+            "paragraphs": [
+              "针对不同质量的源文件，系统不会一刀切地硬跑昂贵大模型视觉接口：对原生电子版 PDF，优先走底层字符与线条坐标抽取，成本接近零且精度最高；对扫描件、拍图和盖章件，自动路由至去水印预处理 + OCR-VL 版面与单元格坐标还原。",
+              "所有表格在落库前都会经过结构审计器检查：自动扫描整列空白、表头错位、异常合并和数值列混入非数值单位等特征；通过检查的直接输出标准化 Markdown/JSON 并保留原页坐标，异常样本自动标记页码交人工复核，彻底杜绝垃圾进垃圾出。"
+            ]
+          }
+        ],
+        "comparison": {
+          "heading": "纯 LLM 视觉直出 vs 工程化文档智能解析管线",
+          "columns": ["对比项", "直接丢给大模型视觉 API", "坐标逆向 + OCR-VL 工程管线"],
+          "rows": [
+            ["长文档单页成本", "高昂且随页数线性暴涨", "原生 PDF 零模型成本，扫描件按需路由，综合降本显著"],
+            ["表格列对齐稳定性", "容易幻觉补数或漏行", "基于真实字符边界坐标归列，粘连/空列强制拦截"],
+            ["目录与跨页合并", "逐页孤立处理，上下文断裂", "跨页续表自动续接表头，规则+模型还原多级目录"],
+            ["私有化与可审计", "受限于外部云端接口", "支持内网 Docker 私有部署，每条输出可回查原页"]
+          ]
+        },
+        "faq": [
+          {
+            "q": "能处理带公章、倾斜扫描、双栏排版或嵌图表的中文金融与合同 PDF 吗？",
+            "a": "可以。这正是管线的核心目标场景——已覆盖金融研报、债券公告、持仓明细表、领料单与带章扫描合同，上线前可用你们手里最难的 30–50 份真实文件现场跑分验真。"
+          },
+          {
+            "q": "解析结果可以输出哪些格式？",
+            "a": "支持面向 RAG 知识库的带页码锚点 Markdown、面向数据库/BI 统计的结构化 JSON/CSV，以及保留原页坐标框（bounding box）的审计中间文件。"
+          },
+          {
+            "q": "单机或内网 GPU 有限时也能跑得动吗？",
+            "a": "可以。通过“原生 PDF 规则坐标优先 + 仅扫描/复杂页触发 OCR-VL + Celery 异步队列削峰”，极大降低算力消耗，中小团队的常规服务器即可稳定支撑日均数千页解析。"
+          }
+        ],
+        "schemaType": "Service",
+        "serviceType": "Document Intelligence and PDF Table Extraction",
+        "relatedIds": ["enterprise-rag", "financial-report-rag", "ai-automation"]
+      },
+      "en": {
+        "path": "/en/services/document-intelligence/",
+        "title": "Document Intelligence & Scanned PDF Table Extraction Pipeline · Abu Studio",
+        "description": "Production document intelligence and PDF table extraction pipelines for scans, borderless tables, watermarks, and multi-level outlines. Combine low-level PDF coordinates, OCR-VL layout parsing, and empty-column validation.",
+        "keywords": ["document intelligence", "pdf table extraction", "scanned pdf parsing", "ocr layout analysis", "structured markdown extraction"],
+        "eyebrow": "Service · Document Intelligence & PDF Parsing",
+        "h1": "Document Intelligence & Scanned PDF Table Extraction",
+        "lead": "Every character can be recognized accurately and the extracted table can still be wrong. A slight scan skew, a missing vertical rule, or a page break shifts units into quantity columns and silently corrupts downstream analytics and RAG. I build coordinate-aware PDF and OCR-VL pipelines that audit every row before it enters your database.",
+        "heroCtaPrimary": { "label": "Try the Column-Boundary Scan Lab", "href": "/en/#case-doc_intelligence" },
+        "heroCtaSecondary": { "label": "Benchmark Your 30 Hardest PDFs", "href": "/en/#contact" },
+        "metrics": [
+          { "value": "X/Y Box", "label": "Coordinate-preserved cell assignment" },
+          { "value": "Hybrid", "label": "Native PDF stream + OCR-VL routing" },
+          { "value": "Audited", "label": "Empty-column & merged-cell gates" },
+          { "value": "50 Files", "label": "Complex sample regression sign-off" }
+        ],
+        "sections": [
+          {
+            "heading": "Five Silent Failure Modes in PDF Table Extraction",
+            "list": [
+              "Borderless & Skewed Scans: When row two drifts slightly right, a rigid column cut dumps units or bond ratings into the numeric column.",
+              "Multi-Page Continuation Tables: Naive page-by-page parsers drop table headers on page two, breaking downstream search and SQL joins.",
+              "Broken Document Hierarchies: Long filings without embedded PDF bookmarks lose section context, causing RAG answers to misattribute numbers.",
+              "Stamps, Watermarks & Low-DPI Scans: Uncleaned overlays obscure digits or inject stray symbols into numeric fields.",
+              "Unchecked Empty or Merged Columns: Without an automated table validator, malformed tables silently poison analytics and vector indices."
+            ]
+          },
+          {
+            "heading": "Coordinate Extraction + OCR-VL + Automated Table Audits",
+            "paragraphs": [
+              "Instead of blindly sending every page to expensive vision LLMs, the pipeline routes each page deterministically: native digital PDFs use low-level character and line coordinates for near-zero marginal cost and exact geometry; scanned, stamped, or image-heavy pages pass through watermark cleanup and OCR-VL layout recovery.",
+              "Before any table is exported to structured JSON, CSV, or RAG-ready Markdown, an automated validator checks header consistency, empty columns, merged tokens, and source-row provenance. Clean pages flow straight through; anomalies flag the exact source page for fast human verification."
+            ]
+          }
+        ],
+        "comparison": {
+          "heading": "Raw Vision LLM Calls vs. Engineered Document Intelligence Pipeline",
+          "columns": ["Criteria", "Raw Vision LLM API", "Coordinate + OCR-VL Pipeline"],
+          "rows": [
+            ["Unit Economics", "Expensive per page at scale", "Near-zero cost on native PDFs; selective OCR-VL on scans"],
+            ["Table Fidelity", "Prone to hallucinated cells or skipped rows", "Exact X/Y coordinate grouping with automated column validation"],
+            ["Multi-Page Context", "Each page parsed in isolation", "Automatic continuation header stitching & outline restoration"],
+            ["Private Hosting", "Requires sending sensitive files to cloud APIs", "Self-hosted Docker + Celery pipeline inside your infrastructure"]
+          ]
+        },
+        "faq": [
+          {
+            "q": "Can this pipeline handle stamped contracts, financial filings, and bilingual English/Chinese PDFs?",
+            "a": "Yes. It is specifically built for noisy financial reports, holdings schedules, invoices, and stamped multi-column scans, and can be benchmarked directly on 30–50 of your real edge-case documents before full rollout."
+          },
+          {
+            "q": "What output formats does the document intelligence pipeline produce?",
+            "a": "Clean structured JSON/CSV for analytics, layout-preserving Markdown with page and section anchors for enterprise RAG, plus coordinate metadata so reviewers can verify any cell against the source scan."
+          },
+          {
+            "q": "Does it require a massive GPU cluster to run privately?",
+            "a": "No. By handling native digital PDFs deterministically and queueing only scanned/complex pages through Celery workers to OCR-VL, modest private hardware reliably processes thousands of pages per day."
+          }
+        ],
+        "schemaType": "Service",
+        "serviceType": "Document Intelligence and PDF Table Extraction",
+        "relatedIds": ["enterprise-rag", "financial-report-rag", "ai-automation"]
+      }
+    },
+    {
+      "id": "financial-report-rag",
+      "category": "case",
+      "zh": {
+        "path": "/cases/financial-report-rag/",
+        "title": "金融研报 RAG 检索实战案例：P95 320ms 与 99% 精准引用 · 阿布软件工作室",
+        "description": "复盘某中型金融投研团队私有化研报知识库（RAG）真实交付：如何通过时效截止日过滤、一手来源优先重排与页码段落溯源，将 4 人手工录入（年成本 53.7 万、出错率 8%）降至 1 人复核达 99% 精准度，P95 延迟 320ms。",
+        "keywords": ["金融研报 RAG 案例", "投研知识库", "时效重排 Rerank", "私有化研报问答", "引用防幻觉"],
+        "eyebrow": "工程案例 · 金融投研知识库 RAG",
+        "h1": "金融研报 RAG 实战：让投研问答引用到正确的期次与段落",
+        "lead": "同一条「城投债利差收窄」判断同时出现在固定收益一手周报与二手市场摘编里，但摘编发布日期更新、转述的却是上一期的旧判断。这个案例拆解我们如何用时效与权威重排网关彻底解决“引用错期、错段”的行业顽疾。",
+        "heroCtaPrimary": { "label": "去主页亲手核验城投利差引用", "href": "/#case-fastapi_celery_kb" },
+        "heroCtaSecondary": { "label": "咨询同款企业 RAG 交付", "href": "/services/enterprise-rag/" },
+        "metrics": [
+          { "value": "320ms", "label": "私有化检索端到端 P95 延迟" },
+          { "value": "99%", "label": "上线后 1 人复核引用精准度" },
+          { "value": "40 万/年", "label": "团队当年净节省现金成本" },
+          { "value": "53.7 万", "label": "原 4 名初级研究员手工年成本" }
+        ],
+        "sections": [
+          {
+            "heading": "业务背景与真实痛点",
+            "paragraphs": [
+              "该中型金融投研团队每天需要消化大量券商固定收益周报、行业公告与市场二手摘编。上线前，4 名初级研究员每天手工整理、摘录并录入内部表，不仅刚性人力年成本高达 53.7 万元，而且人工抽录出错率达到 8%。",
+              "团队早期曾尝试搭建基础向量知识库，但很快发现致命问题：提问“截至 3 月 15 日城投债利差走势如何”时，系统常常优先抓出 3 月 15 日发布的《债券市场观察·周摘编》——看起来日期最新，其实内容转述的是 3 月 6 日第 9 期周报的旧结论，漏掉了 3 月 13 日第 10 期一手调研的最新转向。"
+            ]
+          },
+          {
+            "heading": "工程解法：把“时效、来源层级、段落坐标”写进检索管线",
+            "list": [
+              "双层元数据建模：每条分块绑定真实报告期次、公开日期、一手调研 / 二手摘编权威等级、章节主题（如资金面 vs 信用面）及精确页码。",
+              "截止日硬隔离（As-of Filtering）：所有检索强制以“回答截止日”为硬边界，避免未来信息泄露或拿旧期数据覆盖新期结论。",
+              "权威重排与冲突保留：重排阶段对截至日期内最新一期一手调研加权；若不同报告对同一期指标存在分歧或仅有转述，系统显式保留多方出处供研究员比对，严禁模型自行脑补。",
+              "容器化私有交付与 50 份脏样本回归：FastAPI + Celery + 向量库 + Rerank 全栈打包 Docker 镜像内网运行，端到端 P95 延迟压至 320ms。"
+            ]
+          }
+        ],
+        "comparison": {
+          "heading": "上线前后核心业务指标对比",
+          "columns": ["核心指标", "改造前（手工 + 通用向量检索）", "改造后（时效权威重排 RAG）"],
+          "rows": [
+            ["人力投入", "4 名初级研究员日常手工整理录入", "1 人终审复核即可覆盖全量研报"],
+            ["数据与引用准确率", "手工出错率约 8%，旧知识库常引用二手旧期", "引用精准度达 99%，直达一手期次与页码"],
+            ["年度现金成本", "年人力刚性支出约 53.7 万元", "年净节省约 40 万元，当年 ROI 超 200%"],
+            ["检索响应速度", "人工翻找数十分钟", "私有化内网端到端 P95 仅 320ms"]
+          ]
+        },
+        "faq": [
+          {
+            "q": "这个方案只适用于固收和债券研报吗？",
+            "a": "不是。只要存在“多版本迭代、一手原文与二手汇总并存、需要严格按日期和出处复核”的场景（如股票投研、法律合规制度、招投标文件、医疗指南与企业 SOP 知识库），这套时效与权威重排架构均可直接复用。"
+          },
+          {
+            "q": "研报里的柱状图、折线图数字能一起查到吗？",
+            "a": "可以。配套的图文联合检索模块会对正文与图表分别抽取并绑定同一页码上下文，查文字结论的同时能把对应图表证据一并返回。"
+          }
+        ],
+        "schemaType": "TechArticle",
+        "serviceType": "Financial Research RAG Case Study",
+        "relatedIds": ["enterprise-rag", "document-intelligence", "ai-automation"]
+      },
+      "en": {
+        "path": "/en/cases/financial-report-rag/",
+        "title": "Financial Report RAG Case Study: 320ms P95 & 99% Citation Precision · Abu Studio",
+        "description": "How a mid-sized investment research team replaced manual report entry with a private time-aware RAG engine: 320ms P95 latency, 99% verified citation accuracy with 1 reviewer, and 200%+ first-year ROI.",
+        "keywords": ["financial report rag", "time-aware reranking", "investment research knowledge base", "enterprise rag case study", "verifiable citations"],
+        "eyebrow": "Case Study · Financial Research RAG",
+        "h1": "Financial Report RAG: Keeping Citations Anchored to the Right Issue & Page",
+        "lead": "When a secondary market digest publishes after a primary research note while quoting an older issue, standard vector search surfaces the newer digest and misleads analysts. This case study shows how as-of date gating and source-authority reranking fixed citation drift at 320ms P95 latency.",
+        "heroCtaPrimary": { "label": "Try the Live Report Citation Lab", "href": "/en/#case-fastapi_celery_kb" },
+        "heroCtaSecondary": { "label": "Explore Enterprise RAG Consulting", "href": "/en/services/enterprise-rag/" },
+        "metrics": [
+          { "value": "320ms", "label": "Private end-to-end P95 latency" },
+          { "value": "99%", "label": "Citation precision with 1 reviewer" },
+          { "value": "200%+", "label": "First-year cash ROI achieved" },
+          { "value": "4 → 1", "label": "Research ops staffing load reduced" }
+        ],
+        "sections": [
+          {
+            "heading": "The Production Problem Behind Stale Research Answers",
+            "paragraphs": [
+              "A mid-sized investment research team relied on four junior analysts to read, categorize, and manually log incoming fixed-income weekly reports and market summaries—an expensive workflow with an 8% manual error rate.",
+              "Their initial vector-search prototype failed analyst trust within days: asking about credit-spread trends as of March 15 returned a March 15 secondary digest that merely restated a stale March 6 finding, completely missing the primary March 13 issue showing spreads had narrowed."
+            ]
+          },
+          {
+            "heading": "Engineering Solution: Freshness Gates & Primary-Source Reranking",
+            "list": [
+              "Rich Source Metadata: Every chunk preserves report issue number, publication date, primary vs. secondary source tier, section topic, and exact page number.",
+              "Strict As-Of Cut-Off Filtering: Queries enforce a publication-date ceiling so historical backtests and daily research never leak out-of-window claims.",
+              "Authority-Weighted Reranking & Conflict Surfacing: The latest primary report within window takes precedence; if only digests exist or two primary reports disagree, both citations are surfaced for analyst review.",
+              "Private Docker Deployment: Packaged with FastAPI, Celery, vector search, and reranking inside the firm's private network, achieving 320ms P95 latency."
+            ]
+          }
+        ],
+        "comparison": {
+          "heading": "Before vs. After Production Metrics",
+          "columns": ["Metric", "Before (Manual + Naive RAG)", "After (Time-Aware Enterprise RAG)"],
+          "rows": [
+            ["Review Effort", "4 junior analysts logging reports daily", "1 reviewer auditing high-confidence citations"],
+            ["Citation Accuracy", "~8% manual error rate; stale digest leaks", "99% verified precision with exact issue & page links"],
+            ["Latency", "Manual lookup across folders and PDFs", "320ms P95 inside private Docker infrastructure"],
+            ["Commercial Impact", "High recurring labor overhead", "200%+ first-year ROI with full audit trail"]
+          ]
+        },
+        "faq": [
+          {
+            "q": "Does this RAG architecture only apply to fixed-income financial reports?",
+            "a": "No. Any domain with versioned primary documents, secondary summaries, and strict audit requirements—equity research, legal compliance, clinical guidelines, or enterprise SOPs—benefits directly from as-of gating and authority reranking."
+          },
+          {
+            "q": "Can the system retrieve data inside report charts as well as prose?",
+            "a": "Yes. Text chunks and chart extractions are indexed alongside shared page anchors so analysts retrieve both narrative quotes and chart figures in one pass."
+          }
+        ],
+        "schemaType": "TechArticle",
+        "serviceType": "Financial Report RAG Case Study",
+        "relatedIds": ["enterprise-rag", "document-intelligence", "ai-automation"]
+      }
+    },
+    {
+      "id": "glide-macos-window-manager",
+      "category": "case",
+      "zh": {
+        "path": "/cases/glide-macos-window-manager/",
+        "title": "Glide 妙划（macOS 窗口分屏与外接鼠标手势）Swift 6 工程手记 · 阿布软件工作室",
+        "description": "阿布一人公司（OPC）自研原生 Swift 6 macOS 效率工具 Glide 妙划（v1.1.45）工程实战复盘：21 种窗口吸附分屏、八向鼠标手势、120Hz 外接滚轮独立反向与平滑滚动、免驱侧键与 7 维游戏防误触，常驻 25–50 MB，核心免费。",
+        "keywords": ["Glide 妙划", "macOS 窗口分屏", "Mac 鼠标手势", "Mac 外接鼠标滚轮反转", "Swift 6 macOS 开发"],
+        "eyebrow": "自研产品与工程手记 · macOS 原生开发",
+        "h1": "Glide 妙划：将 macOS 窗口分屏、外接鼠标手势与平滑滚动合进一个 25MB 原生工具",
+        "lead": "很多 Mac 用户为了外接鼠标好用，不得不同时安装 4 个常驻软件：分屏装一个、滚轮反转装一个、手势装一个、侧键映射再装一个。我用原生 Swift 6 打造了 Glide 妙划（v1.1.45），把这些高频能力合一并公开交付每一次边界修复。",
+        "heroCtaPrimary": { "label": "访问 Glide 官方网站（glidemac.com）", "href": "https://www.glidemac.com/", "external": true },
+        "heroCtaSecondary": { "label": "回主页试划在线手势画板", "href": "/#showcase" },
+        "metrics": [
+          { "value": "v1.1.45", "label": "持续高频迭代的最新公开版本" },
+          { "value": "25–50 MB", "label": "原生 Swift 6 极低常驻内存" },
+          { "value": "21 种", "label": "窗口吸附分屏 + Option 拖移缩放" },
+          { "value": "零录屏", "label": "无需录屏权限的 Option+Tab 切窗" }
+        ],
+        "sections": [
+          {
+            "heading": "为什么用原生 Swift 6 做一个“四合一”的 macOS 窗口与外设工具？",
+            "paragraphs": [
+              "在 macOS 13+ 上，外接鼠标的体验断层长期存在：系统把触控板和鼠标的自然滚动绑在一起；窗口分屏要么快捷键繁琐、要么缺乏拖放预览；外接鼠标侧键往往要装臃肿厂商驱动；而多工具共存更容易在事件监听层互相抢占导致右键失灵或游戏误触。",
+              "Glide 妙划（官方主站 www.glidemac.com）把八向鼠标/触控板手势、外接滚轮独立反向与 120Hz 平滑滚动、21 种窗口吸附分屏 + 按住 Option 任意位置拖移与近角缩放、免驱侧键映射、7 维游戏防误触以及零录屏权限 Option+Tab 窗口切换器整合在单一事件管线内，核心功能永久免费。"
+            ]
+          },
+          {
+            "heading": "一次真实右键误判修复：从 V2EX 用户反馈到回归测试",
+            "list": [
+              "复现三种边界输入：将右键操作拆分为「原地短按」「带轻微手抖的短按」「按住划出有效方向或闭环」三种状态。",
+              "轨迹与执行解耦：拖动超过距离阈值才绘轨迹，未形成有效方向时自动透传原应用右键菜单，修正补发点击的时间戳与抬起时序。",
+              "写进自动化回归并公开校验：自 v1.1.8 起将边界测试固化到发布流程，提供 Apple Silicon 与通用版 DMG 及公开 SHA-256 校验，并稳定演进至 v1.1.45。"
+            ]
+          }
+        ],
+        "comparison": {
+          "heading": "传统拼装 4 款工具 vs Glide 妙划原生一体化方案",
+          "columns": ["使用体验", "分别安装多款独立小工具", "Glide 妙划（v1.1.45）"],
+          "rows": [
+            ["核心功能覆盖", "需叠加分屏、滚轮反转、手势、侧键 4 个软件", "单应用原生整合，单一事件状态机无冲突"],
+            ["常驻内存与权限", "多进程占用高，部分切窗工具强要录屏权限", "原生 Swift 6 仅 25–50 MB，Option+Tab 零录屏权限"],
+            ["游戏与高刷外设", "全屏游戏常被全局手势误打断", "内置 7 维游戏防误触与 120Hz 外接滚轮平滑算法"],
+            ["交付透明度", "闭源黑盒，更新不透明", "官网公开更新日志与 SHA-256 校验，核心功能永久免费"]
+          ]
+        },
+        "faq": [
+          {
+            "q": "Glide 妙划支持哪些 macOS 版本和芯片？",
+            "a": "支持 macOS 13 及以上系统，官网（https://www.glidemac.com/）同时提供 Apple Silicon（M1/M2/M3/M4）原生版与 Intel/Apple 通用版安装包，并附带完整 SHA-256 校验。"
+          },
+          {
+            "q": "开启外接鼠标反向滚动后，会影响 MacBook 自带触控板的自然滚动吗？",
+            "a": "不会。Glide 妙划在底层区分外接滚轮与内置触控板事件，仅对外接鼠标独立反转并叠加 120Hz 平滑滚轮曲线，触控板原生手势和惯性丝毫不受影响。"
+          },
+          {
+            "q": "除了 Glide 妙划，阿布软件工作室还提供哪些产品与服务？",
+            "a": "除了面向个人桌面效率的 Glide 妙划，工作室还自研了面向外贸团队的海关提单获客 SaaS「CrossLeads 搜买家」（app.soumaijia.cn），同时承接企业级 RAG、复杂 PDF 文档智能与 AI 自动化工程交付。"
+          }
+        ],
+        "schemaType": "SoftwareArticle",
+        "serviceType": "macOS Window Manager and Mouse Gesture Utility",
+        "relatedIds": ["enterprise-rag", "ai-automation", "document-intelligence"]
+      },
+      "en": {
+        "path": "/en/cases/glide-macos-window-manager/",
+        "title": "Glide macOS Window Manager & Mouse Gestures (Swift 6 Engineering) · Abu Studio",
+        "description": "How Abu Studio engineered Glide (v1.1.45, native Swift 6), a lightweight 25–50 MB macOS window manager combining 21-zone snapping, 8-way mouse gestures, independent 120Hz reverse scroll, driverless side buttons, and zero-screen-recording Alt-Tab.",
+        "keywords": ["macos window manager", "mac mouse gestures", "mac reverse mouse scroll", "glide mac app", "swift 6 macos utility"],
+        "eyebrow": "Product Engineering · Native macOS Utility",
+        "h1": "Glide: A 25 MB Native Swift 6 macOS Window Manager & Mouse Gesture Engine",
+        "lead": "Mac power users using an external mouse often juggle four separate background apps—one for window snapping, one to reverse scroll without breaking the trackpad, one for mouse gestures, and another for side buttons. I built Glide (v1.1.45) in native Swift 6 to unify all of them in a single 25–50 MB process with free core features.",
+        "heroCtaPrimary": { "label": "Visit Official Glide Site (glidemac.com)", "href": "https://www.glidemac.com/", "external": true },
+        "heroCtaSecondary": { "label": "Try the Gesture Pad on Homepage", "href": "/en/#showcase" },
+        "metrics": [
+          { "value": "v1.1.45", "label": "Continuously shipped public release" },
+          { "value": "25–50 MB", "label": "Native Swift 6 memory footprint" },
+          { "value": "21 Zones", "label": "Window snapping + Option drag/resize" },
+          { "value": "0 Screen Rec", "label": "Option+Tab switcher without screen capture" }
+        ],
+        "sections": [
+          {
+            "heading": "Why Build an All-in-One Native macOS Window Manager?",
+            "paragraphs": [
+              "Using an external mouse on macOS 13+ exposes four frustrating defaults: mouse and trackpad scroll directions are coupled, window tiling lacks fluid gesture control, side buttons require bloated vendor suites, and stacking multiple third-party event taps creates conflicts that break context menus or interrupt games.",
+              "Glide (available at www.glidemac.com) unifies 8-way mouse and trackpad gestures, independent external-mouse reverse & 120Hz smooth scrolling, 21-zone window snapping with Option-drag/corner-resize, driverless side-button mapping, 7-dimension game anti-misfire detection, and a zero-screen-recording Option+Tab window switcher inside one coherent Swift 6 event state machine."
+            ]
+          },
+          {
+            "heading": "Public Engineering Proof: Fixing a Right-Click Micro-Jitter Bug",
+            "list": [
+              "Isolated Three Real Input States: Separated stationary right-clicks, short presses with slight hand jitter, and intentional directional/loop strokes.",
+              "Decoupled Stroke Feedback from Action Commit: Trail rendering waits for a real travel threshold while micro-jitter clicks replay cleanly to the frontmost app with corrected timestamps.",
+              "Locked Into Regression Tests & Verifiable Builds: Shipped in v1.1.8 with public changelogs and SHA-256 checksums for Apple Silicon and Universal DMGs, now evolved through v1.1.45."
+            ]
+          }
+        ],
+        "comparison": {
+          "heading": "Stacking Four Utilities vs. Glide Native All-in-One",
+          "columns": ["Aspect", "4 Separate Mac Utilities", "Glide (v1.1.45, Native Swift 6)"],
+          "rows": [
+            ["Event Conflicts", "Multiple event taps fight over right-click & gestures", "Single unified Swift 6 state machine with jitter guard"],
+            ["Memory & Privacy", "Heavy multi-process RAM; switchers ask for screen recording", "25–50 MB footprint; zero-screen-recording Option+Tab"],
+            ["Gaming & High-Hz Mice", "Global gestures misfire during fullscreen games", "7-dimension game suppression + 120Hz smooth scrolling"],
+            ["Pricing & Trust", "Multiple paid licenses or opaque vendor drivers", "Core features permanently free; public SHA-256 builds"]
+          ]
+        },
+        "faq": [
+          {
+            "q": "Which macOS versions and Apple chips does Glide support?",
+            "a": "Glide supports macOS 13+ with native Apple Silicon (M1–M4) and Universal downloads available directly at https://www.glidemac.com/ alongside public SHA-256 checksums."
+          },
+          {
+            "q": "Does reversing external mouse scrolling break MacBook trackpad natural scrolling?",
+            "a": "No. Glide distinguishes external scroll wheels from built-in trackpads at the event level, reversing and smoothing only the external mouse while keeping native trackpad scrolling untouched."
+          },
+          {
+            "q": "Is Glide free to use?",
+            "a": "Yes—Glide's core window snapping, mouse gestures, independent reverse smooth scrolling, driverless side-button mapping, and Option+Tab window switcher are permanently free."
+          }
+        ],
+        "schemaType": "SoftwareArticle",
+        "serviceType": "macOS Window Manager Utility",
+        "relatedIds": ["enterprise-rag", "ai-automation", "document-intelligence"]
+      }
+    }
+  ]
+}

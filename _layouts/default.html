@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="{{ page.html_lang | default: 'zh-CN' }}">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
@@ -9,34 +9,27 @@
     {% include seo-head.html %}
     <link rel="describedby" href="{{ '/llms.txt' | absolute_url }}">
     <link rel="alternate" type="text/plain" href="{{ '/llms.txt' | absolute_url }}" title="LLM site summary">
-    {% include json-ld.html %}
+    {% assign ld_include = page.json_ld_include | default: 'json-ld.html' %}
+    {% include {{ ld_include }} %}
     <link rel="icon" href="{{ '/favicon.ico' | relative_url }}" sizes="any">
     <link rel="icon" type="image/svg+xml" href="{{ '/assets/img/favicon.svg' | relative_url }}">
     <link rel="icon" type="image/png" sizes="32x32" href="{{ '/assets/img/favicon-32.png' | relative_url }}">
     <link rel="apple-touch-icon" sizes="180x180" href="{{ '/assets/img/apple-touch-icon.png' | relative_url }}">
     <link rel="manifest" href="{{ '/site.webmanifest' | relative_url }}">
-    <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}?v=11">
-    <link rel="stylesheet" href="{{ '/assets/css/studio-home.css' | relative_url }}?v=12">
-    <link rel="stylesheet" href="{{ '/assets/css/studio-products.css' | relative_url }}?v=3">
-    <link rel="stylesheet" href="{{ '/assets/css/casebook.css' | relative_url }}?v=13">
-    <link rel="stylesheet" href="{{ '/assets/css/case-documents.css' | relative_url }}?v=9">
-    <link rel="stylesheet" href="{{ '/assets/css/case-ledger.css' | relative_url }}?v=9">
-    <link rel="stylesheet" href="{{ '/assets/css/case-tools.css' | relative_url }}?v=9">
-    <link rel="stylesheet" href="{{ '/assets/css/studio-library.css' | relative_url }}?v=14">
+    <!-- BUNDLE:CSS:START -->
+    <link rel="stylesheet" href="{{ '/assets/dist/studio.min.css' | relative_url }}?v=c8085270e4">
+<!-- BUNDLE:CSS:END -->
     <meta name="apple-mobile-web-app-title" content="阿布">
     <meta name="theme-color" content="#fafaf9">
 </head>
 <body class="site-body studio-homepage">
     {{ content }}
-    <script>window.siteConfig = null;</script>
+    <script>window.siteConfig = null; window.__INITIAL_LANG__ = {{ page.lang_code | default: 'zh' | jsonify }};</script>
     <script defer src="{{ '/assets/vendor/vue.global.prod.js' | relative_url }}"></script>
-    <script defer src="{{ '/assets/js/app-core.js' | relative_url }}"></script>
-    <script defer src="{{ '/assets/js/studio-home.js' | relative_url }}?v=13"></script>
-    <script defer src="{{ '/assets/js/studio-products.js' | relative_url }}?v=3"></script>
-    <script defer src="{{ '/assets/js/case-documents.js' | relative_url }}?v=8"></script>
-    <script defer src="{{ '/assets/js/case-ledger.js' | relative_url }}?v=8"></script>
-    <script defer src="{{ '/assets/js/case-tools.js' | relative_url }}?v=8"></script>
-    <script defer src="{{ '/assets/js/casebook.js' | relative_url }}?v=9"></script>
-    <script defer src="{{ '/assets/js/main.js' | relative_url }}?v=12"></script>
+    <script defer src="{{ '/assets/js/app-core.js' | relative_url }}?v=2"></script>
+    <!-- BUNDLE:JS:START -->
+    <script defer src="{{ '/assets/dist/studio-modules.min.js' | relative_url }}?v=0bdf1a9882"></script>
+<!-- BUNDLE:JS:END -->
+    <script defer src="{{ '/assets/js/main.js' | relative_url }}?v=13"></script>
 </body>
 </html>

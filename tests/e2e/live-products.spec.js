@@ -23,7 +23,7 @@ test.describe('自研上线软件小栏位展示与跳转链接测试', () => {
         await expect(glideTile).toBeVisible();
         await expect(glideTile.locator('.bento-product-name')).toHaveText('Glide');
         const glideLink = glideTile.locator('a.bento-product-link');
-        await expect(glideLink).toHaveAttribute('href', 'https://www.glide-ai.fun/');
+        await expect(glideLink).toHaveAttribute('href', 'https://www.glidemac.com/');
         await expect(glideLink).toHaveAttribute('target', '_blank');
         await expect(glideLink).toHaveAttribute('rel', 'noopener noreferrer');
 

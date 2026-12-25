@@ -1,0 +1,95 @@
+---
+layout: seo-page
+title: "Document Intelligence & Scanned PDF Table Extraction Pipeline · Abu Studio"
+description: "Production document intelligence and PDF table extraction pipelines for scans, borderless tables, watermarks, and multi-level outlines. Combine low-level PDF coordinates, OCR-VL layout parsing, and empty-column validation."
+html_lang: en
+og_locale: en_US
+page_canonical: /en/services/document-intelligence/
+hreflang_zh: /services/document-intelligence/
+hreflang_en: /en/services/document-intelligence/
+hreflang_default: /en/services/document-intelligence/
+json_ld_include: seo-jsonld/document-intelligence-en.html
+permalink: /en/services/document-intelligence/
+---
+<header class="seo-header">
+    <div class="seo-header-inner">
+        <a class="seo-brand" href="/en/">
+            <img src="/assets/img/favicon.svg" alt="" width="28" height="28">
+            <span lang="en">Abu Studio</span>
+        </a>
+        <nav class="seo-nav" aria-label="Primary Navigation">
+            <a href="/en/">Studio Home</a>
+            <a href="/en/#case-studies">Interactive Labs</a>
+            <a href="/en/#contact">Contact</a>
+            <a class="seo-lang-switch" href="/services/document-intelligence/" hreflang="zh-Hans">简体中文</a>
+        </nav>
+    </div>
+</header>
+<main class="seo-main" id="main-content">
+    <nav aria-label="Breadcrumb">
+        <ol class="seo-breadcrumb">
+            <li><a href="/en/">Home</a></li>
+            <li aria-hidden="true">/</li>
+            <li><a href="/en/#services">Services</a></li>
+            <li aria-hidden="true">/</li>
+            <li aria-current="page">Document Intelligence &amp; Scanned PDF Table Extraction</li>
+        </ol>
+    </nav>
+    <article>
+        <header class="seo-hero">
+            <p class="seo-eyebrow">Service · Document Intelligence &amp; PDF Parsing</p>
+            <h1>Document Intelligence &amp; Scanned PDF Table Extraction</h1>
+            <p class="seo-lead">Every character can be recognized accurately and the extracted table can still be wrong. A slight scan skew, a missing vertical rule, or a page break shifts units into quantity columns and silently corrupts downstream analytics and RAG. I build coordinate-aware PDF and OCR-VL pipelines that audit every row before it enters your database.</p>
+            <div class="seo-actions">
+                <a class="seo-btn-primary" href="/en/#case-doc_intelligence">Try the Column-Boundary Scan Lab</a>
+                <a class="seo-btn-secondary" href="/en/#contact">Benchmark Your 30 Hardest PDFs</a>
+            </div>
+        </header>
+        <ul class="seo-metrics" aria-label="Key Delivery Metrics"><li class="seo-metric-card"><span class="seo-metric-value">X/Y Box</span><span class="seo-metric-label">Coordinate-preserved cell assignment</span></li><li class="seo-metric-card"><span class="seo-metric-value">Hybrid</span><span class="seo-metric-label">Native PDF stream + OCR-VL routing</span></li><li class="seo-metric-card"><span class="seo-metric-value">Audited</span><span class="seo-metric-label">Empty-column &amp; merged-cell gates</span></li><li class="seo-metric-card"><span class="seo-metric-value">50 Files</span><span class="seo-metric-label">Complex sample regression sign-off</span></li></ul>
+        <section class="seo-section"><h2>Five Silent Failure Modes in PDF Table Extraction</h2><ul class="seo-list"><li>Borderless &amp; Skewed Scans: When row two drifts slightly right, a rigid column cut dumps units or bond ratings into the numeric column.</li><li>Multi-Page Continuation Tables: Naive page-by-page parsers drop table headers on page two, breaking downstream search and SQL joins.</li><li>Broken Document Hierarchies: Long filings without embedded PDF bookmarks lose section context, causing RAG answers to misattribute numbers.</li><li>Stamps, Watermarks &amp; Low-DPI Scans: Uncleaned overlays obscure digits or inject stray symbols into numeric fields.</li><li>Unchecked Empty or Merged Columns: Without an automated table validator, malformed tables silently poison analytics and vector indices.</li></ul></section>
+<section class="seo-section"><h2>Coordinate Extraction + OCR-VL + Automated Table Audits</h2><p>Instead of blindly sending every page to expensive vision LLMs, the pipeline routes each page deterministically: native digital PDFs use low-level character and line coordinates for near-zero marginal cost and exact geometry; scanned, stamped, or image-heavy pages pass through watermark cleanup and OCR-VL layout recovery.</p><p>Before any table is exported to structured JSON, CSV, or RAG-ready Markdown, an automated validator checks header consistency, empty columns, merged tokens, and source-row provenance. Clean pages flow straight through; anomalies flag the exact source page for fast human verification.</p></section>
+        <section class="seo-section">
+        <h2>Raw Vision LLM Calls vs. Engineered Document Intelligence Pipeline</h2>
+        <div class="seo-table-wrap">
+            <table class="seo-table">
+                <thead><tr><th scope="col">Criteria</th><th scope="col">Raw Vision LLM API</th><th scope="col">Coordinate + OCR-VL Pipeline</th></tr></thead>
+                <tbody><tr><th scope="row">Unit Economics</th><td>Expensive per page at scale</td><td>Near-zero cost on native PDFs; selective OCR-VL on scans</td></tr><tr><th scope="row">Table Fidelity</th><td>Prone to hallucinated cells or skipped rows</td><td>Exact X/Y coordinate grouping with automated column validation</td></tr><tr><th scope="row">Multi-Page Context</th><td>Each page parsed in isolation</td><td>Automatic continuation header stitching &amp; outline restoration</td></tr><tr><th scope="row">Private Hosting</th><td>Requires sending sensitive files to cloud APIs</td><td>Self-hosted Docker + Celery pipeline inside your infrastructure</td></tr></tbody>
+            </table>
+        </div>
+    </section>
+        <section class="seo-section" aria-labelledby="seo-faq-heading">
+        <h2 id="seo-faq-heading">Frequently Asked Questions</h2>
+        <div class="seo-faq-list">
+            <details class="seo-faq-item" open><summary>Can this pipeline handle stamped contracts, financial filings, and bilingual English/Chinese PDFs?</summary><p>Yes. It is specifically built for noisy financial reports, holdings schedules, invoices, and stamped multi-column scans, and can be benchmarked directly on 30–50 of your real edge-case documents before full rollout.</p></details><details class="seo-faq-item"><summary>What output formats does the document intelligence pipeline produce?</summary><p>Clean structured JSON/CSV for analytics, layout-preserving Markdown with page and section anchors for enterprise RAG, plus coordinate metadata so reviewers can verify any cell against the source scan.</p></details><details class="seo-faq-item"><summary>Does it require a massive GPU cluster to run privately?</summary><p>No. By handling native digital PDFs deterministically and queueing only scanned/complex pages through Celery workers to OCR-VL, modest private hardware reliably processes thousands of pages per day.</p></details>
+        </div>
+    </section>
+        <section class="seo-section" aria-labelledby="seo-related-heading">
+        <h2 id="seo-related-heading">Related Services & Case Studies</h2>
+        <div class="seo-related-grid"><a class="seo-related-card" href="/en/services/enterprise-rag/">
+                <span class="seo-related-tag">Service</span>
+                <strong>Enterprise RAG Consulting &amp; Private Production Delivery</strong>
+                <span>Senior enterprise RAG consulting from a Shanghai one-person software studio (OPC). Fix bad citations, broken P…</span>
+            </a><a class="seo-related-card" href="/en/cases/financial-report-rag/">
+                <span class="seo-related-tag">Case Study</span>
+                <strong>Financial Report RAG: Keeping Citations Anchored to the Right Issue &amp; Page</strong>
+                <span>How a mid-sized investment research team replaced manual report entry with a private time-aware RAG engine: 32…</span>
+            </a><a class="seo-related-card" href="/en/services/ai-automation-consultant/">
+                <span class="seo-related-tag">Service</span>
+                <strong>AI Automation Consultant for Auditable Production Workflows</strong>
+                <span>Hands-on AI automation consultant running a Shanghai one-person software company (OPC). Ship auditable multi-t…</span>
+            </a></div>
+    </section>
+    </article>
+</main>
+<footer class="seo-footer">
+    <div class="seo-footer-inner">
+        <span>© 2026 Abu Studio · Shanghai One-Person Software Company (OPC)</span>
+        <div class="seo-footer-links">
+            <a href="/en/">Studio Home</a>
+            <a href="https://www.glidemac.com/" target="_blank" rel="noopener noreferrer">Glide (glidemac.com)</a>
+            <a href="https://app.soumaijia.cn/" target="_blank" rel="noopener noreferrer">CrossLeads</a>
+            <a href="https://github.com/BriskyGates" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a href="/llms.txt">llms.txt</a>
+        </div>
+    </div>
+</footer>

@@ -146,10 +146,22 @@ npm run icons          # 需要 Playwright 浏览器：npx playwright install ch
 
 ---
 
-## 自定义域名（可选）
+## 自定义独立域名（1 分钟一键切换与无损 301 迁移）
 
-1. 在仓库根目录创建 `CNAME` 文件，写入域名（例如：`example.com`）
-2. 在域名 DNS 中添加 CNAME 记录指向 `你的用户名.github.io`
+站点已将所有绝对 URL 收敛至根目录单一配置源 [`site.config.json`](site.config.json)。购买好独立域名（如 `abustudio.dev` 或 `briskygates.com`）后，只需 3 步即可全站切换：
+
+1. 编辑 `site.config.json`，将 `customDomain` 改为你的新域名（例如 `"customDomain": "abustudio.dev"`），若有新域名的 Google/Bing meta 验证码可顺手填入 `verification.googleMeta` / `verification.bingMeta`。
+2. 本地执行：
+   ```bash
+   npm run build        # 自动同步 CNAME、_config.yml、robots.txt、sitemap.xml、13 个页面 canonical/hreflang、JSON-LD 与 llms.txt
+   npm run icons        # 可选：刷新 og-cover.png 底部展示的新域名
+   npm test && npm run test:e2e
+   git add -A && git commit -m "chore: migrate to custom domain" && git push
+   ```
+3. DNS 与站长后台：
+   - **方案 A（推荐 · Cloudflare Pages）**：在 Cloudflare Pages 绑定本仓库并接入自定义域名，自动获得全球边缘加速与 HTTPS；原 GitHub Pages 放 `CNAME` 后旧址 `briskygates.github.io` 自动 301 重定向到新域名，100% 保留权重。
+   - **方案 B（GitHub Pages 原生）**：在 DNS 中为根域配置 GitHub Pages 的 4 条 A 记录（或 Cloudflare CNAME Flattening 指向 `briskygates.github.io`），并在仓库 Settings → Pages 开启 Enforce HTTPS。
+   - 上线后在 Google Search Console 新增 **网域属性（Domain Property）**，在 Bing Webmaster 提交新域名 `/sitemap.xml`，最后执行 `npm run seo:indexnow` 立即触发全站 13 页秒级推送。
 
 ---
 

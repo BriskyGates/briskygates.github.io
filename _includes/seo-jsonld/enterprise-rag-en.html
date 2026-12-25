@@ -1,0 +1,97 @@
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://briskygates.github.io/en/services/enterprise-rag/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Abu Studio",
+          "item": "https://briskygates.github.io/en/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Services",
+          "item": "https://briskygates.github.io/en/#services"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Enterprise RAG Consulting & Private Production Delivery",
+          "item": "https://briskygates.github.io/en/services/enterprise-rag/"
+        }
+      ]
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://briskygates.github.io/en/services/enterprise-rag/#webpage",
+      "url": "https://briskygates.github.io/en/services/enterprise-rag/",
+      "name": "Enterprise RAG Consulting & Private Knowledge Base Engineering · Abu Studio",
+      "description": "Senior enterprise RAG consulting from a Shanghai one-person software studio (OPC). Fix bad citations, broken PDF tables & stale excerpts with private Docker deployment, 320ms P95 latency, and 50-sample benchmark acceptance.",
+      "inLanguage": "en",
+      "dateModified": "2026-12-25",
+      "isPartOf": {
+        "@id": "https://briskygates.github.io/#website"
+      },
+      "breadcrumb": {
+        "@id": "https://briskygates.github.io/en/services/enterprise-rag/#breadcrumb"
+      }
+    },
+    {
+      "@type": "Service",
+      "@id": "https://briskygates.github.io/en/services/enterprise-rag/#service",
+      "name": "Enterprise RAG Consulting & Private Production Delivery",
+      "serviceType": "Enterprise RAG Consulting",
+      "description": "Senior enterprise RAG consulting from a Shanghai one-person software studio (OPC). Fix bad citations, broken PDF tables & stale excerpts with private Docker deployment, 320ms P95 latency, and 50-sample benchmark acceptance.",
+      "url": "https://briskygates.github.io/en/services/enterprise-rag/",
+      "areaServed": [
+        "CN",
+        "US",
+        "SG",
+        "HK",
+        "TW"
+      ],
+      "provider": {
+        "@type": "Organization",
+        "@id": "https://briskygates.github.io/#organization",
+        "name": "Abu Studio",
+        "url": "https://briskygates.github.io"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://briskygates.github.io/en/services/enterprise-rag/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Do we need to rebuild our existing RAG stack from scratch?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. We can start with a Production Readiness Audit using 30 of your hardest real documents to pinpoint whether errors stem from PDF parsing, chunking, hybrid recall, or reranking—then fix only the bottleneck module."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can the entire enterprise RAG pipeline run privately inside our VPC or on-premise servers?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. FastAPI gateways, Celery workers, Milvus/pgvector indices, and rerankers are packaged as private Docker images that connect to local open-weights models or approved private endpoints with zero external leakage."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How is RAG consulting scoped and accepted?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "We start with a 15-minute fit check using one redacted sample. Before engineering begins, we agree on exact module boundaries, target outputs, and a 50-document evaluation benchmark so acceptance is 100% objective."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>

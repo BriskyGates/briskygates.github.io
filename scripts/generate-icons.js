@@ -16,7 +16,9 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { chromium } = require('@playwright/test');
 const { escapeHtml } = require('./lib/escape');
+const { loadSiteConfig } = require('./lib/site-config');
 const { profile, ui } = require('../assets/data/homeConfig.json');
+const siteConfig = loadSiteConfig();
 
 const root = path.join(__dirname, '..');
 const imgDir = path.join(root, 'assets', 'img');
@@ -153,7 +155,7 @@ function ogCoverHtml() {
       </div>
     </div>
   </div>
-  <div class="footer"><span>${escapeHtml(casebook.heading)} · ${escapeHtml(caseLabels.join(' / '))}</span><b>briskygates.github.io</b></div>
+  <div class="footer"><span>${escapeHtml(casebook.heading)} · ${escapeHtml(caseLabels.join(' / '))}</span><b>${escapeHtml(siteConfig.host)}</b></div>
 </body></html>`;
 }
 

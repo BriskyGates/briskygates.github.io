@@ -25,11 +25,27 @@
         return SUPPORTED_LANGS.includes(lang);
     }
 
-    function detectCurrentLanguage(search, savedLang, hasSiteConfig) {
+    function detectPathLanguage(pathname) {
+        const clean = String(pathname || '').replace(/^\/briskygates\.github\.io/, '');
+        if (/^\/en(\/|$)/i.test(clean)) {
+            return 'en';
+        }
+        if (/^\/zh-hant(\/|$)/i.test(clean)) {
+            return 'zh-Hant';
+        }
+        return null;
+    }
+
+    function detectCurrentLanguage(search, savedLang, hasSiteConfig, pathname) {
         const urlParams = new URLSearchParams(search || '');
         const langParam = urlParams.get('lang');
         if (isSupportedLang(langParam)) {
             return langParam;
+        }
+
+        const pathLang = detectPathLanguage(pathname);
+        if (pathLang) {
+            return pathLang;
         }
 
         // 根路径/无 lang 参数时始终以官方主力版本 zh 为准，防止本地旧缓存劫持主页
@@ -122,6 +138,7 @@
         SUPPORTED_LANGS,
         LANGUAGE_OPTIONS,
         getBasePath,
+        detectPathLanguage,
         isSupportedLang,
         detectCurrentLanguage,
         getConfigPathForLang,

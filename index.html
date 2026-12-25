@@ -1,7 +1,16 @@
 ---
 layout: default
-title: 阿布软件工作室 · 一人公司（OPC）的产品与工程案例
-description: 阿布在上海经营一人公司（OPC），开发 Glide 和 CrossLeads 搜买家，也为企业做研报检索、文档解析和自动对账。
+title: "阿布软件工作室 · 企业级 RAG、PDF 文档解析与一人公司（OPC）工程案例"
+description: "阿布（BriskyGates）在上海经营软件一人公司（OPC），独立研发 macOS 鼠标手势分屏工具 Glide 与外贸海关数据获客系统 CrossLeads 搜买家，并为企业私有化交付金融研报检索（RAG）、复杂扫描 PDF 表格坐标解析、AI 工作流自动化与交易自动对账系统，提供 50 份真实样本基准集客观验收。"
+lang_code: zh
+html_lang: zh-CN
+og_locale: zh_CN
+page_canonical: /
+hreflang_zh: /
+hreflang_zh_hant: /zh-hant/
+hreflang_en: /en/
+hreflang_default: /en/
+json_ld_include: json-ld.html
 ---
 
 <template id="vue-app-template">
@@ -410,6 +419,12 @@ description: 阿布在上海经营一人公司（OPC），开发 Glide 和 Cross
 
         <!-- Site Footer -->
         <footer class="site-footer">
+            <nav class="site-footer-topics" :aria-label="footerTopicsLabel">
+                <p class="site-footer-topics__label">{{ footerTopicsLabel }}</p>
+                <div class="site-footer-topics__list">
+                    <a v-for="topic in footerTopics" :key="topic.href" :href="topic.href" class="site-footer-topic-link">{{ topic.label }}</a>
+                </div>
+            </nav>
             <div class="site-footer-inner">
                 <div class="site-footer-brand">
                     <div class="site-footer-name-row">
@@ -445,7 +460,7 @@ description: 阿布在上海经营一人公司（OPC），开发 Glide 和 Cross
                         </svg>
                         <span>GitHub</span>
                     </a>
-                    <a href="llms.txt" class="footer-link" aria-label="LLM context document">
+                    <a href="/llms.txt" class="footer-link" aria-label="LLM context document">
                         <span>llms.txt</span>
                     </a>
                 </div>
@@ -479,7 +494,7 @@ description: 阿布在上海经营一人公司（OPC），开发 Glide 和 Cross
 <!-- PRERENDER:START -->
 <div class="app-shell-inner studio-homepage">
         <header class="studio-header"><div class="studio-header-inner">
-            <a href="#home" class="studio-brand"><img src="assets/img/favicon.svg" alt="" width="29" height="29"><span class="brand-handle" lang="en">Abu Studio</span></a>
+            <a href="#home" class="studio-brand"><img src="/assets/img/favicon.svg" alt="" width="29" height="29"><span class="brand-handle" lang="en">Abu Studio</span></a>
             <nav class="sidebar-nav" aria-label="页面导航"><a class="nav-item" href="#showcase">作品</a><a class="nav-item" href="#case-studies">工程案例</a><a class="nav-item" href="#studio-library">工作室</a><a class="nav-item" href="#contact">联系</a></nav>
         </div></header>
         <main class="main-view" id="main-content">
@@ -492,7 +507,7 @@ description: 阿布在上海经营一人公司（OPC），开发 Glide 和 Cross
       <div class="studio-feature-frame"><article class="studio-feature-panel studio-feature-panel--glide bento-product-tile" id="feature-panel-glide" data-feature-panel="glide" data-work="glide" data-platform="macOS 13+ · Swift 6" data-intro="Mac 外接鼠标手势、平滑滚轮与窗口分屏四合一" role="tabpanel" aria-labelledby="feature-tab-glide">
       <div class="studio-feature-copy">
         <div class="studio-feature-brand">
-          <img class="work-mark" src="assets/img/studio/glide-app-icon.webp" alt="" width="40" height="40">
+          <img class="work-mark" src="/assets/img/studio/glide-app-icon.webp" alt="" width="40" height="40">
           <p class="studio-feature-product work-brand"><span class="bento-product-name" lang="en">Glide</span> <span class="work-brand-zh">妙划</span></p>
           <span class="studio-feature-platform">macOS 13+ · Swift 6</span>
         </div>
@@ -501,8 +516,8 @@ description: 阿布在上海经营一人公司（OPC），开发 Glide 和 Cross
         <ul class="studio-feature-pills"><li>八向手势 · 防抖右键</li><li>21 种分屏 + Option 拖移</li><li>滚轮独立反向 · 120Hz</li><li>25 MB 原生 · 核心免费</li></ul>
         <p class="studio-feature-meta">Swift 6 原生四合一 · 零录屏权限窗口切换 · 在线外设实验室</p>
         <div class="studio-feature-actions">
-          <a id="launch-glide" class="studio-feature-cta" href="https://www.glide-ai.fun/" data-studio-demo="glide" data-open="glide">试划窗口手势</a>
-          <a class="studio-feature-site work-link bento-product-link" href="https://www.glide-ai.fun/" target="_blank" rel="noopener noreferrer" aria-label="访问 Glide 官网"><span>产品官网</span><span class="studio-feature-site-arrow" aria-hidden="true">↗</span></a>
+          <a id="launch-glide" class="studio-feature-cta" href="https://www.glidemac.com/" data-studio-demo="glide" data-open="glide">试划窗口手势</a>
+          <a class="studio-feature-site work-link bento-product-link" href="https://www.glidemac.com/" target="_blank" rel="noopener noreferrer" aria-label="访问 Glide 官网"><span>产品官网</span><span class="studio-feature-site-arrow" aria-hidden="true">↗</span></a>
         </div>
       </div>
       <div class="studio-feature-visual studio-feature-visual--glide">
@@ -517,7 +532,7 @@ description: 阿布在上海经营一人公司（OPC），开发 Glide 和 Cross
     </article><article class="studio-feature-panel studio-feature-panel--freight bento-product-tile" id="feature-panel-freight" data-feature-panel="freight" data-work="freight" data-platform="Web SaaS · 外贸获客" data-intro="从海关提单锁定海外采购商与关键决策人" role="tabpanel" aria-labelledby="feature-tab-freight" hidden>
       <div class="studio-feature-copy">
         <div class="studio-feature-brand">
-          <img class="work-mark" src="assets/img/studio/crossleads-mark.svg" alt="" width="40" height="40">
+          <img class="work-mark" src="/assets/img/studio/crossleads-mark.svg" alt="" width="40" height="40">
           <p class="studio-feature-product work-brand bento-product-name"><span lang="en">CrossLeads</span> <span class="work-brand-zh">搜买家</span></p>
           <span class="studio-feature-platform">Web SaaS · 外贸获客</span>
         </div>
@@ -768,15 +783,15 @@ description: 阿布在上海经营一人公司（OPC），开发 Glide 和 Cross
             <div class="delivery-record">
                 <ol class="delivery-stages"><li><div class="delivery-stage-head"><span class="delivery-step-num" aria-hidden="true">01</span><h3>先把误触重现出来</h3></div><p>我把同一个右键操作拆成原地轻点、带一点抖动的短按、按住划线三种输入。前两种都应该打开当前应用的菜单，第三种才可能触发窗口操作。</p></li><li><div class="delivery-stage-head"><span class="delivery-step-num" aria-hidden="true">02</span><h3>把显示轨迹和执行动作分开</h3></div><p>我让 Glide 等拖动达到一定距离再显示轨迹，按住停留时仍可看提示。松手后，有明确方向或形成闭环的路径才算手势。一次轻点即使带着微抖，仍会把右键点击送回原应用。</p></li><li><div class="delivery-stage-head"><span class="delivery-step-num" aria-hidden="true">03</span><h3>把边界写进测试，随版本交付</h3></div><p>我为点击、抖动和有效笔画写了回归测试，也修正了补发右键点击的时间戳和松开时序。Glide 1.1.8 在更新说明中记录了菜单修复，并提供 Apple 芯片版和通用版安装包。</p></li></ol>
                 <aside class="delivery-proof" aria-labelledby="delivery-proof-title">
-                    <div class="delivery-build"><div><img src="assets/img/studio/glide-app-icon.webp" width="36" height="36" alt="">
+                    <div class="delivery-build"><div><img src="/assets/img/studio/glide-app-icon.webp" width="36" height="36" alt="">
                         <strong lang="en">Glide <span>1.1.8</span></strong></div>
                         <time datetime="2026-10-31">2026.10.31</time></div>
                     <h3 id="delivery-proof-title">三种输入，各自应该发生什么？</h3>
                     <table aria-labelledby="delivery-proof-title"><thead><tr><th scope="col">输入</th><th scope="col">预期结果</th></tr></thead><tbody><tr><th scope="row">原地短按右键</th><td>当前应用打开右键菜单。</td></tr><tr><th scope="row">短按时手轻微抖动，没有划出方向</th><td>菜单仍在按下的位置打开。</td></tr><tr><th scope="row">使用默认全局手势，按住右键向上划后松开</th><td>当前窗口最大化。</td></tr></tbody></table>
                     <ul class="delivery-sources">
                         <li><a href="https://www.v2ex.com/t/1244175?p=1#r_18126913">V2EX 用户反馈</a></li>
-                        <li><a href="https://glide-ai.fun/#changelog">看 Glide 1.1.8 更新说明</a></li>
-                        <li><a href="https://glide-ai.fun/downloads/Glide_v1.1.8_arm64.dmg.sha256">安装包校验记录</a></li>
+                        <li><a href="https://www.glidemac.com/#changelog">看 Glide 1.1.8 更新说明</a></li>
+                        <li><a href="https://www.glidemac.com/downloads/Glide_v1.1.8_arm64.dmg.sha256">安装包校验记录</a></li>
                     </ul>
                     <p class="delivery-evolution">持续演进至 v1.1.45：在保留这套防抖状态机的基础上，新增 21 种分屏吸附、按住 Option 任意位置拖移与近角缩放、外接滚轮独立反向与 120Hz 平滑滚动、7 维游戏防误触及在线外设实验室，常驻内存仍控制在 25–50 MB。</p>
                 </aside>
@@ -795,6 +810,12 @@ description: 阿布在上海经营一人公司（OPC），开发 Glide 和 Cross
                 <details class="library-chapter"><summary>合作方式</summary><ul id="services" class="library-page"><li><strong>15 分钟需求澄清与可行性判断</strong> · 先对齐问题类型与是否匹配。带上你的场景与痛点在线直聊，只做归类与可行性建议，不写套话 PPT。</li><li><strong>现状技术诊断包</strong> · 带上企业最脏的 30 份数据现场闭门跑分。输出架构草图、风险雷达与优先级清单。效果不达标分文不取；后续签约全案 100% 全额抵扣。</li><li><strong>标杆工程交付全案</strong> · 由阿布亲自下场攻坚核心管线，交付自研容器私有化引擎并上线投产。为企业替代 3-4 个初级岗位，当年投资回报率超 200%。</li><li><strong>常年架构技术顾问 (按月协同)</strong> · 作为外部虚拟技术合伙人/CTO，深度参与每周架构评审、关键技术拍板、突发生产故障 2 小时急诊排障与代码审计。锁定防范围蔓延。</li><li><strong>关键模块工程交付</strong> · 固定范围与预算交付：PDF 复杂解析管线、时效 Rerank 网关或 Bot 自动化对账系统。封存 50 份基准测试集客观验收。</li></ul></details>
             </section>
             <section id="contact" class="content-section"><div class="section-head"><h2>聊聊你的项目</h2><p>你们现在怎么做？哪一步最费时间？</p></div></section>
+            <footer class="site-footer">
+                <nav class="site-footer-topics" aria-label="深度专题与语言版本">
+                    <p class="site-footer-topics__label">深度专题与语言版本</p>
+                    <div class="site-footer-topics__list"><a class="site-footer-topic-link" href="/services/enterprise-rag/">企业级 RAG 架构咨询</a><a class="site-footer-topic-link" href="/services/ai-automation/">AI 自动化工程顾问</a><a class="site-footer-topic-link" href="/services/document-intelligence/">复杂 PDF 文档智能</a><a class="site-footer-topic-link" href="/cases/financial-report-rag/">金融研报 RAG 案例</a><a class="site-footer-topic-link" href="/cases/glide-macos-window-manager/">Glide macOS 分屏手记</a><a class="site-footer-topic-link" href="/en/">English</a><a class="site-footer-topic-link" href="/zh-hant/">繁體中文</a></div>
+                </nav>
+            </footer>
         </main>
     </div>
 <!-- PRERENDER:END -->

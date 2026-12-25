@@ -1,9 +1,9 @@
-[🌐 在线主页](https://briskygates.github.io) · [部署与开发文档](DEPLOY.md)
+[🌐 在线主页](https://briskygates.github.io/) · [English](https://briskygates.github.io/en/) · [部署与开发文档](DEPLOY.md)
 
-<!-- 本文件由 npm run build 根据 assets/data/homeConfig.json 自动生成，请勿手改 -->
-# 阿布软件工作室 · 一人公司（OPC）的产品与工程案例
+<!-- 本文件由 npm run build 根据 assets/data/homeConfig.json 与 site.config.json 自动生成，请勿手改 -->
+# 阿布软件工作室 · 企业级 RAG、PDF 文档解析与一人公司（OPC）工程案例
 
-> 阿布在上海经营一人公司（OPC），开发 Glide 和 CrossLeads 搜买家，也为企业做研报检索、文档解析和自动对账。
+> 阿布（BriskyGates）在上海经营软件一人公司（OPC），独立研发 macOS 鼠标手势分屏工具 Glide 与外贸海关数据获客系统 CrossLeads 搜买家，并为企业私有化交付金融研报检索（RAG）、复杂扫描 PDF 表格坐标解析、AI 工作流自动化与交易自动对账系统，提供 50 份真实样本基准集客观验收。
 
 ## 个人简介
 
@@ -329,7 +329,7 @@ PDF 解析 / OCR-VL / 去水印 / 表格识别 / 目录还原 / 结构化抽取
 > 从 Mac 原生鼠标手势与窗口效率，到外贸买家精准开发，两款自研软件均可在线体验。
 
 ### Glide (macOS 13+ · Swift 6)
-- 官网/体验链接: https://www.glide-ai.fun/
+- 官网/体验链接: https://www.glidemac.com/
 - 本地仓库: wgestures_abu
 - 状态: macOS 原生 · v1.1.45
 - 概述: Mac 外接鼠标手势、平滑滚轮与窗口分屏四合一
@@ -356,7 +356,9 @@ AI 的价值在落地——可观测、可回滚、可维护。我不卖概念�
 
 ## 机器可读数据源
 
-- 站点: https://briskygates.github.io
+- 站点: https://briskygates.github.io/
+- English Site: https://briskygates.github.io/en/
+- 繁體中文站: https://briskygates.github.io/zh-hant/
 - 中文配置 JSON: https://briskygates.github.io/assets/data/homeConfig.json
 - 英文配置 JSON: https://briskygates.github.io/assets/data/homeConfig.en.json
 - llms.txt: https://briskygates.github.io/llms.txt
@@ -364,9 +366,10 @@ AI 的价值在落地——可观测、可回滚、可维护。我不卖概念�
 
 ---
 
-**阿布** · 阿布在上海经营一人公司（OPC），开发 Glide 和 CrossLeads 搜买家，也为企业做研报检索、文档解析和自动对账。
+**阿布** · 阿布（BriskyGates）在上海经营软件一人公司（OPC），独立研发 macOS 鼠标手势分屏工具 Glide 与外贸海关数据获客系统 CrossLeads 搜买家，并为企业私有化交付金融研报检索（RAG）、复杂扫描 PDF 表格坐标解析、AI 工作流自动化与交易自动对账系统，提供 50 份真实样本基准集客观验收。
 
-- 站点：https://briskygates.github.io
+- 站点：https://briskygates.github.io/
+- English：https://briskygates.github.io/en/
 - 爱发电：https://afdian.com/a/abuai
-- 仓库：https://github.com/briskygates/briskygates.github.io
-- 修改内容请编辑 `assets/data/homeConfig.json`，然后执行 `npm run build` 并推送
+- 仓库：https://github.com/BriskyGates/briskygates.github.io
+- 修改内容请编辑 `assets/data/homeConfig.json` 或 `site.config.json`，然后执行 `npm run build` 并推送

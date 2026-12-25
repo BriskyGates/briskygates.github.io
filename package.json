@@ -7,6 +7,9 @@
   "scripts": {
     "postinstall": "node scripts/vendor-vue.js",
     "build": "node scripts/build.js",
+    "sync:locales": "node scripts/generate-zh-hant-config.js && node scripts/generate-plain-config.js && node scripts/generate-plain-en-config.js && node scripts/generate-plain-hant-config.js",
+    "seo:indexnow": "node scripts/submit-indexnow.js",
+    "seo:indexnow:dry": "node scripts/submit-indexnow.js --dry-run",
     "icons": "node scripts/generate-icons.js",
     "dev": "node tests/helpers/build-fixture.js && node tests/helpers/serve-fixture.js",
     "test": "node --test tests/*.test.js",

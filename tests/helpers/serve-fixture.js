@@ -1,9 +1,11 @@
+'use strict';
+
 const http = require('node:http');
 const fs = require('node:fs');
 const path = require('node:path');
 
 const ROOT = path.join(__dirname, '../..');
-const FIXTURE = path.join(__dirname, '../fixtures/site/index.html');
+const FIXTURE_DIR = path.join(__dirname, '../fixtures/site');
 const PORT = Number(process.env.PORT || process.env.TEST_SERVER_PORT || 4174);
 
 const MIME = {
@@ -35,24 +37,54 @@ function sendFile(res, filePath) {
     });
 }
 
-const server = http.createServer((req, res) => {
-    const url = req.url.split('?')[0];
+function safeResolve(baseDir, urlPath) {
+    const resolved = path.resolve(baseDir, '.' + urlPath);
+    if (!resolved.startsWith(baseDir)) {
+        return null;
+    }
+    return resolved;
+}
 
-    if (url === '/' || url === '/index.html') {
-        sendFile(res, FIXTURE);
+const server = http.createServer((req, res) => {
+    const rawUrl = (req.url || '/').split('?')[0];
+
+    if (rawUrl === '/' || rawUrl === '/index.html') {
+        sendFile(res, path.join(FIXTURE_DIR, 'index.html'));
         return;
     }
 
-    if (url === '/vendor/vue.global.js' || url === '/assets/vendor/vue.global.prod.js') {
+    if (rawUrl === '/vendor/vue.global.js' || rawUrl === '/assets/vendor/vue.global.prod.js') {
         const vuePath = path.join(ROOT, 'assets/vendor/vue.global.prod.js');
         const fallback = path.join(ROOT, 'node_modules/vue/dist/vue.global.prod.js');
         sendFile(res, fs.existsSync(vuePath) ? vuePath : fallback);
         return;
     }
 
-    if (url.startsWith('/assets/')) {
-        sendFile(res, path.join(ROOT, url));
+    if (rawUrl.startsWith('/assets/')) {
+        const assetPath = safeResolve(ROOT, rawUrl);
+        if (assetPath && fs.existsSync(assetPath)) {
+            sendFile(res, assetPath);
+            return;
+        }
+    }
+
+    // Serve generated fixture subpages (/en/, /zh-hant/, /services/*, /cases/*)
+    const candidatePath = rawUrl.endsWith('/')
+        ? path.join(rawUrl, 'index.html')
+        : (path.extname(rawUrl) ? rawUrl : path.join(rawUrl, 'index.html'));
+    const fixtureTarget = safeResolve(FIXTURE_DIR, candidatePath);
+    if (fixtureTarget && fs.existsSync(fixtureTarget)) {
+        sendFile(res, fixtureTarget);
         return;
+    }
+
+    // Serve root static SEO artifacts (/sitemap.xml, /robots.txt, /llms.txt, etc.)
+    if (/^\/[^/]+\.(xml|txt|ico|webmanifest|html)$/.test(rawUrl)) {
+        const rootTarget = safeResolve(ROOT, rawUrl);
+        if (rootTarget && fs.existsSync(rootTarget)) {
+            sendFile(res, rootTarget);
+            return;
+        }
     }
 
     res.writeHead(404);

@@ -1,6 +1,6 @@
-# Abu Studio · Products and engineering from a one-person company (OPC)
+# Abu Studio · Enterprise RAG, PDF Extraction & AI Automation OPC
 
-> I run Abu Studio, a one-person company (OPC) in Shanghai. Try Glide and CrossLeads, or explore my work on financial report search, PDF extraction and account reconciliation.
+> Shanghai one-person software studio (OPC) building Glide for macOS & CrossLeads, plus private enterprise RAG consulting, PDF table extraction & AI automation.
 
 ## 个人简介
 
@@ -25,7 +25,7 @@ I delayed the trail until the pointer had moved far enough. Holding still can br
 ### Test the boundary and ship the fix
 I wrote regression tests for clicks, small movements and deliberate strokes. I also corrected the timing of the mouse-down and mouse-up events sent back to the app. The Glide 1.1.8 release notes describe the menu fix, with Apple silicon and universal Mac installers available.
 
-[Read how I shipped the Glide fix](https://briskygates.github.io/#glide-delivery)
+[Read how I shipped the Glide fix](https://briskygates.github.io/en/#glide-delivery)
 
 ## Production Cases
 
@@ -326,7 +326,7 @@ Fixed-scope modules: PDF coordinate parsing pipeline, temporal authority Rerank,
 > Native macOS workspace control and global B2B buyer intelligence, live from my studio.
 
 ### Glide (macOS 13+ · Swift 6)
-- 官网/体验链接: https://www.glide-ai.fun/
+- 官网/体验链接: https://www.glidemac.com/
 - 本地仓库: wgestures_abu
 - 状态: Native macOS · v1.1.45
 - 概述: 4-in-1 mouse gestures, smooth scroll & window snapping for Mac
@@ -353,7 +353,9 @@ AI value is production — observable, rollback-ready, maintainable. I do not se
 
 ## 机器可读数据源
 
-- 站点: https://briskygates.github.io
+- 站点: https://briskygates.github.io/
+- English Site: https://briskygates.github.io/en/
+- 繁體中文站: https://briskygates.github.io/zh-hant/
 - 中文配置 JSON: https://briskygates.github.io/assets/data/homeConfig.json
 - 英文配置 JSON: https://briskygates.github.io/assets/data/homeConfig.en.json
 - llms.txt: https://briskygates.github.io/llms.txt

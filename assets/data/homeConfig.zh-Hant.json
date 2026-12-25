@@ -1,7 +1,7 @@
 {
   "ui": {
-    "pageTitle": "阿布軟件工作室 · 一人公司（OPC）的產品與工程案例",
-    "pageDescription": "阿布在上海經營一人公司（OPC），開發 Glide 和 CrossLeads 搜買家，也為企業做研報檢索、文檔解析和自動對賬。",
+    "pageTitle": "阿布軟件工作室 · 企業級 RAG、PDF 文檔解析與一人公司（OPC）工程案例",
+    "pageDescription": "阿布（BriskyGates）在上海經營軟件一人公司（OPC），獨立研發 macOS 鼠標手勢分屏工具 Glide 與外貿海關數據獲客系統 CrossLeads 搜買家，併為企業私有化交付金融研報檢索（RAG）、複雜掃描 PDF 表格座標解析、AI 工作流自動化與交易自動對賬系統，提供 50 份真實樣本基準集客觀驗收。",
     "labelSuffix": "：",
     "searchPlaceholder": "探索 1.5 萬技術診斷包、標杆交付全案與落地案例…",
     "heroCtaPrimary": "看我的作品",
@@ -979,7 +979,7 @@
         "name": "Glide",
         "icon": "🚀",
         "accent": "#6366f1",
-        "url": "https://www.glide-ai.fun/",
+        "url": "https://www.glidemac.com/",
         "repo": "wgestures_abu",
         "platform": "macOS 13+ · Swift 6",
         "badge": "macOS 原生 · v1.1.45",

@@ -2,8 +2,8 @@
     'use strict';
 
     const products = [
-        { key: 'glide', label: 'Glide', image: 'assets/img/studio/glide-in-motion.webp', id: 'glide_ai' },
-        { key: 'freight', label: 'CrossLeads', image: 'assets/img/studio/crossleads-at-sea.webp', id: 'crossleads_soumaijia' }
+        { key: 'glide', label: 'Glide', image: '/assets/img/studio/glide-in-motion.webp', id: 'glide_ai' },
+        { key: 'freight', label: 'CrossLeads', image: '/assets/img/studio/crossleads-at-sea.webp', id: 'crossleads_soumaijia' }
     ];
 
     const entities = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
@@ -54,15 +54,15 @@
             <div class="delivery-record">
                 <ol class="delivery-stages">${stages}</ol>
                 <aside class="delivery-proof" aria-labelledby="delivery-proof-title">
-                    <div class="delivery-build"><div><img src="assets/img/studio/glide-app-icon.webp" width="36" height="36" alt="">
+                    <div class="delivery-build"><div><img src="/assets/img/studio/glide-app-icon.webp" width="36" height="36" alt="">
                         <strong lang="en">Glide <span>1.1.8</span></strong></div>
                         <time datetime="2026-10-31">2026.10.31</time></div>
                     <h3 id="delivery-proof-title">${escape(story.proofTitle)}</h3>
                     <table aria-labelledby="delivery-proof-title"><thead><tr><th scope="col">${escape(story.proofColumns[0])}</th><th scope="col">${escape(story.proofColumns[1])}</th></tr></thead><tbody>${checks}</tbody></table>
                     <ul class="delivery-sources">
                         <li><a href="https://www.v2ex.com/t/1244175?p=1#r_18126913">${escape(story.feedbackLabel)}</a></li>
-                        <li><a href="https://glide-ai.fun/#changelog">${escape(story.releaseLabel)}</a></li>
-                        <li><a href="https://glide-ai.fun/downloads/Glide_v1.1.8_arm64.dmg.sha256">${escape(story.checksumLabel)}</a></li>
+                        <li><a href="https://www.glidemac.com/#changelog">${escape(story.releaseLabel)}</a></li>
+                        <li><a href="https://www.glidemac.com/downloads/Glide_v1.1.8_arm64.dmg.sha256">${escape(story.checksumLabel)}</a></li>
                     </ul>
                     ${evolution}
                 </aside>

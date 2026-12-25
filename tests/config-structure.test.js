@@ -191,16 +191,26 @@ test('语言配置文件不含 UTF-8 BOM', () => {
         });
 });
 
-test('robots.txt 指向 sitemap 且 _config 排除测试目录', () => {
+test('robots.txt 指向 sitemap 且 _config 排除测试目录与冗余大图', () => {
+    const siteConfig = JSON.parse(fs.readFileSync(path.join(ROOT, 'site.config.json'), 'utf8'));
+    const siteUrl = siteConfig.customDomain
+        ? `https://${siteConfig.customDomain}`
+        : siteConfig.siteUrl.replace(/\/+$/, '');
     const robots = fs.readFileSync(path.join(ROOT, 'robots.txt'), 'utf8');
     const config = fs.readFileSync(path.join(ROOT, '_config.yml'), 'utf8');
     const sitemap = fs.readFileSync(path.join(ROOT, 'sitemap.xml'), 'utf8');
-    assert.match(robots, /Sitemap: https:\/\/briskygates\.github\.io\/sitemap\.xml/);
+    assert.match(robots, new RegExp(`Sitemap: ${siteUrl.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}/sitemap\\.xml`));
     assert.match(sitemap, /^<\?xml version="1.0" encoding="UTF-8"\?>/);
+    assert.match(sitemap, /xmlns:xhtml="http:\/\/www\.w3\.org\/1999\/xhtml"/);
     assert.doesNotMatch(sitemap, /^---/);
-    assert.match(sitemap, /<loc>https:\/\/briskygates\.github\.io\/<\/loc>/);
-    assert.match(sitemap, /<loc>https:\/\/briskygates\.github\.io\/llms-full\.txt<\/loc>/);
+    assert.ok(sitemap.includes(`<loc>${siteUrl}/</loc>`));
+    assert.ok(sitemap.includes(`<loc>${siteUrl}/en/</loc>`));
+    assert.ok(sitemap.includes(`<loc>${siteUrl}/zh-hant/</loc>`));
+    assert.ok(sitemap.includes(`<loc>${siteUrl}/en/services/enterprise-rag/</loc>`));
+    assert.doesNotMatch(sitemap, /llms-full\.txt/, 'sitemap.xml 应保持纯净 HTML 页面，不再混入 .txt 文件');
     assert.doesNotMatch(sitemap, /googleba2439275fc52107/);
     assert.match(config, /- tests\//);
     assert.match(config, /- DEPLOY\.md/);
+    assert.match(config, /- 318b16fd5db097f56bc41e41a1da6149\.png/);
+    assert.doesNotMatch(config, /google_site_verification:\s*"googleba2439275fc52107"/);
 });
