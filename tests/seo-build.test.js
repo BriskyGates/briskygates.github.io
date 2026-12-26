@@ -98,8 +98,8 @@ test('三语主站预渲染文件（/, /en/, /zh-hant/）均存在且不含 Vue 
     }
 });
 
-test('10 个中英双语高价值 SEO 专题页与独立 JSON-LD 均已完整生成且合法', () => {
-    assert.equal(seoPagesData.groups.length, 5);
+test('14 个中英双语高价值 SEO 专题页与独立 JSON-LD 均已完整生成且合法', () => {
+    assert.equal(seoPagesData.groups.length, 7);
     for (const group of seoPagesData.groups) {
         for (const lang of ['zh', 'en']) {
             const rel = path.join(group[lang].path.replace(/^\/+/, ''), 'index.html');

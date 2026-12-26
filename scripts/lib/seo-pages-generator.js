@@ -214,6 +214,34 @@ function renderSeoPageBody(group, lang, allGroups, siteConfig) {
         <div class="seo-related-grid">${relatedCards}</div>
     </section>` : '';
 
+    const diagnosticHtml = isEn ? `<section class="seo-diagnostic-cta" aria-labelledby="seo-diag-heading">
+        <span class="seo-diagnostic-badge">Zero-Risk Technical Fit Check</span>
+        <h2 id="seo-diag-heading">Skip the Long RFP — Send 3 Redacted Sample Files for a Free Benchmark Run</h2>
+        <p>Before committing budget, test how a production pipeline handles your hardest edge cases:</p>
+        <ol class="seo-diagnostic-steps">
+            <li>Pick 3 redacted files where your current parser, RAG, or reconciliation breaks (scanned PDFs, tables, contracts, or ledgers).</li>
+            <li>Share your expected output or failure screenshot in a 15-minute triage call.</li>
+            <li>Get a concrete root-cause breakdown and fixed-scope delivery boundary—direct with the engineer who writes the code.</li>
+        </ol>
+        <div class="seo-actions">
+            <a class="seo-btn-primary" href="/en/#contact">Send 3 Sample Files / Book 15-Min Triage</a>
+            <a class="seo-btn-secondary" href="/en/#case-studies">Try Interactive Sandbox First</a>
+        </div>
+    </section>` : `<section class="seo-diagnostic-cta" aria-labelledby="seo-diag-heading">
+        <span class="seo-diagnostic-badge">零风险起步 · 先验真再合作</span>
+        <h2 id="seo-diag-heading">不用写长篇需求文档——挑 3 份最头疼的脱敏样稿，免费跑一遍定位卡点</h2>
+        <p>与其反复开会空谈方案，不如直接拿你们最容易出错的真实材料做一次快速验真：</p>
+        <ol class="seo-diagnostic-steps">
+            <li>挑 1–3 份去掉敏感信息的难啃样稿（跨页扫描 PDF 表格、容易引错期的研报、对不平的账单或双版本合同）。</li>
+            <li>标注你期望拿到的理想结果，约 15 分钟直接和写代码的阿布本人在线对齐。</li>
+            <li>当场明确根因出在哪一步、能否用确定性工程解决，以及固定边界的验收方式。</li>
+        </ol>
+        <div class="seo-actions">
+            <a class="seo-btn-primary" href="/#contact">发样稿 / 约 15 分钟澄清需求</a>
+            <a class="seo-btn-secondary" href="/#case-studies">先去主页试玩互动核验台</a>
+        </div>
+    </section>`;
+
     const homeLabel = isEn ? 'Home' : '首页';
     const sectionLabel = group.category === 'case'
         ? (isEn ? 'Case Studies' : '工程案例')
@@ -257,6 +285,7 @@ function renderSeoPageBody(group, lang, allGroups, siteConfig) {
         ${sectionsHtml}
         ${compHtml}
         ${faqHtml}
+        ${diagnosticHtml}
         ${relatedHtml}
     </article>
 </main>

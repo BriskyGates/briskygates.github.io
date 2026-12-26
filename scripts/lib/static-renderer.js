@@ -7,27 +7,33 @@ const { renderCasebook } = require('../../assets/js/casebook');
 
 const DEFAULT_TOPICS = {
     zh: [
-        { label: '企业级 RAG 架构咨询', href: '/services/enterprise-rag/' },
-        { label: 'AI 自动化工程顾问', href: '/services/ai-automation/' },
+        { label: '企业级 RAG 架构交付', href: '/services/enterprise-rag/' },
+        { label: '财务对账与合同比对 AI', href: '/services/finance-reconciliation-contract-ai/' },
         { label: '复杂 PDF 文档智能', href: '/services/document-intelligence/' },
+        { label: 'AI 自动化工程顾问', href: '/services/ai-automation/' },
+        { label: '26 张财报表格还原实测', href: '/cases/financial-pdf-table-restoration/' },
         { label: '金融研报 RAG 案例', href: '/cases/financial-report-rag/' },
         { label: 'Glide macOS 分屏手记', href: '/cases/glide-macos-window-manager/' },
         { label: 'English', href: '/en/' },
         { label: '繁體中文', href: '/zh-hant/' }
     ],
     en: [
-        { label: 'Enterprise RAG Consulting', href: '/en/services/enterprise-rag/' },
+        { label: 'Enterprise RAG Development', href: '/en/services/enterprise-rag/' },
+        { label: 'Reconciliation & Contract AI', href: '/en/services/automated-reconciliation-contract-review/' },
+        { label: 'Document Processing & PDF API', href: '/en/services/document-intelligence/' },
         { label: 'AI Automation Consultant', href: '/en/services/ai-automation-consultant/' },
-        { label: 'Document Intelligence & PDF', href: '/en/services/document-intelligence/' },
+        { label: 'PDF-to-Markdown 26-Table Benchmark', href: '/en/cases/convert-pdf-to-markdown-for-llm/' },
         { label: 'Financial Report RAG Case', href: '/en/cases/financial-report-rag/' },
         { label: 'Glide macOS Window Manager', href: '/en/cases/glide-macos-window-manager/' },
         { label: '简体中文', href: '/' },
         { label: '繁體中文', href: '/zh-hant/' }
     ],
     'zh-Hant': [
-        { label: '企業級 RAG 架構諮詢', href: '/services/enterprise-rag/' },
-        { label: 'AI 自動化工程顧問', href: '/services/ai-automation/' },
+        { label: '企業級 RAG 架構交付', href: '/services/enterprise-rag/' },
+        { label: '財務對賬與合同比對 AI', href: '/services/finance-reconciliation-contract-ai/' },
         { label: '複雜 PDF 文檔智能', href: '/services/document-intelligence/' },
+        { label: 'AI 自動化工程顧問', href: '/services/ai-automation/' },
+        { label: '26 張財報表格還原實測', href: '/cases/financial-pdf-table-restoration/' },
         { label: '金融研報 RAG 案例', href: '/cases/financial-report-rag/' },
         { label: 'Glide macOS 分屏手記', href: '/cases/glide-macos-window-manager/' },
         { label: '简体中文', href: '/' },

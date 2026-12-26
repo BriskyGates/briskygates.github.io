@@ -67,11 +67,11 @@
       },
       "en": {
         "path": "/en/services/enterprise-rag/",
-        "title": "Enterprise RAG Consulting & Private Knowledge Base Engineering · Abu Studio",
-        "description": "Senior enterprise RAG consulting from a Shanghai one-person software studio (OPC). Fix bad citations, broken PDF tables & stale excerpts with private Docker deployment, 320ms P95 latency, and 50-sample benchmark acceptance.",
-        "keywords": ["enterprise rag", "rag consulting", "private rag deployment", "financial research rag", "time-aware reranking"],
-        "eyebrow": "Service · Enterprise RAG & Retrieval Engineering",
-        "h1": "Enterprise RAG Consulting & Private Production Delivery",
+        "title": "Enterprise RAG Development Services & Private RAG Consulting · Abu Studio",
+        "description": "Custom enterprise RAG development services and private RAG consulting from a Shanghai one-person studio (OPC). Self-hosted Docker deployment, 320ms P95 latency, time-aware reranking & 50-sample benchmark sign-off.",
+        "keywords": ["enterprise rag", "rag development services", "custom rag development services", "rag consulting", "self-hosted rag"],
+        "eyebrow": "Service · Custom Enterprise RAG Development Services",
+        "h1": "Custom Enterprise RAG Development Services & Private Deployment",
         "lead": "Most enterprise RAG pilots fail in production not because of the LLM, but because PDF coordinates collapse during ingestion, outdated secondary digests outrank primary sources, and answers lack verifiable page-level citations. I work directly with your 50 dirtiest documents to ship an auditable, privately hosted retrieval pipeline.",
         "heroCtaPrimary": { "label": "Try the Interactive Citation Lab", "href": "/en/#case-fastapi_celery_kb" },
         "heroCtaSecondary": { "label": "Book a 15-Min Triage Call", "href": "/en/#contact" },
@@ -324,11 +324,11 @@
       },
       "en": {
         "path": "/en/services/document-intelligence/",
-        "title": "Document Intelligence & Scanned PDF Table Extraction Pipeline · Abu Studio",
-        "description": "Production document intelligence and PDF table extraction pipelines for scans, borderless tables, watermarks, and multi-level outlines. Combine low-level PDF coordinates, OCR-VL layout parsing, and empty-column validation.",
-        "keywords": ["document intelligence", "pdf table extraction", "scanned pdf parsing", "ocr layout analysis", "structured markdown extraction"],
-        "eyebrow": "Service · Document Intelligence & PDF Parsing",
-        "h1": "Document Intelligence & Scanned PDF Table Extraction",
+        "title": "Document Processing Services, On-Premise OCR & PDF Extraction API · Abu Studio",
+        "description": "Custom intelligent document processing services, on-premise OCR, and PDF table extraction APIs. Preserve coordinates, 4-tier PDF outlines, cross-page tables, and validated JSON/Markdown outputs.",
+        "keywords": ["document intelligence", "document processing services", "document extraction api", "on-premise ocr", "pdf table extraction"],
+        "eyebrow": "Service · Intelligent Document Processing & On-Premise OCR",
+        "h1": "Document Processing Services, On-Premise OCR & PDF Table Extraction API",
         "lead": "Every character can be recognized accurately and the extracted table can still be wrong. A slight scan skew, a missing vertical rule, or a page break shifts units into quantity columns and silently corrupts downstream analytics and RAG. I build coordinate-aware PDF and OCR-VL pipelines that audit every row before it enters your database.",
         "heroCtaPrimary": { "label": "Try the Column-Boundary Scan Lab", "href": "/en/#case-doc_intelligence" },
         "heroCtaSecondary": { "label": "Benchmark Your 30 Hardest PDFs", "href": "/en/#contact" },
@@ -630,6 +630,217 @@
         "schemaType": "SoftwareArticle",
         "serviceType": "macOS Window Manager Utility",
         "relatedIds": ["enterprise-rag", "ai-automation", "document-intelligence"]
+      }
+    },
+    {
+      "id": "financial-pdf-table-restoration",
+      "category": "case",
+      "zh": {
+        "path": "/cases/financial-pdf-table-restoration/",
+        "title": "26 张上市公司财报 PDF 表格零幻觉还原与代码沙盒自愈实测 · 阿布软件工作室",
+        "description": "基于腾讯音乐、美的集团、金蝶国际、中芯国际等 9 家 A/H 股上市公司 2025 年报 26 张复杂财报实测：用「拓扑归视觉、文字取原生」匈牙利对齐与会计恒等式代码审计沙盒，实现 96.2% 自动过审、0 错表静默漏放。",
+        "keywords": ["PDF 表格提取转 Excel", "财报 PDF 解析", "PDF 转 Markdown", "银行流水转 Excel", "零幻觉表格还原"],
+        "eyebrow": "硬核实测案例 · 9 家上市公司 26 张复杂财报",
+        "h1": "9 家上市公司 26 张财报 PDF 实测：用匈牙利对齐与会计代码沙盒消灭数字幻觉",
+        "lead": "直接拿通用工具把财报或银行对账单 PDF 转成 Markdown / Excel，哪怕 99% 的字都认对了，少算一个左上角存根空白格或抄错一位千分位，就会让美的集团资产负债表首轮加总直接差出 1.79 亿元。这是我们用数学匹配与代码勾稽沙盒把自动过审率推到 96.2% 的真实工程复盘。",
+        "heroCtaPrimary": { "label": "发 3 份翻车 PDF 免费跑分验真", "href": "/#contact" },
+        "heroCtaSecondary": { "label": "在线试玩扫描表格列界校准台", "href": "/#case-doc_intelligence" },
+        "metrics": [
+          { "value": "96.2%", "label": "25/26 张财报全自动通过会计勾稽" },
+          { "value": "0%", "label": "错列/失衡坏表静默漏放率" },
+          { "value": "20.3 秒", "label": "轻量模型单表平均还原与审计耗时" },
+          { "value": "11.8k", "label": "单表平均消耗 Token（仅几分钱成本）" }
+        ],
+        "sections": [
+          {
+            "heading": "核心工程突破：拓扑归视觉，文字取原生，审计归代码",
+            "list": [
+              "双模态匈牙利最优对齐：视觉模型仅负责看懂无线斑马纹与合并表头结构，PyMuPDF 提取原生矢量文字块，通过垂直列物理轨道隔离 + GIoU + 编辑距离求解全局最优回填，彻底消除大模型连续数字采样幻觉。",
+              "四策降级目录与跨页续表拼接：配套内置书签 → 目录页加权正则 → 版面模型重建 + 页码偏移自动校正，并用 20+ 几何特征训练机器学习模型精准判定跨页续表。",
+              "会计恒等式动态沙盒（Code-as-Auditor）：针对每张报表自动生成分节加总与「资产=负债+权益」「毛利=收入+成本」校验代码，在 AST 安全隔离沙盒中真跑验算。",
+              "400 DPI 局域超分自愈与防震荡熔断：算不平的单元格按精确差额触发 400 DPI 局部放大重抽（成功自愈金蝶现金流翻倍重算与美的 1.79 亿差额）；无解存根角错位（如腾讯音乐 p13）自动熔断转人工，绝不污染下游。"
+            ]
+          }
+        ],
+        "comparison": {
+          "heading": "三种 PDF 转 Markdown / Excel 方案真实财报表现对比",
+          "columns": ["对比维度", "纯规则 / 传统解析器", "纯视觉大模型直出", "双模态匈牙利 + 代码沙盒自愈"],
+          "rows": [
+            ["无线斑马纹与跨页表", "缺竖线时多列数字机械粘连成一格", "能看懂结构，但左上存根角易漏格错列", "列轨道硬隔离 + 拓扑守恒断言强制拦截错列"],
+            ["长财务数字准确度", "原生文字无幻觉，但行列经常串位", "9 位数长金额偶发采样漂移改字", "100% 回填 PDF 底层原生字符，零数字篡改"],
+            ["结果可信度证明", "无校验，错对全靠肉眼重对一遍", "看着工整，实则分项加总对不上合计", "每张表必过会计恒等式代码验算，差 1 分钱即报警"],
+            ["单表成本与速度", "快但返工率极高", "调昂贵旗舰模型成本高且不稳定", "轻量 Flash-Lite 均值 20.3 秒，每张表仅几分钱"]
+          ]
+        },
+        "faq": [
+          {
+            "q": "这套方案能用来处理银行流水对账单 PDF 转 Excel、券商公告和审计底稿吗？",
+            "a": "非常适合。银行对账单（借贷发生额与余额连续勾稽）、上市公司年报、基金持仓表和采购结算单都天然具备严密的数学加总关系，代码沙盒能做到 100% 自动验平再导出 Excel 或入库。"
+          },
+          {
+            "q": "可以先拿我们手头解析翻车的 PDF 试一下效果吗？",
+            "a": "可以。直接挑 1–3 页脱敏后的难啃财报、扫描表格或对账单发过来，我免费帮你跑出还原后的 Markdown/Excel 及代码审计轨迹供你直观对比。"
+          }
+        ],
+        "schemaType": "TechArticle",
+        "serviceType": "Financial PDF Table Extraction Benchmark",
+        "relatedIds": ["document-intelligence", "finance-contract-audit", "enterprise-rag"]
+      },
+      "en": {
+        "path": "/en/cases/convert-pdf-to-markdown-for-llm/",
+        "title": "Convert PDF to Markdown for LLMs & Extract Tables to Excel (26-Table Benchmark) · Abu Studio",
+        "description": "How to convert financial PDFs and bank statements to Markdown or Excel for LLMs without digit drift: 96.2% automated pass rate across 26 real corporate annual-report tables using Hungarian matching and sandboxed Python accounting assertions.",
+        "keywords": ["convert pdf to markdown for llm", "best pdf to markdown converter", "extract table from pdf to excel", "convert bank statement to excel", "pdf to markdown api"],
+        "eyebrow": "Benchmark Case Study · 26 Corporate Financial Tables",
+        "h1": "Convert PDF to Markdown for LLMs & Excel Without Digit Drift: A 26-Table Financial Benchmark",
+        "lead": "Standard converters like Docling, MarkItDown, or raw Vision LLM prompts produce clean-looking Markdown that can silently drop $25M from a balance sheet or shift columns when a top-left stub header is blank. Across 26 real tables from 9 public 2025 annual reports, pairing Hungarian vector-text alignment with sandboxed accounting code hit a 96.2% automated pass rate with zero silent bad-table leaks.",
+        "heroCtaPrimary": { "label": "Send 3 Redacted PDFs for a Free Benchmark", "href": "/en/#contact" },
+        "heroCtaSecondary": { "label": "Try the Live Scan Boundary Lab", "href": "/en/#case-doc_intelligence" },
+        "metrics": [
+          { "value": "96.2%", "label": "25/26 tables auto-passed accounting audits" },
+          { "value": "0%", "label": "Silent bad-table or column-shift leaks" },
+          { "value": "20.3s", "label": "Avg runtime per table on lightweight VLM" },
+          { "value": "11.8k", "label": "Avg tokens per complex financial table" }
+        ],
+        "sections": [
+          {
+            "heading": "Topology from Vision, Text from Native PDF, Verification from Code",
+            "list": [
+              "Hungarian Bipartite Vector Alignment: The VLM predicts logical row/column cells while PyMuPDF extracts authentic vector text spans, matched via GIoU + normalized Levenshtein distance behind a hard physical column-track barrier.",
+              "4-Tier PDF Outline & Cross-Page Table Stitching: Combines native bookmarks, weighted TOC regex, layout detection with page-offset correction, and a 20-feature XGBoost classifier for multi-page table continuations.",
+              "Sandboxed Code-as-Auditor Invariants: Generates custom Python assertions checking subtotals, Assets = Liabilities + Equity, and running balances inside an AST-filtered sandbox.",
+              "400 DPI Localized Self-Healing & HITL Circuit Breaker: Numerical deltas trigger 400 DPI zoom-in patches (fixing a 179M first-pass gap on Midea's balance sheet and a 2x cash-flow double count on Kingdee), while unresolvable stub-head shifts halt cleanly for human review."
+            ]
+          }
+        ],
+        "comparison": {
+          "heading": "Generic PDF-to-Markdown Tools vs. Audited Financial Extraction Pipeline",
+          "columns": ["Capability", "Rule Parsers (Heuristic)", "Raw Vision LLM Prompting", "Hungarian + Code-as-Auditor Pipeline"],
+          "rows": [
+            ["Borderless & Multi-Page Tables", "Merges adjacent numeric columns", "Drops blank top-left stub headers, shifting columns", "Hard column barriers + header-width conservation asserts"],
+            ["9-Digit Financial Numbers", "Exact characters, broken row/col mapping", "Autoregressive digit drift on dense grids", "100% native PDF character backfill—zero digit hallucination"],
+            ["Bank Statements & Balance Sheets", "No math verification", "Plausible Markdown that fails to sum", "Every subtotal & running balance verified in Python sandbox"],
+            ["Deployment & Privacy", "Fragile manual maintenance", "Expensive frontier API calls", "Self-hosted Docker API running fast on Flash-Lite models"]
+          ]
+        },
+        "faq": [
+          {
+            "q": "Can this pipeline convert PDF bank statements, invoices, and financial filings directly to validated Excel as well as LLM-ready Markdown?",
+            "a": "Yes. Because every cell is stored as a typed matrix with normalized numeric parsing (handling thousands separators, currencies, and parenthesized negatives) and verified against running-balance/subtotal assertions, it exports cleanly to both RAG-ready Markdown and structured Excel/JSON."
+          },
+          {
+            "q": "Can we benchmark it on 3 of our own failing PDFs before scoping a project?",
+            "a": "Yes—send 1 to 3 redacted pages where your current PDF-to-Markdown or OCR pipeline fails, and I will return the extracted output alongside the sandbox audit trace."
+          }
+        ],
+        "schemaType": "TechArticle",
+        "serviceType": "PDF to Markdown and Financial Table Extraction",
+        "relatedIds": ["document-intelligence", "finance-contract-audit", "enterprise-rag"]
+      }
+    },
+    {
+      "id": "finance-contract-audit",
+      "category": "service",
+      "zh": {
+        "path": "/services/finance-reconciliation-contract-ai/",
+        "title": "企业财务自动对账系统与 AI 合同比对审查私有化交付 · 阿布软件工作室",
+        "description": "面向多门店集团、供应链、外贸与法务团队的私有化财务自动对账与 AI 合同比对审查系统：打通银行流水/PMS/ERP 账单核销、凭证自动审计、70+ 合同关键字段抽取与双版本逐条差异比对，全部内网部署可追溯。",
+        "keywords": ["财务自动对账系统", "银行流水自动对账", "AI 合同审查", "合同比对系统", "财务凭证自动审计"],
+        "eyebrow": "高投资回报率交付 · 财税对账与法务合同自动化",
+        "h1": "企业财务自动对账系统与 AI 合同比对审查私有化交付",
+        "lead": "财务月底熬夜核对多门店流水与付款回执、法务逐字比对两版几十页合同有没有被暗改条款——这是企业里最容易算清人力账、也最不该继续靠肉眼硬扛的环节。我将成熟的多源对账引擎与 70+ 字段合同识别比对系统私有化部署进你的内网，每一笔差异、每一处条款改动全部留痕可查。",
+        "heroCtaPrimary": { "label": "去主页体验自动对账核验台", "href": "/#case-group_management_bot" },
+        "heroCtaSecondary": { "label": "带脱敏账单/合同约 15 分钟评估", "href": "/#contact" },
+        "metrics": [
+          { "value": "70+ 字段", "label": "复杂合同核心要素自动抽取与溯源" },
+          { "value": "逐分核销", "label": "PMS/ERP/银行回执多源单号交叉比对" },
+          { "value": "100% 内网", "label": "财务账本与商业合同零外传泄密风险" },
+          { "value": "异常建单", "label": "缺凭证或条款异动自动推送飞书/企微" }
+        ],
+        "sections": [
+          {
+            "heading": "两大立竿见影省人力的核心交付场景",
+            "list": [
+              "多门店 / 多渠道财务与支付自动对账：已在连锁酒店集团（PMS 业务系统 vs 财务账单）、高并发担保交易账本与订单成本核算场景落地。自动导入 Excel/CSV/PDF 银行流水与回执，按唯一单号、金额、时间窗交叉匹配，生成差异分析日报与月报，缺件或邻单贴错凭证立即拦截。",
+              "财务凭证自动审计与飞书卡片审批：自动校验报销单、发票、付款回执与合同金额一致性，发现异常直接把带原文定位的审核卡片推到指定飞书/企微群，复核人点一下即可留痕闭环。",
+              "AI 合同要素抽取（70+ 字段）与双版本逐条比对：自动识别主体、金额、账期、违约责任、争议管辖等 70+ 字段并建立三层追溯库；上传草签版与定稿版（或扫描盖章版）即可高亮增删改差异，杜绝关键数字与责任条款被静默篡改。",
+              "监管合规与招投标文档结构化审查：针对长篇行业规范、监管函件或采购标书，自动对照内外规清单逐条核验缺漏。"
+            ]
+          }
+        ],
+        "comparison": {
+          "heading": "传统手工核对 / 通用 SaaS vs 私有化定制对账与合同审查",
+          "columns": ["关键维度", "人工 Excel 核对 / 肉眼审合同", "公有云通用 SaaS 工具", "阿布工作室私有化定制交付"],
+          "rows": [
+            ["数据保密性", "本地流转混乱，历史版本难追查", "核心财务流水与商业合同需上传第三方云端", "全套 Docker 部署在企业自有服务器，数据不出内网"],
+            ["非标单据适配", "格式一变就要重排公式，极易漏单", "固定模板死板，遇到合并账单或盖章扫描件就卡壳", "按你们真实单据定制解析与匹配规则，50 份脏样本验收"],
+            ["异常处理闭环", "微信群口头催补凭证，月底找不到记录", "仅导出报错表，脱离现有办公流", "无缝对接飞书/企业微信/现有 ERP，异常工单全程留痕"],
+            ["长期拥有成本", "随单量增长不断加招初级财务/法务助理", "按席位/按页数每年持续涨价收费", "一次性固定边界交付自有引擎，长期边际成本趋近于零"]
+          ]
+        },
+        "faq": [
+          {
+            "q": "我们的账单来自不同银行 PDF、业务后台导出 Excel 和微信/飞书截图回执，能打通对账吗？",
+            "a": "完全可以。这正是定制管线的强项——上游用坐标感知 PDF/OCR 解析器把非标流水和回执统一洗成标准流水表，中游用确定性 Python/SQL 对账引擎做单号与金额核销，下游输出差异报表与异常工单。"
+          },
+          {
+            "q": "盖了红章的扫描版合同和 Word 修订单做比对，也能准确抓出改动吗？",
+            "a": "可以。系统会先对扫描盖章件做去水印/印章干扰与高精度版面文字还原，再与电子版原稿按条款段落对齐做差异比对，标出每一处金额、比例或措辞变更供法务终审。"
+          }
+        ],
+        "schemaType": "Service",
+        "serviceType": "Automated Financial Reconciliation and AI Contract Review",
+        "relatedIds": ["financial-pdf-table-restoration", "document-intelligence", "ai-automation"]
+      },
+      "en": {
+        "path": "/en/services/automated-reconciliation-contract-review/",
+        "title": "Automated Bank & Payment Reconciliation + Legal Contract Review AI · Abu Studio",
+        "description": "Self-hosted automated bank/payment reconciliation software and legal contract review & comparison AI. Cross-match PDF bank statements, invoices & ERP ledgers, or extract 70+ contract fields and redline diffs privately inside your VPC.",
+        "keywords": ["automated bank reconciliation", "payment reconciliation software", "invoice reconciliation", "legal contract review ai", "contract comparison tool"],
+        "eyebrow": "High-ROI Operations · Finance Reconciliation & Contract AI",
+        "h1": "Private Automated Financial Reconciliation & AI Contract Comparison Systems",
+        "lead": "Finance teams burning weeknights matching PDF bank statements against ERP/PMS ledgers, and ops/legal teams comparing 60-page contract drafts line by line—these are the fastest-payback automation projects in any company. I ship self-hosted reconciliation and contract-comparison engines directly onto your infrastructure with 100% deterministic math and full audit trails.",
+        "heroCtaPrimary": { "label": "Try the Order Reconciliation Lab", "href": "/en/#case-group_management_bot" },
+        "heroCtaSecondary": { "label": "Book a 15-Min Fit Check with Samples", "href": "/en/#contact" },
+        "metrics": [
+          { "value": "70+ Fields", "label": "Automated contract clause & entity extraction" },
+          { "value": "Exact Math", "label": "Deterministic ledger, invoice & receipt matching" },
+          { "value": "100% Private", "label": "On-premise Docker—zero cloud data leakage" },
+          { "value": "50 Samples", "label": "Accepted against your real edge-case files" }
+        ],
+        "sections": [
+          {
+            "heading": "Two Proven Engines Built on Production Codebases",
+            "list": [
+              "Automated Bank, Payment & Multi-Store Account Reconciliation: Proven across multi-property hospitality (PMS vs. finance ledgers), escrow/order cost accounting, and high-volume payment matching. Ingests PDF bank statements, Excel exports, and payment slips; flags missing receipts or mismatched IDs into an auditable exception queue.",
+              "Voucher & Invoice Compliance Auditing: Cross-checks invoices, purchase orders, payment receipts, and contract caps automatically, routing discrepancy cards straight to Slack, Lark/Feishu, or internal approval queues.",
+              "Legal Contract Review AI & Two-Version Contract Comparison Tool: Extracts 70+ structured contract fields with source-page provenance and diffs draft vs. signed/scanned PDFs clause-by-clause so silent numeric or liability edits never slip past review."
+            ]
+          }
+        ],
+        "comparison": {
+          "heading": "Manual Spreadsheets vs. Rigid SaaS vs. Self-Hosted Custom Engine",
+          "columns": ["Factor", "Manual Excel / Eyeball Review", "Generic Cloud SaaS", "Abu Studio Private Delivery"],
+          "rows": [
+            ["Data Security", "Error-prone email attachments", "Sensitive ledgers & contracts uploaded to third parties", "100% self-hosted inside your VPC or on-prem servers"],
+            ["Messy Non-Standard PDFs", "Copy-paste errors on skewed scans", "Rigid templates fail on multi-bank or stamped PDFs", "Custom coordinate + OCR-VL parser tuned to your files"],
+            ["Math & Auditability", "Broken formulas go unnoticed", "Opaque black-box AI scoring", "Deterministic Python rules for every cent; AI only for extraction"],
+            ["Cost Structure", "Scales linearly with headcount", "Per-seat / per-page recurring SaaS tax", "Fixed-scope delivery—own the container & codebase"]
+          ]
+        },
+        "faq": [
+          {
+            "q": "Can you reconcile data across PDF bank statements, CSV/Excel ERP exports, and photographed payment slips?",
+            "a": "Yes. Non-standard PDFs and images are first converted into validated structured rows via our coordinate-aware extraction pipeline, then matched deterministically by order ID, amount tolerance, and date window."
+          },
+          {
+            "q": "Can your contract comparison tool compare a Word draft against a stamped, scanned PDF counterparty return?",
+            "a": "Yes. Stamped scans undergo overlay cleanup and layout-preserving extraction before clause-level alignment against the original draft, highlighting every inserted, deleted, or modified term with exact page references."
+          }
+        ],
+        "schemaType": "Service",
+        "serviceType": "Automated Account Reconciliation and Legal Contract Review AI",
+        "relatedIds": ["financial-pdf-table-restoration", "document-intelligence", "ai-automation"]
       }
     }
   ]

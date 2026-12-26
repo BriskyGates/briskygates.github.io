@@ -1,0 +1,108 @@
+---
+layout: seo-page
+title: "Convert PDF to Markdown for LLMs & Extract Tables to Excel (26-Table Benchmark) · Abu Studio"
+description: "How to convert financial PDFs and bank statements to Markdown or Excel for LLMs without digit drift: 96.2% automated pass rate across 26 real corporate annual-report tables using Hungarian matching and sandboxed Python accounting assertions."
+html_lang: en
+og_locale: en_US
+page_canonical: /en/cases/convert-pdf-to-markdown-for-llm/
+hreflang_zh: /cases/financial-pdf-table-restoration/
+hreflang_en: /en/cases/convert-pdf-to-markdown-for-llm/
+hreflang_default: /en/cases/convert-pdf-to-markdown-for-llm/
+json_ld_include: seo-jsonld/financial-pdf-table-restoration-en.html
+permalink: /en/cases/convert-pdf-to-markdown-for-llm/
+---
+<header class="seo-header">
+    <div class="seo-header-inner">
+        <a class="seo-brand" href="/en/">
+            <img src="/assets/img/favicon.svg" alt="" width="28" height="28">
+            <span lang="en">Abu Studio</span>
+        </a>
+        <nav class="seo-nav" aria-label="Primary Navigation">
+            <a href="/en/">Studio Home</a>
+            <a href="/en/#case-studies">Interactive Labs</a>
+            <a href="/en/#contact">Contact</a>
+            <a class="seo-lang-switch" href="/cases/financial-pdf-table-restoration/" hreflang="zh-Hans">简体中文</a>
+        </nav>
+    </div>
+</header>
+<main class="seo-main" id="main-content">
+    <nav aria-label="Breadcrumb">
+        <ol class="seo-breadcrumb">
+            <li><a href="/en/">Home</a></li>
+            <li aria-hidden="true">/</li>
+            <li><a href="/en/#case-studies">Case Studies</a></li>
+            <li aria-hidden="true">/</li>
+            <li aria-current="page">Convert PDF to Markdown for LLMs &amp; Excel Without Digit Drift: A 26-Table Financial Benchmark</li>
+        </ol>
+    </nav>
+    <article>
+        <header class="seo-hero">
+            <p class="seo-eyebrow">Benchmark Case Study · 26 Corporate Financial Tables</p>
+            <h1>Convert PDF to Markdown for LLMs &amp; Excel Without Digit Drift: A 26-Table Financial Benchmark</h1>
+            <p class="seo-lead">Standard converters like Docling, MarkItDown, or raw Vision LLM prompts produce clean-looking Markdown that can silently drop $25M from a balance sheet or shift columns when a top-left stub header is blank. Across 26 real tables from 9 public 2025 annual reports, pairing Hungarian vector-text alignment with sandboxed accounting code hit a 96.2% automated pass rate with zero silent bad-table leaks.</p>
+            <div class="seo-actions">
+                <a class="seo-btn-primary" href="/en/#contact">Send 3 Redacted PDFs for a Free Benchmark</a>
+                <a class="seo-btn-secondary" href="/en/#case-doc_intelligence">Try the Live Scan Boundary Lab</a>
+            </div>
+        </header>
+        <ul class="seo-metrics" aria-label="Key Delivery Metrics"><li class="seo-metric-card"><span class="seo-metric-value">96.2%</span><span class="seo-metric-label">25/26 tables auto-passed accounting audits</span></li><li class="seo-metric-card"><span class="seo-metric-value">0%</span><span class="seo-metric-label">Silent bad-table or column-shift leaks</span></li><li class="seo-metric-card"><span class="seo-metric-value">20.3s</span><span class="seo-metric-label">Avg runtime per table on lightweight VLM</span></li><li class="seo-metric-card"><span class="seo-metric-value">11.8k</span><span class="seo-metric-label">Avg tokens per complex financial table</span></li></ul>
+        <section class="seo-section"><h2>Topology from Vision, Text from Native PDF, Verification from Code</h2><ul class="seo-list"><li>Hungarian Bipartite Vector Alignment: The VLM predicts logical row/column cells while PyMuPDF extracts authentic vector text spans, matched via GIoU + normalized Levenshtein distance behind a hard physical column-track barrier.</li><li>4-Tier PDF Outline &amp; Cross-Page Table Stitching: Combines native bookmarks, weighted TOC regex, layout detection with page-offset correction, and a 20-feature XGBoost classifier for multi-page table continuations.</li><li>Sandboxed Code-as-Auditor Invariants: Generates custom Python assertions checking subtotals, Assets = Liabilities + Equity, and running balances inside an AST-filtered sandbox.</li><li>400 DPI Localized Self-Healing &amp; HITL Circuit Breaker: Numerical deltas trigger 400 DPI zoom-in patches (fixing a 179M first-pass gap on Midea's balance sheet and a 2x cash-flow double count on Kingdee), while unresolvable stub-head shifts halt cleanly for human review.</li></ul></section>
+        <section class="seo-section">
+        <h2>Generic PDF-to-Markdown Tools vs. Audited Financial Extraction Pipeline</h2>
+        <div class="seo-table-wrap">
+            <table class="seo-table">
+                <thead><tr><th scope="col">Capability</th><th scope="col">Rule Parsers (Heuristic)</th><th scope="col">Raw Vision LLM Prompting</th><th scope="col">Hungarian + Code-as-Auditor Pipeline</th></tr></thead>
+                <tbody><tr><th scope="row">Borderless &amp; Multi-Page Tables</th><td>Merges adjacent numeric columns</td><td>Drops blank top-left stub headers, shifting columns</td><td>Hard column barriers + header-width conservation asserts</td></tr><tr><th scope="row">9-Digit Financial Numbers</th><td>Exact characters, broken row/col mapping</td><td>Autoregressive digit drift on dense grids</td><td>100% native PDF character backfill—zero digit hallucination</td></tr><tr><th scope="row">Bank Statements &amp; Balance Sheets</th><td>No math verification</td><td>Plausible Markdown that fails to sum</td><td>Every subtotal &amp; running balance verified in Python sandbox</td></tr><tr><th scope="row">Deployment &amp; Privacy</th><td>Fragile manual maintenance</td><td>Expensive frontier API calls</td><td>Self-hosted Docker API running fast on Flash-Lite models</td></tr></tbody>
+            </table>
+        </div>
+    </section>
+        <section class="seo-section" aria-labelledby="seo-faq-heading">
+        <h2 id="seo-faq-heading">Frequently Asked Questions</h2>
+        <div class="seo-faq-list">
+            <details class="seo-faq-item" open><summary>Can this pipeline convert PDF bank statements, invoices, and financial filings directly to validated Excel as well as LLM-ready Markdown?</summary><p>Yes. Because every cell is stored as a typed matrix with normalized numeric parsing (handling thousands separators, currencies, and parenthesized negatives) and verified against running-balance/subtotal assertions, it exports cleanly to both RAG-ready Markdown and structured Excel/JSON.</p></details><details class="seo-faq-item"><summary>Can we benchmark it on 3 of our own failing PDFs before scoping a project?</summary><p>Yes—send 1 to 3 redacted pages where your current PDF-to-Markdown or OCR pipeline fails, and I will return the extracted output alongside the sandbox audit trace.</p></details>
+        </div>
+    </section>
+        <section class="seo-diagnostic-cta" aria-labelledby="seo-diag-heading">
+        <span class="seo-diagnostic-badge">Zero-Risk Technical Fit Check</span>
+        <h2 id="seo-diag-heading">Skip the Long RFP — Send 3 Redacted Sample Files for a Free Benchmark Run</h2>
+        <p>Before committing budget, test how a production pipeline handles your hardest edge cases:</p>
+        <ol class="seo-diagnostic-steps">
+            <li>Pick 3 redacted files where your current parser, RAG, or reconciliation breaks (scanned PDFs, tables, contracts, or ledgers).</li>
+            <li>Share your expected output or failure screenshot in a 15-minute triage call.</li>
+            <li>Get a concrete root-cause breakdown and fixed-scope delivery boundary—direct with the engineer who writes the code.</li>
+        </ol>
+        <div class="seo-actions">
+            <a class="seo-btn-primary" href="/en/#contact">Send 3 Sample Files / Book 15-Min Triage</a>
+            <a class="seo-btn-secondary" href="/en/#case-studies">Try Interactive Sandbox First</a>
+        </div>
+    </section>
+        <section class="seo-section" aria-labelledby="seo-related-heading">
+        <h2 id="seo-related-heading">Related Services & Case Studies</h2>
+        <div class="seo-related-grid"><a class="seo-related-card" href="/en/services/document-intelligence/">
+                <span class="seo-related-tag">Service</span>
+                <strong>Document Processing Services, On-Premise OCR &amp; PDF Table Extraction API</strong>
+                <span>Custom intelligent document processing services, on-premise OCR, and PDF table extraction APIs. Preserve coord…</span>
+            </a><a class="seo-related-card" href="/en/services/automated-reconciliation-contract-review/">
+                <span class="seo-related-tag">Service</span>
+                <strong>Private Automated Financial Reconciliation &amp; AI Contract Comparison Systems</strong>
+                <span>Self-hosted automated bank/payment reconciliation software and legal contract review &amp; comparison AI. Cross-ma…</span>
+            </a><a class="seo-related-card" href="/en/services/enterprise-rag/">
+                <span class="seo-related-tag">Service</span>
+                <strong>Custom Enterprise RAG Development Services &amp; Private Deployment</strong>
+                <span>Custom enterprise RAG development services and private RAG consulting from a Shanghai one-person studio (OPC).…</span>
+            </a></div>
+    </section>
+    </article>
+</main>
+<footer class="seo-footer">
+    <div class="seo-footer-inner">
+        <span>© 2026 Abu Studio · Shanghai One-Person Software Company (OPC)</span>
+        <div class="seo-footer-links">
+            <a href="/en/">Studio Home</a>
+            <a href="https://www.glidemac.com/" target="_blank" rel="noopener noreferrer">Glide (glidemac.com)</a>
+            <a href="https://app.soumaijia.cn/" target="_blank" rel="noopener noreferrer">CrossLeads</a>
+            <a href="https://github.com/BriskyGates" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a href="/llms.txt">llms.txt</a>
+        </div>
+    </div>
+</footer>

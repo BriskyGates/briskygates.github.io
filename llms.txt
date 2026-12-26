@@ -18,15 +18,19 @@
 ## 专题服务与工程案例页
 
 - [企业级 RAG 架构咨询与私有化交付](https://briskygates.github.io/services/enterprise-rag/)
-- [Enterprise RAG Consulting & Private Production Delivery (EN)](https://briskygates.github.io/en/services/enterprise-rag/)
+- [Custom Enterprise RAG Development Services & Private Deployment (EN)](https://briskygates.github.io/en/services/enterprise-rag/)
 - [AI 自动化工程顾问与生产级工作流交付](https://briskygates.github.io/services/ai-automation/)
 - [AI Automation Consultant for Auditable Production Workflows (EN)](https://briskygates.github.io/en/services/ai-automation-consultant/)
 - [文档智能与复杂扫描 PDF 表格提取管线](https://briskygates.github.io/services/document-intelligence/)
-- [Document Intelligence & Scanned PDF Table Extraction (EN)](https://briskygates.github.io/en/services/document-intelligence/)
+- [Document Processing Services, On-Premise OCR & PDF Table Extraction API (EN)](https://briskygates.github.io/en/services/document-intelligence/)
+- [企业财务自动对账系统与 AI 合同比对审查私有化交付](https://briskygates.github.io/services/finance-reconciliation-contract-ai/)
+- [Private Automated Financial Reconciliation & AI Contract Comparison Systems (EN)](https://briskygates.github.io/en/services/automated-reconciliation-contract-review/)
 - [金融研报 RAG 实战：让投研问答引用到正确的期次与段落](https://briskygates.github.io/cases/financial-report-rag/)
 - [Financial Report RAG: Keeping Citations Anchored to the Right Issue & Page (EN)](https://briskygates.github.io/en/cases/financial-report-rag/)
 - [Glide 妙划：将 macOS 窗口分屏、外接鼠标手势与平滑滚动合进一个 25MB 原生工具](https://briskygates.github.io/cases/glide-macos-window-manager/)
 - [Glide: A 25 MB Native Swift 6 macOS Window Manager & Mouse Gesture Engine (EN)](https://briskygates.github.io/en/cases/glide-macos-window-manager/)
+- [9 家上市公司 26 张财报 PDF 实测：用匈牙利对齐与会计代码沙盒消灭数字幻觉](https://briskygates.github.io/cases/financial-pdf-table-restoration/)
+- [Convert PDF to Markdown for LLMs & Excel Without Digit Drift: A 26-Table Financial Benchmark (EN)](https://briskygates.github.io/en/cases/convert-pdf-to-markdown-for-llm/)
 
 ## 多语言主站与机器可读数据源
 

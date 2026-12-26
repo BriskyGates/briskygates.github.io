@@ -39,6 +39,7 @@ exclude:
   - design-preview/
   - simple_intro_app/
   - .workbuddy/
+  - seo-growth-hub/
   - package.json
   - package-lock.json
   - playwright.config.js

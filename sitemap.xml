@@ -121,4 +121,40 @@
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
+  <url>
+    <loc>https://briskygates.github.io/cases/financial-pdf-table-restoration/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://briskygates.github.io/cases/financial-pdf-table-restoration/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://briskygates.github.io/en/cases/convert-pdf-to-markdown-for-llm/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://briskygates.github.io/en/cases/convert-pdf-to-markdown-for-llm/"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://briskygates.github.io/en/cases/convert-pdf-to-markdown-for-llm/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://briskygates.github.io/cases/financial-pdf-table-restoration/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://briskygates.github.io/en/cases/convert-pdf-to-markdown-for-llm/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://briskygates.github.io/en/cases/convert-pdf-to-markdown-for-llm/"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://briskygates.github.io/services/finance-reconciliation-contract-ai/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://briskygates.github.io/services/finance-reconciliation-contract-ai/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://briskygates.github.io/en/services/automated-reconciliation-contract-review/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://briskygates.github.io/en/services/automated-reconciliation-contract-review/"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://briskygates.github.io/en/services/automated-reconciliation-contract-review/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://briskygates.github.io/services/finance-reconciliation-contract-ai/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://briskygates.github.io/en/services/automated-reconciliation-contract-review/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://briskygates.github.io/en/services/automated-reconciliation-contract-review/"/>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
 </urlset>
