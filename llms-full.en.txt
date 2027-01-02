@@ -1,16 +1,77 @@
-# Abu Studio · Enterprise RAG, PDF Extraction & AI Automation OPC
+# Abu Studio · 8-Year AI Full-Stack OPC in Shanghai | Glide, CrossLeads & Co-Build
 
-> Shanghai one-person software studio (OPC) building Glide for macOS & CrossLeads, plus private enterprise RAG consulting, PDF table extraction & AI automation.
+> Shanghai one-person company (OPC) by an 8-year AI full-stack engineer. Creator of Glide for Mac, CrossLeads & File2QBO—custom enterprise AI & co-build.
 
 ## 个人简介
 
 - 姓名: Abu
-- 状态: 2026 Q4 · 2 Delivery & Audit Slots Open
-- 标语: One-person company (OPC) owner
-- 定位: Software for the work you repeat.
-- 介绍: I’m Abu. I run Abu Studio as a one-person company (OPC) in Shanghai. I develop Glide and CrossLeads and build tools for businesses to search financial reports, extract tables from PDFs and reconcile accounts.
-- 技术关键词: Financial & Legal RAG, PDF/OCR Coordinate Inversion, Agent State Machine & Reconciliation, FTE Labor Replacement, 50-Doc Benchmark Verification
-- 数据: $75K+ Annual Labor Saved / Case · 80+ Internal Repos · 2-3 Wks Turnkey Docker Shipping · 50 Documents per benchmark
+- 状态: Shanghai · One-Person Company · 8-Yr AI Full-Stack
+- 标语: 8-Yr AI Full-Stack · Shanghai One-Person Company (OPC)
+- 定位: Describe the business logic. I ship the whole product.
+- 介绍: I’m Abu, an 8-year AI full-stack engineer running a one-person company (OPC) in Shanghai. Not boxed into one stack—whether it’s a native Mac app, commercial website, or custom enterprise AI system, describe the business logic clearly and I ship the complete product. Creator of Glide and CrossLeads, and open to co-building with traffic and distribution partners.
+- 技术关键词: Native Mac Software, Commercial Full-Stack Web, Private Document Search, PDF Table Extraction, 24/7 Business Automation
+- 数据: 8 Yrs Full-Stack (Desktop · Web · AI) · 150+ Shipped Projects & Core Modules · 2 Live Self-Built Flagship Products · 1-on-1 Direct Builder · End-to-End
+
+- 核心主张: Not limited to one tech stack—desktop apps, commercial websites, or complex AI systems, describe the workflow clearly and I take it all the way to live production. Building my own tools, shipping private systems for teams, and partnering with traffic and distribution leads.
+
+## One 8-year engineering foundation across export tools, Mac apps & team ops
+
+### File2QBO (Export Finance Tool · Live)
+- 概述: Converts bank statements and scanned PDFs into clean QuickBooks/Xero imports with automatic balance verification and zero manual re-typing.
+- 实证: Shipped from idea to live USD checkout in under 10 days using my core table engine
+- 链接: https://file2qbo.com/
+
+### NeatClip 妙贴 (Native Mac Clipboard · Beta)
+- 概述: A local-first native Mac clipboard manager with instant full-screen recall, fast search, automatic password-manager skipping, and offline secret scrubbing.
+- 实证: Built on the same lightweight native Mac foundation as Glide
+- 链接: #contact
+
+### MindIsle · Local Second Brain (Personal Knowledge Desk · Active)
+- 概述: A local-first personal knowledge workspace keeping notes, decisions, and references on your own drive so every AI assistant shares your long-term context.
+- 实证: 100% local files with instant source-cited search and zero vendor lock-in
+- 链接: #contact
+
+### Lark / WeCom Workflow Suite (Team Automation · Reusable)
+- 概述: Plugs straight into the workplace apps teams already use: photo-to-sheet data entry, two-version contract diffing, multi-store reconciliation, and overdue alerts.
+- 实证: Zero new habits for staff—proven across multi-store finance checks and project tracking
+- 链接: #enterprise
+
+## Turn your team’s most repetitive busywork into software that runs smoothly.
+
+No hype decks and no rigid templates. Backed by 8 years and 150+ shipped projects & modules, I deliver private systems tailored to the exact document, table, or reconciliation bottlenecks slowing your team down.
+
+### Private Knowledge Base (Instant Answers with Page Citations) [Verifiable Page Citations · Private Hosting]
+When reports, policies, and contracts pile up, generic search tools hallucinate or cite last year’s files. I index both prose and charts, rank by freshness and source authority, and attach exact page citations to every answer.
+- 价值: Data stays on your own infrastructure, cutting 4 people’s manual lookup work down to 1 reviewer.
+
+### Accurate Complex PDF & Scanned Table Extraction [Auto Math Audit · Zero Silent Errors]
+Skewed scans, heavy watermarks, red stamps, and borderless multi-page financial tables break ordinary tools. My pipeline maps true character positions and runs automatic math balance checks so off-by-one errors get caught before export.
+- 价值: Eliminate 90% of manual re-typing on annual reports, bank statements, and scanned contracts.
+
+### 24/7 Automated Office & Reconciliation Systems [Fits Existing Habits · Full Audit Trail]
+Collecting inbox attachments, matching multi-store payments, redlining contract revisions, and flagging overdue milestones—built right into Lark, WeCom, or a clean lightweight dashboard that runs round the clock.
+- 价值: Automation handles 95% of routine checks while routing money or edge cases to one-click human review.
+
+## You bring traffic & distribution. I ship the full stack.
+
+I’ve spent 8 years learning how to turn complex business logic into reliable, polished software—and I respect that traffic and distribution are their own craft. Instead of grinding from zero on marketing alone, I’d rather partner with someone strong in audience, channels, overseas reach, or a validated business angle so both sides focus on what they do best.
+
+### What I Bring · Full-Stack Execution
+- Clean product scoping, intuitive user flows, and minimalist UI craft
+- Stack-agnostic builds across Mac apps, commercial websites, and custom AI
+- Production-grade launches ready for real paying users—never fragile demos
+- Ongoing maintenance, reliability guardrails, and rapid market-driven iteration
+
+### What You Bring · Traffic, Channels & Market
+- An active audience, content engine, or repeatable user acquisition channel
+- Or domain reach across B2B export, enterprise buyers, or overseas markets
+- Or a proven business idea with real paying demand waiting on execution
+- Straightforward communication and a long-term mindset on product quality
+
+### 共创模式
+- **Co-Market Live Products**: Glide, CrossLeads, and File2QBO are already live—partner on distribution and revenue share.
+- **0→1 Joint Product Build**: You bring a validated niche problem and channel; I ship the commercial product fast.
+- **Productize Industry Reach**: Turn your domain know-how and client network into scalable, repeatable software.
 
 ## Glide · Notes from my one-person company · Fixing a disappearing right-click menu
 
@@ -27,36 +88,36 @@ I wrote regression tests for clicks, small movements and deliberate strokes. I a
 
 [Read how I shipped the Glide fix](https://briskygates.github.io/en/#glide-delivery)
 
-## Production Cases
+## Selected Delivery Cases
 
-Engineering breakthroughs that unlock clear commercial FTE replacement ledgers
+Anonymized from real production engagements—turning repetitive manual work into verifiable software
 
-### Massive Research Reports, yet Knowledge Base Hallucinates
-- 副标题: Financial Document RAG · Authority Rerank · $75K/Yr Labor Saved
-- 描述: Mid-sized research team: 4 junior analysts spent days manually segmenting reports with an 8% error rate. Our private Rerank pipeline reduced manual review to 1 person with 99% accuracy, saving $55K+ net annually.
-- 标签: RAG, Chunking, Rerank, Celery
+### Massive Reports, Yet Internal Search Cites the Wrong Passage
+- 副标题: Private Knowledge Base · Freshness & Source Ranking · 4 Reviewers → 1
+- 描述: A mid-sized research team had 4 junior analysts manually reading and logging reports daily with an ~8% error rate. After launching a privately hosted search engine with source-page citations, 1 reviewer reaches 99% precision.
+- 标签: Private Search, Page Citations, Source Ranking, Self-Hosted
 - 亮点:
-  - Custom dual-column PDF segmentation eliminating layout breakage & table shifts
-  - Time-weighted + institutional authority Rerank gateway pushing recall to 91.4%
-  - Private Docker Compose turnkey image, reducing P95 latency to <320ms
+  - Dual-column report parsing that preserves reading order and prevents broken tables
+  - Ranks primary research above outdated second-hand digests by cutoff date and authority
+  - Self-hosted privately inside the firm’s network with fast responses and exact page citations
 
-### Scanned PDFs & Wild Layouts Dragging RAG into a Quagmire
-- 副标题: Coordinate Inversion · Smart De-Watermarking · Zero OCR Drift
-- 描述: The lethal flaw in enterprise AI: 90% of RAG failures stem from missing layout coordinates in pre-ingestion, not weak LLMs. Coordinate inversion fixes tables without expensive LLM token traps.
-- 标签: PDF, OCR, Layout, Structured
+### Scanned PDFs & Watermarked Tables Stalling Downstream Work
+- 副标题: Coordinate Alignment · Watermark Cleanup · Automatic Math Audits
+- 描述: Most document automation breaks not because characters are unreadable, but because columns drift and totals fail to sum. Preserving source coordinates plus math verification eliminates 90% of manual rework.
+- 标签: Scanned Tables, Watermark Cleanup, Coordinate Fit, Math Audits
 - 亮点:
-  - Raw coordinate extraction + multi-level fallback table reconstruction to Markdown
-  - Rule-based image de-watermarking middleware elevating downstream vector clarity
-  - 50-doc benchmark dataset sealed for objective 95% pass rate sign-off
+  - Reconstructs tables and multi-level outlines from true page coordinates into clean structured files
+  - Cleans stamps and heavy background watermarks before extracting financial figures
+  - Validated against 50 real hard files with automatic red-flagging whenever totals don’t balance
 
-### Scaling Community Transactions Beyond Manual Human Capacity
-- 副标题: Commercial Bot · Escrow Reconciliation · 24/7 Risk Control
-- 描述: High-volume commercial groups and cross-border businesses leak cash when audited manually. We ship state-machine accounting, escrow automation, and anti-fraud tripwires.
-- 标签: Bot, Risk, Escrow, Redis
+### Scaling Payment Checks & Ops Beyond Manual Human Capacity
+- 副标题: Automated Reconciliation · Auditable Tickets · 24/7 Reliability
+- 描述: High-volume commercial communities and multi-store teams lose hours and miss errors when reconciling receipts by hand. One unified workflow tracks orders, flags missing proofs, and escalates exceptions cleanly.
+- 标签: Reconciliation, Risk Alerts, Review Queue, Async Queue
 - 亮点:
-  - One system handles ledger entries, payment checks and support tickets. Longer checks run in a background queue using FastAPI, Redis and Celery.
-  - Each escrow transaction has an audit trail. If a balance looks unusual, the system alerts the team so they can trace what happened.
-  - Zero human reconciliation errors across high-volume active communities
+  - One unified system handles ledger entries, payment checks, and support tickets via reliable background queues
+  - Every order and review attempt keeps a full audit trail; missing or mismatched receipts trigger instant alerts
+  - Supports high-activity business operations 24/7 without manual copy-paste reconciliation mistakes
 
 ## Business flows
 
@@ -255,101 +316,101 @@ Feishu sheets and backend systems are disconnected, requiring manual order-statu
 - 怎么解: Bridges Lark multidimensional tables and backend systems for bidirectional real-time sync of orders and client info, eliminating manual reconciliation
 - 标签: Lark, Automation
 
-### AI-Enhanced Smart Clipboard
-- 怎么解: Rust-based desktop tool that listens and reshapes clipboard content with LLMs in real time, bridging workflows
-- 标签: Tauri, Rust
+### NeatClip 妙贴 · Native Mac Clipboard
+- 怎么解: Local-first native Swift macOS clipboard utility with instant full-screen recall, fast search, and offline secret scrubbing
+- 标签: Swift, macOS
 
-## Track record
+## 8-Year Track Record
 
-Production delivery paths — not a demo gallery
+From senior full-stack engineering to a Shanghai one-person company shipping real software
 
-### 2024 — Present — Enterprise AI architecture and delivery
-Led agents, complex RAG, and multimodal apps from POC to HA production — with eval, observability, rollback, and handoff, not just demos.
-标签: Agents, RAG, FastAPI, Observability
+### 2025 — Present — Shanghai One-Person Company (OPC) · Live Products & Co-Build
+Independently built and operate Glide (native Mac app), CrossLeads (global export buyer finder), and File2QBO (bank statement converter), while shipping custom enterprise AI systems and partnering with distribution leads.
+标签: One-Person Company, Own Products, Full-Stack, Co-Build
 
-### 2022 — 2024 — Document intelligence and unstructured data
-Built million-scale finance document pipelines — complex layouts, OCR, chunking — so retrieval rests on correct parsing.
-标签: PDF, OCR, ETL
+### 2023 — 2025 — Private Knowledge Bases & Document Intelligence Delivery
+Shipped private retrieval and scanned-document extraction systems for research, policy, and finance teams—solving shifted tables, stale citations, and on-premise deployment.
+标签: Private Search, Table Extraction, Document Parsing
 
-### 2020 — Present — High-concurrency IM bots and backend
-Designed commercial community bots and ops hubs; async frameworks and queues protect trading and support stability.
-标签: Bot, Feishu API, Redis
+### 2020 — 2023 — High-Concurrency Bots, Reconciliation & Team Automation
+Architected commercial community hubs, escrow reconciliation systems, and Lark/WeCom automation pipelines with reliable queues and auditable exception workflows.
+标签: Reconciliation, Lark / WeCom, Async Backend
 
-### Ongoing — MCP and Agent engineering
-Embed tool orchestration, code-act, and Text2SQL into auditable, reproducible flows — Agents that ship, not just demo.
-标签: MCP, Agent, Text2SQL
+### 2018 — 2020 — Cross-Platform Full-Stack Engineering Foundation
+Built backend services, web frontends, and data pipelines—forging the stack-agnostic end-to-end execution behind my desktop, web, and AI products today.
+标签: Full-Stack, Data Systems, Architecture
 
-## Core capabilities
+## Cross-Stack Capabilities
 
-Not just model wiring — shipping AI that belongs in production : observable, rollback-ready, maintainable.
+Never boxed into a single stack — turning complex business logic into calm, reliable software you can actually run.
 
-### AI application engineering
-Full RAG path / Agents in prod / LLM services / Multi-Agent / MCP toolchains
-标签: RAG, Agent, MCP, Eval
+### Desktop & Commercial Full-Stack Web
+Native Swift Mac utilities plus modern commercial websites and global checkout flows with minimalist polish
+标签: Native macOS, Full-Stack Web, Global Launch
 
-### Domain text and knowledge bases
-Report/filing chunking and vectors, recall rerank, chart recall, tagging, Q&A gateways
-标签: Vectors, Rerank, Reports
+### Private Knowledge Bases & Verifiable Search
+Smart chunking of reports & contracts, joint text-and-chart search, authority ranking, and exact page citations
+标签: Private Search, Chart Search, Page Citations
 
-### Document intelligence
-PDF parsing / OCR-VL / watermark cleanup / tables / TOC / structured extract
-标签: PDF, OCR, Pipeline
+### Complex PDF & Scanned Table Recovery
+Watermark & stamp cleanup, exact coordinate alignment, multi-page table stitching, and automatic math audits
+标签: Scanned Tables, Watermark Cleanup, Math Audits
 
-### Platform integration and automation
-IM bots / Feishu / email RPA / Celery scheduling and reconciliation loops
-标签: Bot, Feishu, Celery
+### Lark / WeCom & 24/7 Workflow Automation
+Automated inbox capture, multi-store account reconciliation, two-version contract diffing, and human-in-the-loop alerts
+标签: Lark / WeCom, Reconciliation, Contract Diff
 
-## Ways to work together
+## Ways to Work Together
 
-### 15-Min Problem Triage & Fit Check [Free · Time-boxed]
-Align on problem scope and mutual fit. Bring your raw scenario. Direct guidance on whether an audit or build makes sense.
-技术: 1-on-1 Call, Feasibility
+### 15-Min Free Scope & Fit Chat [Free First Step]
+No slide deck required. Bring one redacted sample or a quick idea and talk straight with Abu to verify fit and spot the real bottleneck.
+技术: 1-on-1 Direct, Honest Fit Check
 
-### Production Readiness Audit Package [$2,000 · High Intent]
-Bring your dirtiest 30 documents for a closed-door benchmark test. Receive an architecture sketch, risk radar, and prioritized backlog. 100% credited toward full delivery.
-技术: 3-5 Days, Benchmark, 100% Credited
+### Real-Sample Feasibility Benchmark [Verify First]
+For underperforming search or messy PDF workflows, test your hardest redacted files first and get a clear root-cause roadmap.
+技术: Real Samples, Clear Roadmap
 
-### Turnkey Engine Delivery [$18K~$22K · Recommended]
-Abu implements the hardest pre-ingestion & rerank pipelines, shipping a private Docker image. Replaces 3-4 analyst roles with >200% first-year ROI.
-技术: 2-3 Wk Agile, Private Docker, FTE Replacement
+### End-to-End Product & System Delivery [Full Delivery]
+From workflow scoping and clean interface design to private hosting or live checkout, built directly by Abu and handed over cleanly.
+技术: Full-Stack Build, Private Deploy, Full Ownership
 
-### Fractional AI Advisory Retainer [$2.5K~$3K/Mo · 2 Slots]
-Act as your external fractional CTO. Weekly architecture reviews, design sign-offs, 2-hour emergency escalation, and strict anti-scope-creep defense.
-技术: Monthly Advisory, Escalation, Code Review
+### Traffic × Tech Co-Build & Ongoing Advisory [Co-Build]
+You bring distribution, audience, or channels; I handle the full-stack build and evolution. Also open to monthly architecture guidance.
+技术: Revenue Share, 0→1 Co-Build, Monthly Partner
 
-### Modular Pipeline Delivery [Priced Modules]
-Fixed-scope modules: PDF coordinate parsing pipeline, temporal authority Rerank, or Bot reconciliation. Sealed 50-doc benchmark acceptance.
-技术: Parse Pipeline, Rerank Gateway, Benchmark Sign-off
+### Focused Module Delivery [Clear Scope]
+Fixed scope for one hard bottleneck: complex table extraction, citation repair, workplace automation, or automated reconciliation.
+技术: Fixed Scope, Sample Sign-Off
 
-## Independent software
+## Flagship Self-Built Software
 
-> Native macOS workspace control and global B2B buyer intelligence, live from my studio.
+> Two live commercial products I built from scratch—try them interactively here or visit their official sites.
 
-### Glide (macOS 13+ · Swift 6)
+### Glide 妙划 (Native macOS App · Apple Notarized)
 - 官网/体验链接: https://www.glidemac.com/
 - 本地仓库: wgestures_abu
-- 状态: Native macOS · v1.1.45
-- 概述: 4-in-1 mouse gestures, smooth scroll & window snapping for Mac
-- 详情: Combines 8-way mouse gestures, independent wheel inversion with 120Hz smooth scrolling, 21 layouts to snap windows plus Option-drag/resize, and a zero-Screen-Recording switcher in 25 MB RAM — core free forever.
-- 标签: Native Swift 6, 8-Way Mouse Gestures, 21 Window Snaps, 120Hz Wheel & Inversion, Option Drag & Resize, Zero-Permission Switcher
+- 状态: Live · Free Core Forever
+- 概述: Mouse gestures, smooth reverse scroll & window snapping for Mac
+- 详情: One lightweight native Mac utility replacing four conflicting background tools and bloated drivers. Unifies 8-way mouse gestures, independent smooth reverse scrolling, 21 window snaps, driverless side buttons, and privacy-first window switching. Includes 14 active-day free trial (idle days never count), free core forever, and one-time Pro unlock.
+- 标签: Lightweight Native Mac App, Apple Notarized, 8-Way Mouse Gestures, 21 Window Snaps, 14 Active-Day Free Trial, Free Core · One-Time Pro
 
-### CrossLeads (SouMaiJia) (Web SaaS · B2B Trade)
+### CrossLeads · 搜买家 (B2B Export Lead Platform · Live)
 - 官网/体验链接: https://app.soumaijia.cn/
 - 本地仓库: freight-ai-agent
-- 状态: Commercial SaaS · Live
-- 概述: Match global buyers and decision-makers from customs trade data
-- 详情: Find active overseas buyers in customs bills of lading and public trade data, verify key decision-makers into your prospect pool, and follow up with multilingual outreach and side-by-side translated replies.
-- 标签: B2B Export SaaS, Customs & Public Trade Data, Decision-Maker Discovery, Multilingual Outreach, Side-by-Side Reply Desk
+- 状态: Commercial Export Tool · Live
+- 概述: Find real overseas buyers from customs records and follow up bilingually
+- 详情: An end-to-end export lead platform built for factories and trade teams: search global customs bills of lading and public trade data to match active overseas buyers, verify key decision-makers into a shared prospect pool, and follow up with multilingual outreach and side-by-side bilingual replies.
+- 标签: Global Customs Buyer Search, Verified Decision-Makers, Shared Prospect Pool, Multilingual Outreach, Bilingual Reply Desk
 
-## Technical Philosophy
+## Engineering Philosophy
 
-AI value is production — observable, rollback-ready, maintainable. I do not sell concepts; I deliver systems that actually run in the business.
+Good software removes daily friction and holds up in real business use. I skip buzzwords and ship clean, maintainable systems that earn trust every day.
 
 ## Verified Creator
 
 - 平台: Afdian
 - 认证主页: https://afdian.com/a/abuai
-- 说明: If my open-source projects, case studies, or engineering notes have helped you, consider supporting me on Afdian.
+- 说明: If Glide, my open tools, or my engineering notes have helped you, consider buying me a coffee on Afdian to support indie builds.
 
 ## 机器可读数据源
 

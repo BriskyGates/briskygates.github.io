@@ -1,7 +1,7 @@
 ---
 layout: default
-title: "Abu Studio · Enterprise RAG, PDF Extraction & AI Automation OPC"
-description: "Shanghai one-person software studio (OPC) building Glide for macOS & CrossLeads, plus private enterprise RAG consulting, PDF table extraction & AI automation."
+title: "Abu Studio · 8-Year AI Full-Stack OPC in Shanghai | Glide, CrossLeads & Co-Build"
+description: "Shanghai one-person company (OPC) by an 8-year AI full-stack engineer. Creator of Glide for Mac, CrossLeads & File2QBO—custom enterprise AI & co-build."
 lang_code: en
 html_lang: en
 og_locale: en_US
@@ -73,71 +73,106 @@ permalink: /en/
     </header>
 
     <main class="main-view" id="main-content" tabindex="-1">
+        <!-- S1 · Above-the-Fold 5-Second Stranger Hero -->
         <div class="studio-hero-slot" v-html="heroHtml"></div>
-        <section :id="config.ui.brief.enabled ? 'products' : 'showcase'" class="bento-card--products studio-product-slot" v-html="productsHtml"></section>
+
+        <!-- S2 · Dual Flagship Showcase + Supporting Proof Shelf -->
+        <section id="showcase" class="bento-card--products studio-product-slot" v-html="productsHtml"></section>
+
+        <!-- S3 · Enterprise Delivery Overview + Interactive Verification Labs -->
+        <div class="studio-enterprise-slot" v-html="enterpriseHtml"></div>
         <div class="studio-cases-slot" v-html="casesHtml"></div>
-        <div v-html="deliveryHtml"></div>
 
-        <!-- Business-facing short version -->
-        <section id="plain-cases" v-if="config.ui && config.ui.brief && config.ui.brief.enabled" class="content-section plain-brief-section" aria-labelledby="plain-cases-title">
-            <div class="section-head">
-                <p class="plain-eyebrow">{{ config.ui.brief.eyebrow }}</p>
-                <h2 id="plain-cases-title">{{ config.ui.brief.casesTitle }}</h2>
-                <p>{{ config.ui.brief.casesSubtitle }}</p>
-                <p class="plain-audience">{{ config.ui.brief.audience }}</p>
-                <button type="button" class="plain-tech-link" @click="selectLanguage(currentLang === 'plain-en' ? 'en' : (currentLang === 'plain-Hant' ? 'zh-Hant' : 'zh'))">{{ config.ui.brief.technicalLabel }}</button>
-            </div>
-            <div class="plain-case-grid">
-                <article v-for="item in config.ui.brief.cases" :key="item.id" class="plain-case-card liquid-glass">
-                    <span class="plain-case-audience">{{ item.audience }}</span>
-                    <h3>{{ item.title }}</h3>
-                    <dl>
-                        <div><dt>{{ config.ui.brief.problemLabel }}</dt><dd>{{ item.problem }}</dd></div>
-                        <div><dt>{{ config.ui.brief.solutionLabel }}</dt><dd>{{ item.solution }}</dd></div>
-                        <div><dt>{{ config.ui.brief.resultLabel }}</dt><dd>{{ item.result }}</dd></div>
-                    </dl>
-                </article>
-            </div>
-        </section>
+        <!-- S4 · Signature OPC Co-Build Partner Section -->
+        <div class="studio-partner-slot" v-html="partnerHtml"></div>
 
-        <section id="tools" v-if="config.ui && config.ui.brief && config.ui.brief.enabled" class="content-section plain-brief-section" aria-labelledby="plain-tools-title">
-            <div class="section-head">
-                <h2 id="plain-tools-title">{{ config.ui.brief.toolsTitle }}</h2>
-                <p>{{ config.ui.brief.toolsSubtitle }}</p>
-            </div>
-            <p class="plain-tools-note">{{ config.ui.brief.toolsNote }}</p>
-            <div class="plain-tools-grid">
-                <article v-for="tool in config.ui.brief.tools" :key="tool.id" class="plain-tool-card">
-                    <div class="plain-tool-card__top">
-                        <h3>{{ tool.title }}</h3>
-                        <span class="plain-tool-status">{{ tool.status }}</span>
-                    </div>
-                    <p class="plain-tool-fit">{{ tool.fit }}</p>
-                    <div class="plain-tool-row"><strong>{{ config.ui.brief.inputLabel }}</strong><span>{{ tool.input }}</span></div>
-                    <div class="plain-tool-row"><strong>{{ config.ui.brief.outputLabel }}</strong><span>{{ tool.output }}</span></div>
-                    <div class="plain-tool-row plain-tool-row--setup"><strong>{{ config.ui.brief.setupLabel }}</strong><span>{{ tool.setup }}</span></div>
-                </article>
-            </div>
-        </section>
-
-        <section v-if="config.ui && config.ui.brief && config.ui.brief.enabled" class="content-section plain-brief-section plain-conversation-section">
-            <div class="section-head">
-                <h2>{{ config.ui.brief.conversationTitle }}</h2>
-            </div>
-            <div class="plain-questions">
-                <div v-for="(question, index) in config.ui.brief.questions" :key="question" class="plain-question">
-                    <span>{{ index + 1 }}</span><p>{{ question }}</p>
-                </div>
-            </div>
-            <p class="plain-conversation-note">{{ config.ui.brief.conversationNote }}</p>
-        </section>
-
-        <section id="studio-library" class="studio-library" v-if="!config.ui.brief.enabled" aria-labelledby="library-title">
+        <!-- S5 · Compact Expandable Studio Archive -->
+        <section id="studio-library" class="studio-library" aria-labelledby="library-title">
             <header class="library-heading">
                 <h2 id="library-title">{{ config.ui.studio.libraryTitle }}</h2>
                 <p>{{ config.ui.studio.libraryIntro }}</p>
             </header>
-            <details id="workflows" class="library-chapter">
+
+            <details id="experience" class="library-chapter">
+                <summary>{{ config.experience.title }}</summary>
+                <div class="library-page">
+                    <div class="section-head">
+                        <p>{{ config.experience.subtitle }}</p>
+                    </div>
+                    <div class="timeline">
+                        <article v-for="(item, idx) in config.experience.items" :key="idx" class="timeline-item">
+                            <div class="timeline-marker"></div>
+                            <div class="timeline-card liquid-glass">
+                                <span class="timeline-period">{{ item.period }}</span>
+                                <h3>{{ item.title }}</h3>
+                                <p>{{ item.description }}</p>
+                                <div class="tag-row">
+                                    <span v-for="tag in item.tags" :key="tag" class="tag-pill tag-pill--muted">{{ tag }}</span>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+            </details>
+
+            <details id="skills" class="library-chapter">
+                <summary>{{ config.skills.title }}</summary>
+                <div class="library-page">
+                    <div class="section-head">
+                        <p class="section-motto" v-html="config.skills.motto"></p>
+                    </div>
+                    <ul class="stack-list"><li v-for="tech in config.ui.marqueeBadges" :key="tech">{{ tech }}</li></ul>
+                    <div class="skills-grid reveal-stagger">
+                        <article v-for="skill in config.skills.items" :key="skill.title" class="skill-tile">
+                            <span class="skill-tile-icon" v-html="getTechIcon(skill.icon || skill.title, 'skill')"></span>
+                            <h3>{{ skill.title }}</h3>
+                            <p>{{ skill.description }}</p>
+                            <div class="tag-row">
+                                <span v-for="tag in skill.tags" :key="tag" class="tag-pill">{{ tag }}</span>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+            </details>
+
+            <details id="glide-delivery" class="library-chapter" v-if="config.ui && config.ui.studio && config.ui.studio.deliveryStory">
+                <summary>{{ glideDeliverySummary }}</summary>
+                <div class="library-page library-page--delivery" v-html="deliveryHtml"></div>
+            </details>
+
+            <details id="services" class="library-chapter">
+                <summary>{{ config.services.title }}</summary>
+                <div class="library-page">
+                    <div class="services-grid reveal-stagger">
+                        <article v-for="service in config.services.items" :key="service.title" class="service-tile">
+                            <div class="service-tile-top">
+                                <span class="service-tile-icon" v-html="getTechIcon(service.icon || service.title, 'service')"></span>
+                                <span class="service-badge">{{ service.badge }}</span>
+                            </div>
+                            <h3>{{ service.title }}</h3>
+                            <p>{{ service.description }}</p>
+                            <div class="tag-row">
+                                <span v-for="tech in service.technologies" :key="tech" class="tag-pill tag-pill--muted">{{ tech }}</span>
+                            </div>
+                        </article>
+                    </div>
+                    <div class="partners-banner" v-if="config.services.partners">
+                        <h3>{{ config.services.partners.title }}</h3>
+                        <div class="partners-row">
+                            <div v-for="partner in config.services.partners.types" :key="partner.type" class="partner-pill">
+                                <span class="partner-pill-icon" v-html="getTechIcon(partner.icon || partner.type, 'partner')"></span>
+                                <div>
+                                    <strong>{{ partner.type }}</strong>
+                                    <p>{{ partner.description }}</p>
+                                </div>
+                            </div>
+                        </div>
+                        <p class="partners-note" v-html="config.services.partners.note"></p>
+                    </div>
+                </div>
+            </details>
+
+            <details id="workflows" class="library-chapter" v-if="!config.ui.brief.enabled">
                 <summary>{{ config.ui.studio.flowLabel }}</summary>
                 <div class="library-page">
                     <section v-if="config.profile.heroFlowEntries" class="content-section">
@@ -188,106 +223,154 @@ permalink: /en/
                 </div>
             </details>
 
-            <details id="experience" class="library-chapter">
-                <summary>{{ config.experience.title }}</summary>
+            <details id="plain-cases" class="library-chapter" v-if="config.ui && config.ui.brief && config.ui.brief.enabled && config.ui.brief.cases && config.ui.brief.cases.length">
+                <summary>{{ config.ui.brief.casesTitle }}</summary>
                 <div class="library-page">
-                    <div class="section-head">
-                        <p>{{ config.experience.subtitle }}</p>
-                    </div>
-                    <div class="timeline">
-                        <article v-for="(item, idx) in config.experience.items" :key="idx" class="timeline-item">
-                            <div class="timeline-marker"></div>
-                            <div class="timeline-card liquid-glass">
-                                <span class="timeline-period">{{ item.period }}</span>
-                                <h3>{{ item.title }}</h3>
-                                <p>{{ item.description }}</p>
-                                <div class="tag-row">
-                                    <span v-for="tag in item.tags" :key="tag" class="tag-pill tag-pill--muted">{{ tag }}</span>
-                                </div>
-                            </div>
+                    <div class="plain-case-grid">
+                        <article v-for="item in config.ui.brief.cases" :key="item.id" class="plain-case-card liquid-glass">
+                            <span class="plain-case-audience">{{ item.audience }}</span>
+                            <h3>{{ item.title }}</h3>
+                            <dl>
+                                <div><dt>{{ config.ui.brief.problemLabel }}</dt><dd>{{ item.problem }}</dd></div>
+                                <div><dt>{{ config.ui.brief.solutionLabel }}</dt><dd>{{ item.solution }}</dd></div>
+                                <div><dt>{{ config.ui.brief.resultLabel }}</dt><dd>{{ item.result }}</dd></div>
+                            </dl>
                         </article>
                     </div>
                 </div>
             </details>
 
-            <details id="skills" class="library-chapter">
-                <summary>{{ config.skills.title }}</summary>
+            <details id="tools" class="library-chapter" v-if="config.ui && config.ui.brief && config.ui.brief.enabled && config.ui.brief.tools && config.ui.brief.tools.length">
+                <summary>{{ config.ui.brief.toolsTitle }}</summary>
                 <div class="library-page">
-                    <div class="section-head">
-                        <p class="section-motto" v-html="config.skills.motto"></p>
-                    </div>
-                    <ul class="stack-list"><li v-for="tech in config.ui.marqueeBadges" :key="tech">{{ tech }}</li></ul>
-                    <div class="skills-grid reveal-stagger">
-                        <article v-for="skill in config.skills.items" :key="skill.title" class="skill-tile">
-                            <span class="skill-tile-icon" v-html="getTechIcon(skill.icon || skill.title, 'skill')"></span>
-                            <h3>{{ skill.title }}</h3>
-                            <p>{{ skill.description }}</p>
-                            <div class="tag-row">
-                                <span v-for="tag in skill.tags" :key="tag" class="tag-pill">{{ tag }}</span>
+                    <p class="plain-tools-note" v-if="config.ui.brief.toolsNote">{{ config.ui.brief.toolsNote }}</p>
+                    <div class="plain-tools-grid">
+                        <article v-for="tool in config.ui.brief.tools" :key="tool.id" class="plain-tool-card">
+                            <div class="plain-tool-card__top">
+                                <h3>{{ tool.title }}</h3>
+                                <span class="plain-tool-status">{{ tool.status }}</span>
                             </div>
+                            <p class="plain-tool-fit">{{ tool.fit }}</p>
+                            <div class="plain-tool-row"><strong>{{ config.ui.brief.inputLabel }}</strong><span>{{ tool.input }}</span></div>
+                            <div class="plain-tool-row"><strong>{{ config.ui.brief.outputLabel }}</strong><span>{{ tool.output }}</span></div>
+                            <div class="plain-tool-row plain-tool-row--setup"><strong>{{ config.ui.brief.setupLabel }}</strong><span>{{ tool.setup }}</span></div>
                         </article>
                     </div>
                 </div>
             </details>
+        </section>
 
-            <details id="services" class="library-chapter">
-                <summary>{{ config.services.title }}</summary>
-                <div class="library-page">
-                    <div class="section-head">
+        <!-- S6 · Warm, Frictionless Contact Hub -->
+        <section id="contact" class="content-section contact-hub motion-reveal" v-if="config.contact && config.contact.form" aria-labelledby="contact-heading">
+            <div class="section-head">
+                <p v-if="config.contact.eyebrow" class="section-eyebrow">{{ config.contact.eyebrow }}</p>
+                <h2 id="contact-heading">{{ config.contact.title || config.contact.form.title }}</h2>
+                <p>{{ config.contact.subtitle || config.contact.form.subtitle }}</p>
+            </div>
+            <p v-if="contactAvailabilityText" class="availability-note">
+                <span class="opc-status-dot" aria-hidden="true"></span>
+                <span>{{ contactAvailabilityText }}</span>
+            </p>
+
+            <!-- 4 Interactive Intent Selector Chips -->
+            <div class="contact-intents" role="group" :aria-label="config.contact.title || config.contact.form.title">
+                <button
+                    v-for="intent in contactIntents"
+                    :key="intent.id"
+                    type="button"
+                    class="contact-intent-chip"
+                    :class="{ 'is-selected': activeContactIntent && activeContactIntent.id === intent.id }"
+                    :aria-pressed="activeContactIntent && activeContactIntent.id === intent.id ? 'true' : 'false'"
+                    :data-contact-intent="intent.id"
+                    @click="selectContactIntent(intent.id, { syncTopic: true })"
+                >
+                    <span class="contact-intent-icon" v-html="getTechIcon(intent.id || intent.icon, 'contact-intent')"></span>
+                    <span>{{ intent.label }}</span>
+                </button>
+            </div>
+
+            <div class="contact-layout contact-hub-layout">
+                <div class="contact-quick-col">
+                    <!-- 1-Tap Copy Ready-to-Send Icebreaker Card -->
+                    <div class="contact-quick-card" v-if="activeContactIntent">
+                        <div class="contact-quick-head">
+                            <h3>{{ contactQuickCopy.title }}</h3>
+                            <p>{{ contactQuickCopy.subtitle }}</p>
+                        </div>
+                        <blockquote class="contact-icebreaker-box" data-icebreaker-preview>{{ activeContactIntent.icebreaker }}</blockquote>
+                        <div class="contact-quick-actions">
+                            <button
+                                type="button"
+                                class="contact-copy-btn"
+                                :class="{ 'is-copied': copiedIcebreaker }"
+                                data-copy-icebreaker
+                                @click="copyIcebreaker"
+                            >
+                                <svg v-if="copiedIcebreaker" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                                <svg v-else width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                                <span>{{ copiedIcebreaker ? contactQuickCopy.copiedLabel : contactQuickCopy.copyLabel }}</span>
+                            </button>
+                        </div>
                     </div>
-                    <div class="services-grid reveal-stagger">
-                        <article v-for="service in config.services.items" :key="service.title" class="service-tile">
-                            <div class="service-tile-top">
-                                <span class="service-tile-icon" v-html="getTechIcon(service.icon || service.title, 'service')"></span>
-                                <span class="service-badge">{{ service.badge }}</span>
+
+                    <!-- Public Email 1-Tap Copy + Verified Channels -->
+                    <div class="contact-details contact-channels-card">
+                        <div class="contact-email-row">
+                            <div class="contact-email-meta">
+                                <span class="contact-email-label">{{ contactQuickCopy.emailLabel }}</span>
+                                <a class="contact-email-value" :href="'mailto:' + contactQuickCopy.email">{{ contactQuickCopy.email }}</a>
                             </div>
-                            <h3>{{ service.title }}</h3>
-                            <p>{{ service.description }}</p>
-                            <div class="tag-row">
-                                <span v-for="tech in service.technologies" :key="tech" class="tag-pill tag-pill--muted">{{ tech }}</span>
-                            </div>
-                        </article>
-                    </div>
-                    <div class="partners-banner" v-if="config.services.partners">
-                        <h3>{{ config.services.partners.title }}</h3>
-                        <div class="partners-row">
-                            <div v-for="partner in config.services.partners.types" :key="partner.type" class="partner-pill">
-                                <span class="partner-pill-icon" v-html="getTechIcon(partner.icon || partner.type, 'partner')"></span>
+                            <button
+                                type="button"
+                                class="contact-email-copy-btn"
+                                :class="{ 'is-copied': copiedEmail }"
+                                data-copy-email
+                                @click="copyPublicEmail"
+                            >
+                                <span>{{ copiedEmail ? contactQuickCopy.emailCopiedLabel : contactQuickCopy.emailCopyLabel }}</span>
+                            </button>
+                        </div>
+
+                        <div class="contact-meta-row" v-if="config.contact.availability && config.contact.availability.labels">
+                            <div class="contact-meta-item">
+                                <span class="contact-meta-icon" v-html="getTechIcon(config.contact.availability.icon, 'contact-avail')"></span>
                                 <div>
-                                    <strong>{{ partner.type }}</strong>
-                                    <p>{{ partner.description }}</p>
+                                    <strong>{{ config.contact.availability.title }}</strong>
+                                    <p>{{ config.contact.availability.labels.usuallyWithin }} {{ config.contact.availability.responseTime }} {{ config.contact.availability.labels.response }}</p>
+                                    <span class="contact-meta-sub">{{ config.contact.availability.labels.timezoneLabel }}{{ config.ui.labelSuffix }}{{ config.contact.availability.timezone }}</span>
                                 </div>
                             </div>
                         </div>
-                        <p class="partners-note" v-html="config.services.partners.note"></p>
+
+                        <div class="contact-verified-links">
+                            <a
+                                href="https://github.com/BriskyGates"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="btn-channel-link"
+                                aria-label="GitHub (BriskyGates)"
+                            >
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+                                <span>GitHub</span>
+                            </a>
+                            <a
+                                v-if="config.contact && config.contact.support"
+                                :href="config.contact.support.url"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="btn-support-link"
+                                :aria-label="config.contact.support.title + ' - ' + config.contact.support.platform"
+                            >
+                                <span>{{ config.contact.support.title }}</span>
+                                <svg class="external-arrow-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <line x1="7" y1="17" x2="17" y2="7"></line>
+                                    <polyline points="7 7 17 7 17 17"></polyline>
+                                </svg>
+                            </a>
+                        </div>
                     </div>
                 </div>
-            </details>
 
-        </section>
-
-        <!-- Contact Form -->
-        <section id="contact" class="content-section motion-reveal" v-if="config.contact && config.contact.form">
-            <div class="section-head">
-                <h2>{{ config.contact.form.title }}</h2>
-                <p>{{ config.contact.form.subtitle }}</p>
-            </div>
-            <p v-if="config.profile.status" class="availability-note">{{ config.profile.status }}</p>
-            <details v-if="config.ui.brief.enabled" id="services" class="library-chapter">
-                <summary>{{ config.services.title }}</summary>
-                <div class="library-page">
-                    <dl v-for="service in config.services.items" :key="service.icon" class="service-tile">
-                        <dt><strong>{{ service.title }}</strong></dt>
-                        <dd>{{ service.description }}</dd>
-                    </dl>
-                </div>
-            </details>
-            <div class="contact-layout">
-                <div class="contact-intro-card">
-                    <div class="contact-intro-icon" v-html="getTechIcon(config.contact.intro.icon, 'contact-intro')"></div>
-                    <h3>{{ config.contact.intro.title }}</h3>
-                    <p>{{ config.contact.intro.description }}</p>
-                </div>
                 <form class="contact-form" @submit.prevent="submitContactForm">
                     <div v-if="contactContextDisplay" class="contact-case-context" data-contact-context tabindex="-1"
                         ref="contactContext" role="group" aria-labelledby="contact-context-label" aria-describedby="contact-context-choice">
@@ -337,7 +420,7 @@ permalink: /en/
                             id="contact-message"
                             v-model="contactForm.message"
                             enterkeyhint="send"
-                            :placeholder="config.contact.form.fields.message.placeholder"
+                            :placeholder="contactMessagePlaceholder"
                             rows="4"
                             required
                         ></textarea>
@@ -364,56 +447,15 @@ permalink: /en/
                         >{{ contactRetryLabel }}</button>
                     </div>
                 </form>
-                <div class="contact-details">
-                    <div class="contact-meta-row">
-                        <div class="contact-meta-item">
-                            <span class="contact-meta-icon" v-html="getTechIcon(config.contact.availability.icon, 'contact-avail')"></span>
-                            <div>
-                                <strong>{{ config.contact.availability.title }}</strong>
-                                <p>{{ config.contact.availability.labels.usuallyWithin }} {{ config.contact.availability.responseTime }} {{ config.contact.availability.labels.response }}</p>
-                                <span class="contact-meta-sub">{{ config.contact.availability.labels.timezoneLabel }}{{ config.ui.labelSuffix }}{{ config.contact.availability.timezone }}</span>
-                            </div>
-                        </div>
-                        <div class="contact-meta-item">
-                            <span class="contact-meta-icon" v-html="getTechIcon(config.contact.collaboration.icon, 'contact-collab')"></span>
-                            <div>
-                                <strong>{{ config.contact.collaboration.title }}</strong>
-                                <div class="contact-collab-tags">
-                                    <span v-for="type in config.contact.collaboration.types" :key="type.text" class="tag-pill"><span class="tag-pill-icon" v-html="getTechIcon(type.icon || type.text, 'contact-type')"></span>{{ type.text }}</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="contact-support-card" v-if="config.contact && config.contact.support">
-                        <div class="contact-support-badge-row">
-                            <span class="support-auth-tag">
-                                <svg class="support-spark-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                    <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
-                                </svg>
-                                <span>{{ config.contact.support.badge }}</span>
-                            </span>
-                            <span class="support-platform-label">{{ config.contact.support.platform }}</span>
-                        </div>
-                        <p class="contact-support-desc">{{ config.contact.support.text }}</p>
-                        <a
-                            :href="config.contact.support.url"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            class="btn-support-link"
-                            :aria-label="config.contact.support.title + ' - ' + config.contact.support.platform"
-                        >
-                            <span>{{ config.contact.support.title }}</span>
-                            <svg class="external-arrow-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                <line x1="7" y1="17" x2="17" y2="7"></line>
-                                <polyline points="7 7 17 7 17 17"></polyline>
-                            </svg>
-                        </a>
-                    </div>
-                </div>
             </div>
-            <div class="contact-footer-chips" v-if="config.contact && config.contact.footer && config.contact.footer.highlights">
+
+            <!-- Calm 3-Item Trust Strip -->
+            <div class="contact-footer-chips contact-trust-strip" v-if="contactTrustStrip.length">
                 <div class="footer-chips">
-                    <span v-for="h in config.contact.footer.highlights" :key="h">{{ h }}</span>
+                    <span v-for="item in contactTrustStrip" :key="item">
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                        <span>{{ item }}</span>
+                    </span>
                 </div>
             </div>
         </section>
@@ -433,7 +475,7 @@ permalink: /en/
                         <span class="site-footer-sep">·</span>
                         <span class="site-footer-role">{{ config.profile.tagline }}</span>
                     </div>
-                    <p class="site-footer-copy">© 2026 {{ config.profile.name }}. All rights reserved.</p>
+                    <p class="site-footer-copy">© 2026–2027 {{ config.profile.name }}. All rights reserved.</p>
                 </div>
                 <div class="site-footer-links">
                     <a
@@ -450,7 +492,7 @@ permalink: /en/
                         <span>{{ config.contact.support.platform }}</span>
                     </a>
                     <a
-                        href="https://github.com/briskygates"
+                        href="https://github.com/BriskyGates"
                         target="_blank"
                         rel="noopener noreferrer"
                         class="footer-link"
@@ -484,7 +526,7 @@ permalink: /en/
         </a>
     </nav>
 
-    <div id="toast" class="toast" v-if="showToast">
+    <div id="toast" class="toast" role="status" aria-live="polite" v-if="showToast">
         <span>{{ toastMessage }}</span>
     </div>
 </div>
@@ -495,73 +537,143 @@ permalink: /en/
 <!-- PRERENDER:START -->
 <div class="app-shell-inner studio-homepage">
         <header class="studio-header"><div class="studio-header-inner">
-            <a href="#home" class="studio-brand"><img src="/assets/img/favicon.svg" alt="" width="29" height="29"><span class="brand-handle" lang="en">Abu Studio</span></a>
-            <nav class="sidebar-nav" aria-label="Section navigation"><a class="nav-item" href="#showcase">Work</a><a class="nav-item" href="#case-studies">Case studies</a><a class="nav-item" href="#studio-library">Studio</a><a class="nav-item" href="#contact">Contact</a></nav>
+            <a href="#home" class="studio-brand"><img src="/assets/img/favicon.svg" alt="" width="28" height="28"><span class="brand-handle" lang="en">Abu Studio</span></a>
+            <nav class="sidebar-nav" aria-label="Section navigation"><a class="nav-item" href="#showcase">Products</a><a class="nav-item" href="#enterprise">Enterprise</a><a class="nav-item" href="#partner">Co-Build</a><a class="nav-item" href="#contact">Contact</a></nav>
         </div></header>
         <main class="main-view" id="main-content">
-            <div class="studio-hero-slot"><section id="home" class="studio-feature" aria-labelledby="studio-main-title">
-            <div class="studio-feature-intro"><div class="studio-byline"><p class="studio-author-tag">Abu’s one-person company (OPC) · Shanghai</p><a class="delivery-entry" href="#glide-delivery"><span class="delivery-entry-dot" aria-hidden="true"></span><span>Read how I shipped the Glide fix</span><span class="delivery-entry-arrow" aria-hidden="true">→</span></a></div>
-            <h1 class="hero-title" id="studio-main-title">Software for the work you repeat.</h1></div>
+            <div class="studio-hero-slot"><section id="home" class="studio-feature studio-hero" aria-labelledby="studio-main-title">
+            <div class="studio-feature-intro">
+                <p class="opc-status-pill"><span class="opc-status-dot" aria-hidden="true"></span><span>Shanghai · One-Person Company · 8-Yr AI Full-Stack</span></p>
+                <h1 class="hero-title" id="studio-main-title">Describe the business logic. I ship the whole product.</h1>
+                <p class="hero-subtitle">Not limited to one tech stack—desktop apps, commercial websites, or complex AI systems, describe the workflow clearly and I take it all the way to live production. Building my own tools, shipping private systems for teams, and partnering with traffic and distribution leads.</p>
+                <div class="hero-cta-row">
+                    <a id="hero-primary-cta" class="hero-cta-primary" href="#showcase">Explore My Products</a>
+                    <a id="hero-secondary-cta" class="hero-cta-secondary" href="#contact">Start a Conversation</a>
+                </div>
+            </div>
+            <dl class="studio-stats" aria-label="8-YEAR FULL-STACK TRACK RECORD"><div class="hero-stat-card"><dt>Full-Stack (Desktop · Web · AI)</dt><dd>8 Yrs</dd></div><div class="hero-stat-card"><dt>Shipped Projects &amp; Core Modules</dt><dd>150+</dd></div><div class="hero-stat-card"><dt>Self-Built Flagship Products</dt><dd>2 Live</dd></div><div class="hero-stat-card"><dt>Direct Builder · End-to-End</dt><dd>1-on-1</dd></div></dl>
+            <nav class="hero-paths" aria-label="Choose your path"><a class="hero-path-card" href="#showcase" data-hero-path="tools" data-intent-id="products">
+                    <div class="hero-path-top">
+                        <span class="hero-path-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.8"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.8"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.8"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.8"/></svg></span>
+                        <span class="hero-path-audience">Mac Users · Export Teams</span>
+                    </div>
+                    <strong class="hero-path-title">Try My Live Products</strong>
+                    <p class="hero-path-summary">Explore Glide 妙划 (native Mac mouse gestures &amp; window snapping) and CrossLeads · 搜买家 (global B2B buyer finder).</p>
+                    <span class="hero-path-arrow" aria-hidden="true">→</span>
+                </a><a class="hero-path-card" href="#enterprise" data-hero-path="enterprise" data-intent-id="enterprise">
+                    <div class="hero-path-top">
+                        <span class="hero-path-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 3 3 7.5 12 12 21 7.5 12 3"/><polyline points="3 12 12 16.5 21 12"/><polyline points="3 16.5 12 21 21 16.5"/></svg></span>
+                        <span class="hero-path-audience">Founders · Ops &amp; Tech Leads</span>
+                    </div>
+                    <strong class="hero-path-title">Custom Enterprise AI</strong>
+                    <p class="hero-path-summary">Private knowledge bases with page citations, accurate PDF table extraction, and 24/7 automated workflows.</p>
+                    <span class="hero-path-arrow" aria-hidden="true">→</span>
+                </a><a class="hero-path-card" href="#partner" data-hero-path="partner" data-intent-id="partner">
+                    <div class="hero-path-top">
+                        <span class="hero-path-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 11l2 2 4-4"/><path d="M8 11l-2 2-4-4"/><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3"/></svg></span>
+                        <span class="hero-path-audience">Growth Leads · Channel Partners</span>
+                    </div>
+                    <strong class="hero-path-title">Traffic × Tech Co-Build</strong>
+                    <p class="hero-path-summary">You bring traffic, channels, or a proven business angle; I own the full-stack build and ongoing iteration.</p>
+                    <span class="hero-path-arrow" aria-hidden="true">→</span>
+                </a></nav>
         </section></div>
-            <section id="showcase" class="bento-card--products studio-product-slot"><div class="studio-feature-stage" aria-label="Independent software">
-      <div class="studio-feature-tabs" role="tablist" aria-label="Choose a featured product"><button type="button" role="tab" id="feature-tab-glide" aria-controls="feature-panel-glide" aria-selected="true" tabindex="0" data-feature-select="glide">Glide</button><button type="button" role="tab" id="feature-tab-freight" aria-controls="feature-panel-freight" aria-selected="false" tabindex="-1" data-feature-select="freight">CrossLeads</button></div>
-      <div class="studio-feature-frame"><article class="studio-feature-panel studio-feature-panel--glide bento-product-tile" id="feature-panel-glide" data-feature-panel="glide" data-work="glide" data-platform="macOS 13+ · Swift 6" data-intro="4-in-1 mouse gestures, smooth scroll &amp; window snapping for Mac" role="tabpanel" aria-labelledby="feature-tab-glide">
+            <section id="showcase" class="bento-card--products studio-product-slot"><div class="studio-feature-stage" aria-label="Flagship Self-Built Software">
+      <header class="section-head showcase-head">
+        <p class="section-eyebrow">Live Self-Built Products</p>
+        <h2>Flagship Self-Built Software</h2>
+        <p>Two live commercial products I built from scratch—try them interactively here or visit their official sites.</p>
+      </header>
+      <div class="studio-flagship-grid studio-feature-frame"><article class="studio-feature-panel studio-feature-panel--glide bento-product-tile" id="feature-panel-glide" data-feature-panel="glide" data-work="glide" data-platform="Native macOS App · Apple Notarized" data-intro="Mouse gestures, smooth reverse scroll &amp; window snapping for Mac">
+      <div class="studio-feature-media studio-feature-media--glide">
+        <img class="studio-feature-photo" src="/assets/img/studio/glide-in-motion.webp" alt="A hand glides a white mouse across a deep blue desk." width="800" height="450" loading="eager" decoding="async">
+      </div>
       <div class="studio-feature-copy">
         <div class="studio-feature-brand">
           <img class="work-mark" src="/assets/img/studio/glide-app-icon.webp" alt="" width="40" height="40">
-          <p class="studio-feature-product work-brand"><span class="bento-product-name" lang="en">Glide</span></p>
-          <span class="studio-feature-platform">macOS 13+ · Swift 6</span>
+          <p class="studio-feature-product work-brand"><span class="bento-product-name" lang="en">Glide</span> <span class="work-brand-zh">妙划</span></p>
+          <span class="studio-feature-platform">Native macOS App · Apple Notarized</span>
         </div>
-        <h2>One gesture. Windows in place.</h2>
-        <p class="studio-feature-summary bento-product-subtitle">Combines 8-way mouse gestures, independent wheel inversion with 120Hz smooth scrolling, 21 layouts to snap windows plus Option-drag/resize, and a zero-Screen-Recording switcher in 25 MB RAM — core free forever.</p>
-        <ul class="studio-feature-pills"><li>8-Way Gestures</li><li>21 Snaps + Option Drag</li><li>120Hz Wheel Inversion</li><li>25 MB Native · Free Core</li></ul>
-        <p class="studio-feature-meta">Native Swift 6 4-in-1 · Zero Screen Recording switcher · Input Lab</p>
+        <h3>One gesture. Every Mac window in place.</h3>
+        <p class="studio-feature-summary bento-product-subtitle">One lightweight native Mac utility replacing four conflicting background tools and bloated drivers. Unifies 8-way mouse gestures, independent smooth reverse scrolling, 21 window snaps, driverless side buttons, and privacy-first window switching. Includes 14 active-day free trial (idle days never count), free core forever, and one-time Pro unlock.</p>
+        <ul class="studio-feature-pills"><li>8-Way Gestures · Safe Click</li><li>21 Snaps · Smooth Reverse Scroll</li><li>14 Active-Day Free Trial</li><li>Free Core · One-Time Pro</li></ul>
+        <p class="studio-feature-meta">Lightweight native Mac app · Apple notarized · Replaces 4 conflicting utilities</p>
         <div class="studio-feature-actions">
           <a id="launch-glide" class="studio-feature-cta" href="https://www.glidemac.com/" data-studio-demo="glide" data-open="glide">Try a window gesture</a>
-          <a class="studio-feature-site work-link bento-product-link" href="https://www.glidemac.com/" target="_blank" rel="noopener noreferrer" aria-label="Visit Glide"><span>Product website</span><span class="studio-feature-site-arrow" aria-hidden="true">↗</span></a>
+          <a class="studio-feature-site work-link bento-product-link" href="https://www.glidemac.com/" target="_blank" rel="noopener noreferrer" aria-label="Visit Glide Website"><span>Visit website</span><span class="studio-feature-site-arrow" aria-hidden="true">↗</span></a>
         </div>
       </div>
-      <div class="studio-feature-visual studio-feature-visual--glide">
-        
-        <div class="glide-shot" role="img" aria-label="An upward stroke turns left and snaps the window to the left half of the desktop under the Glide 1.1.45 menu bar.">
-        <div class="glide-shot-menubar"><span class="glide-shot-status"><i aria-hidden="true"></i>Glide 1.1.45 · 25 MB</span><span class="glide-shot-spec">21 Snaps · 120Hz Wheel</span></div>
-        <div class="glide-shot-window"><div class="glide-shot-bar"><i></i><i></i><i></i></div><div class="glide-shot-note"><b>Work notes</b><i></i><i></i><i></i></div></div>
-        <div class="glide-shot-snapzone" aria-hidden="true"></div>
-        <span class="glide-shot-stroke"><i></i></span><span class="glide-shot-label">Left half</span>
+    </article><article class="studio-feature-panel studio-feature-panel--freight bento-product-tile" id="feature-panel-freight" data-feature-panel="freight" data-work="freight" data-platform="B2B Export Lead Platform · Live" data-intro="Find real overseas buyers from customs records and follow up bilingually">
+      <div class="studio-feature-media studio-feature-media--freight">
+        <img class="studio-feature-photo" src="/assets/img/studio/crossleads-at-sea.webp" alt="A loaded container ship crosses open water in the evening light." width="800" height="450" loading="lazy" decoding="async">
       </div>
-      </div>
-    </article><article class="studio-feature-panel studio-feature-panel--freight bento-product-tile" id="feature-panel-freight" data-feature-panel="freight" data-work="freight" data-platform="Web SaaS · B2B Trade" data-intro="Match global buyers and decision-makers from customs trade data" role="tabpanel" aria-labelledby="feature-tab-freight" hidden>
       <div class="studio-feature-copy">
         <div class="studio-feature-brand">
           <img class="work-mark" src="/assets/img/studio/crossleads-mark.svg" alt="" width="40" height="40">
-          <p class="studio-feature-product work-brand bento-product-name"><span lang="en">CrossLeads</span></p>
-          <span class="studio-feature-platform">Web SaaS · B2B Trade</span>
+          <p class="studio-feature-product work-brand"><span class="bento-product-name"><span lang="en">CrossLeads · 搜买家</span></span></p>
+          <span class="studio-feature-platform">B2B Export Lead Platform · Live</span>
         </div>
-        <h2>Find your next buyer in shipping records.</h2>
-        <p class="studio-feature-summary bento-product-subtitle">Find active overseas buyers in customs bills of lading and public trade data, verify key decision-makers into your prospect pool, and follow up with multilingual outreach and side-by-side translated replies.</p>
-        <ul class="studio-feature-pills"><li>Customs &amp; Public Trade Data</li><li>Verified Buyer Matching</li><li>Decision-Maker Discovery</li><li>Multilingual Outreach &amp; Replies</li></ul>
-        <p class="studio-feature-meta">Closed-loop B2B workflow from shipment records to prospect pool &amp; reply follow-up</p>
+        <h3>Find your next real overseas buyer in global shipping records.</h3>
+        <p class="studio-feature-summary bento-product-subtitle">An end-to-end export lead platform built for factories and trade teams: search global customs bills of lading and public trade data to match active overseas buyers, verify key decision-makers into a shared prospect pool, and follow up with multilingual outreach and side-by-side bilingual replies.</p>
+        <ul class="studio-feature-pills"><li>Global Customs Buyer Search</li><li>Verified Decision-Makers</li><li>Multilingual Outreach</li><li>Side-by-Side Bilingual Replies</li></ul>
+        <p class="studio-feature-meta">Closed-loop export workflow from trade records to prospect pool &amp; bilingual follow-up</p>
         <div class="studio-feature-actions">
           <a id="launch-freight" class="studio-feature-cta" href="https://app.soumaijia.cn/" data-studio-demo="freight" data-open="freight">Try a buyer search</a>
-          <a class="studio-feature-site work-link bento-product-link" href="https://app.soumaijia.cn/" target="_blank" rel="noopener noreferrer" aria-label="Open CrossLeads"><span>Product website</span><span class="studio-feature-site-arrow" aria-hidden="true">↗</span></a>
+          <a class="studio-feature-site work-link bento-product-link" href="https://app.soumaijia.cn/" target="_blank" rel="noopener noreferrer" aria-label="Open CrossLeads"><span>Visit website</span><span class="studio-feature-site-arrow" aria-hidden="true">↗</span></a>
         </div>
       </div>
-      <div class="studio-feature-visual studio-feature-visual--freight">
-        <small class="freight-shot-disclaimer">Fictional demo data</small>
-        <div class="freight-shot" role="img" aria-label="A fictional e-bike bill of lading matches a verified buyer in the Netherlands.">
-      <div class="freight-shot-bill"><span>Bill of lading</span><b>E-bikes</b><i></i><i></i></div>
-      <i class="freight-shot-arrow"></i>
-      <div class="freight-shot-buyer"><span>Matched buyer</span><b>Rotterdam bike distributor</b><div class="freight-shot-tags"><small lang="en">NL</small><em class="freight-shot-step">Verified Contact · Multilingual</em></div></div>
-    </div>
-      </div>
     </article></div>
+      <div class="studio-more-products" aria-label="One 8-year engineering foundation across export tools, Mac apps &amp; team ops">
+      <header class="more-products-head">
+        <p class="section-eyebrow">MORE CROSS-STACK WORK</p>
+        <h3>One 8-year engineering foundation across export tools, Mac apps &amp; team ops</h3>
+        <p>Beyond my two flagship products, these additional builds prove fast, reliable delivery across platforms.</p>
+      </header>
+      <div class="more-products-grid"><article class="more-product-card">
+        <div class="more-product-top">
+          <span class="more-product-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2.5"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="3" y1="15" x2="21" y2="15"/><line x1="9" y1="9" x2="9" y2="21"/></svg></span>
+          <span class="more-product-badge">Export Finance Tool · Live</span>
+        </div>
+        <h4>File2QBO</h4>
+        <p class="more-product-summary">Converts bank statements and scanned PDFs into clean QuickBooks/Xero imports with automatic balance verification and zero manual re-typing.</p>
+        <p class="more-product-proof">Shipped from idea to live USD checkout in under 10 days using my core table engine</p>
+        <a class="more-product-link" href="https://file2qbo.com/" target="_blank" rel="noopener noreferrer"><span>Visit Site</span><span aria-hidden="true">↗</span></a>
+      </article><article class="more-product-card">
+        <div class="more-product-top">
+          <span class="more-product-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1"/><polyline points="9 13 11 15 15 10"/></svg></span>
+          <span class="more-product-badge">Native Mac Clipboard · Beta</span>
+        </div>
+        <h4>NeatClip 妙贴</h4>
+        <p class="more-product-summary">A local-first native Mac clipboard manager with instant full-screen recall, fast search, automatic password-manager skipping, and offline secret scrubbing.</p>
+        <p class="more-product-proof">Built on the same lightweight native Mac foundation as Glide</p>
+        <a class="more-product-link" href="#contact"><span>Join Beta</span><span aria-hidden="true">→</span></a>
+      </article><article class="more-product-card">
+        <div class="more-product-top">
+          <span class="more-product-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><circle cx="12.5" cy="9.5" r="2.2"/></svg></span>
+          <span class="more-product-badge">Personal Knowledge Desk · Active</span>
+        </div>
+        <h4>MindIsle · Local Second Brain</h4>
+        <p class="more-product-summary">A local-first personal knowledge workspace keeping notes, decisions, and references on your own drive so every AI assistant shares your long-term context.</p>
+        <p class="more-product-proof">100% local files with instant source-cited search and zero vendor lock-in</p>
+        <a class="more-product-link" href="#contact"><span>Ask About It</span><span aria-hidden="true">→</span></a>
+      </article><article class="more-product-card">
+        <div class="more-product-top">
+          <span class="more-product-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2.5 4 13.5 11.5 13.5 10.5 21.5 20 10.5 12.5 10.5 13 2.5"/></svg></span>
+          <span class="more-product-badge">Team Automation · Reusable</span>
+        </div>
+        <h4>Lark / WeCom Workflow Suite</h4>
+        <p class="more-product-summary">Plugs straight into the workplace apps teams already use: photo-to-sheet data entry, two-version contract diffing, multi-store reconciliation, and overdue alerts.</p>
+        <p class="more-product-proof">Zero new habits for staff—proven across multi-store finance checks and project tracking</p>
+        <a class="more-product-link" href="#enterprise"><span>See Enterprise Work</span><span aria-hidden="true">→</span></a>
+      </article></div>
+    </div>
     </div><dialog id="project-viewer" class="project-viewer" aria-labelledby="viewer-title">
     <div class="viewer-shell">
       <header class="viewer-bar"><span>Try a product</span><button type="button" class="viewer-close desk-back" autofocus>Close</button></header>
       <div class="viewer-body" tabindex="-1">
         <div class="viewer-identity"><img class="viewer-icon" alt="" width="56" height="56"><div><p class="viewer-platform"></p><h2 id="viewer-title" tabindex="-1"></h2></div></div>
         <p class="viewer-intro"></p>
-        <section id="demo-glide" class="viewer-demo" data-project="glide" data-info="Built natively in Swift 6 (25–50 MB RAM, &lt; 0.1% idle CPU), Glide v1.1.45 unifies 8-way mouse &amp; trackpad gestures, independent external wheel inversion with 120Hz smooth scrolling, 21 window snap layouts plus Option-drag &amp; nearest-corner resize, driverless side buttons, 7-dimension Game Mode, and a zero-Screen-Recording Option+Tab switcher — core free forever." hidden>
+        <section id="demo-glide" class="viewer-demo" data-project="glide" data-info="Glide is a lightweight, Apple-notarized native Mac utility that unifies 8-way mouse &amp; trackpad gestures, independent external mouse scroll inversion with smooth scrolling, 21 window snap layouts plus Option-drag &amp; resize from anywhere, driverless side buttons, automatic game suppression, and a zero-screen-recording window switcher. Enjoy 14 active days of full trial (unused days never deduct), free core features forever, and a one-time Pro purchase with no subscription." hidden>
           <section class="gdraw" data-glide-draw aria-label="Glide gesture demo">
             <header class="gdraw-head"><h3 class="gdraw-title">Gesture pad</h3><button class="gdraw-reset" type="button" data-reset disabled>Reset</button></header>
             <div class="gdraw-pad" data-pad tabindex="-1" role="group" aria-label="Gesture pad" aria-describedby="gdraw-help">
@@ -587,7 +699,7 @@ permalink: /en/
             </div>
           </section>
         </section>
-        <section id="demo-freight" class="viewer-demo" data-project="freight" data-info="CrossLeads turns customs bills of lading and public commercial data into qualified B2B pipeline: match active buyers by product category, verify company profiles and key decision-makers into a shared prospect pool, and follow up with multilingual outreach and side-by-side translated replies." hidden>
+        <section id="demo-freight" class="viewer-demo" data-project="freight" data-info="CrossLeads (搜买家) turns global customs bills of lading and public trade data into qualified export leads: match active overseas buyers by product, verify company profiles and key decision-makers into a shared prospect pool, and follow up with multilingual outreach and side-by-side bilingual replies." hidden>
           <section class="freight-demo" data-freight-demo aria-label="CrossLeads interactive demo">
             <header class="freight-demo__bar">
               <h3>Buyer workspace</h3>
@@ -640,11 +752,63 @@ permalink: /en/
       <footer class="viewer-footer"><button class="viewer-switch" type="button"></button><a class="viewer-site" target="_blank" rel="noopener noreferrer"></a></footer>
     </div>
   </dialog></section>
-            <div class="studio-cases-slot"><section class="casebook" id="case-studies" aria-labelledby="casebook-heading">
-            <header class="casebook-head"><h2 id="casebook-heading">Engineering case studies</h2><p>Choose a case and follow the evidence through to the result.</p></header>
+            <div class="studio-enterprise-slot"><section id="enterprise" class="studio-enterprise content-section" aria-labelledby="enterprise-title">
+            <header class="section-head">
+                <p class="section-eyebrow">CUSTOM ENTERPRISE DELIVERY</p>
+                <h2 id="enterprise-title">Turn your team’s most repetitive busywork into software that runs smoothly.</h2>
+                <p>No hype decks and no rigid templates. Backed by 8 years and 150+ shipped projects &amp; modules, I deliver private systems tailored to the exact document, table, or reconciliation bottlenecks slowing your team down.</p>
+            </header>
+            <div class="enterprise-pillars-grid"><article class="enterprise-pillar-card">
+                <div class="enterprise-pillar-top">
+                    <span class="enterprise-pillar-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><line x1="9" y1="7.5" x2="16" y2="7.5"/><line x1="9" y1="11.5" x2="14" y2="11.5"/></svg></span>
+                    <span class="enterprise-pillar-metric">Verifiable Page Citations · Private Hosting</span>
+                </div>
+                <h3>Private Knowledge Base (Instant Answers with Page Citations)</h3>
+                <p class="enterprise-pillar-summary">When reports, policies, and contracts pile up, generic search tools hallucinate or cite last year’s files. I index both prose and charts, rank by freshness and source authority, and attach exact page citations to every answer.</p>
+                <p class="enterprise-pillar-outcome">Data stays on your own infrastructure, cutting 4 people’s manual lookup work down to 1 reviewer.</p>
+                <a class="enterprise-pillar-link" href="/en/services/enterprise-rag/"><span>Explore Knowledge Base Delivery</span><span aria-hidden="true">→</span></a>
+            </article><article class="enterprise-pillar-card">
+                <div class="enterprise-pillar-top">
+                    <span class="enterprise-pillar-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2.5"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="3" y1="15" x2="21" y2="15"/><line x1="9" y1="9" x2="9" y2="21"/></svg></span>
+                    <span class="enterprise-pillar-metric">Auto Math Audit · Zero Silent Errors</span>
+                </div>
+                <h3>Accurate Complex PDF &amp; Scanned Table Extraction</h3>
+                <p class="enterprise-pillar-summary">Skewed scans, heavy watermarks, red stamps, and borderless multi-page financial tables break ordinary tools. My pipeline maps true character positions and runs automatic math balance checks so off-by-one errors get caught before export.</p>
+                <p class="enterprise-pillar-outcome">Eliminate 90% of manual re-typing on annual reports, bank statements, and scanned contracts.</p>
+                <a class="enterprise-pillar-link" href="/en/services/document-intelligence/"><span>Explore PDF Table Extraction</span><span aria-hidden="true">→</span></a>
+            </article><article class="enterprise-pillar-card">
+                <div class="enterprise-pillar-top">
+                    <span class="enterprise-pillar-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2.5 4 13.5 11.5 13.5 10.5 21.5 20 10.5 12.5 10.5 13 2.5"/></svg></span>
+                    <span class="enterprise-pillar-metric">Fits Existing Habits · Full Audit Trail</span>
+                </div>
+                <h3>24/7 Automated Office &amp; Reconciliation Systems</h3>
+                <p class="enterprise-pillar-summary">Collecting inbox attachments, matching multi-store payments, redlining contract revisions, and flagging overdue milestones—built right into Lark, WeCom, or a clean lightweight dashboard that runs round the clock.</p>
+                <p class="enterprise-pillar-outcome">Automation handles 95% of routine checks while routing money or edge cases to one-click human review.</p>
+                <a class="enterprise-pillar-link" href="/en/services/ai-automation-consultant/"><span>Explore Workflow Automation</span><span aria-hidden="true">→</span></a>
+            </article></div>
+            <div class="enterprise-process-bar">
+                <div class="enterprise-process-main">
+                    <p class="enterprise-process-label">Simple 3-Step Start</p>
+                    <ol class="enterprise-process-steps"><li><span class="enterprise-step-num" aria-hidden="true">01</span><span>Share 1 redacted real sample</span></li><li><span class="enterprise-step-num" aria-hidden="true">02</span><span>Free 15-min call to align on root cause &amp; scope</span></li><li><span class="enterprise-step-num" aria-hidden="true">03</span><span>Verify on your real files before full handoff</span></li></ol>
+                </div>
+                <a href="#contact" class="enterprise-process-cta" data-select-intent="enterprise">Bring a Sample &amp; Chat</a>
+            </div>
+        </section></div>
+            <div class="studio-cases-slot"><section class="casebook" id="case-studies" aria-labelledby="casebook-heading" data-labs-expanded="false">
+            <header class="casebook-head">
+                <div class="casebook-head-copy">
+                    <p class="casebook-eyebrow">INTERACTIVE PROOF · TRY IT LIVE</p>
+                    <h2 id="casebook-heading">Don’t just take my word for it — test the real delivery logic yourself</h2>
+                    <p class="casebook-subtitle">These 4 browser-based interactive labs are anonymized from real enterprise systems (no sign-in required). Click around to see how bad citations, shifted columns, and mismatched receipts get caught.</p>
+                </div>
+                <button type="button" class="casebook-toggle-btn" data-case-toggle aria-expanded="false" aria-controls="casebook-entries" data-expand-label="Open 4 Interactive Proof Labs" data-collapse-label="Hide Interactive Proof Labs">
+                    <span class="casebook-toggle-text">Open 4 Interactive Proof Labs</span>
+                    <svg class="casebook-toggle-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+                </button>
+            </header>
             <nav class="casebook-index" aria-label="Choose a case study"><a href="#case-fastapi_celery_kb" data-case-link="report" aria-label="Research citations"><span class="case-full-label">Research citations</span><span class="case-short-label">Sources</span></a><a href="#case-doc_intelligence" data-case-link="scan" aria-label="Scanned tables"><span class="case-full-label">Scanned tables</span><span class="case-short-label">Tables</span></a><a href="#case-group_management_bot" data-case-link="ledger" aria-label="Reconciliation"><span class="case-full-label">Reconciliation</span><span class="case-short-label">Ledger</span></a><a href="#case-tool-orchestration" data-case-link="tools" aria-label="Tool execution"><span class="case-full-label">Tool execution</span><span class="case-short-label">Tools</span></a></nav>
             <noscript><p>Enable JavaScript to work with the sample materials below.</p></noscript>
-            <div class="casebook-entries"><article class="casebook-entry" id="case-fastapi_celery_kb" data-case-kind="report" aria-labelledby="case-fastapi_celery_kb-title">
+            <div class="casebook-entries" id="casebook-entries"><article class="casebook-entry" id="case-fastapi_celery_kb" data-case-kind="report" aria-labelledby="case-fastapi_celery_kb-title">
                 <header class="case-intro">
                     <p class="case-kicker">Financial Research</p>
                     <h3 id="case-fastapi_celery_kb-title">Trace every Q&amp;A answer to the right issue and passage</h3>
@@ -673,7 +837,7 @@ permalink: /en/
                 </section>
                 <div class="case-notes">
                     <section><h4>Engineering decisions</h4><p>Retrieval first finds candidate passages, then ranks by publication date and source type. Passages retain issue number and page so the reviewer can return to the original text and check whether it covers funding or credit spreads.</p></section>
-                    <section><h4>Project delivery notes</h4><p>Private Docker Compose turnkey image, reducing P95 latency to &lt;320ms</p><a class="casebook-related" href="#flow-rag">Explore the related workflow <span aria-hidden="true">↗</span></a></section>
+                    <section><h4>Project delivery notes</h4><p>Self-hosted privately inside the firm’s network with fast responses and exact page citations</p><a class="casebook-related" href="#flow-rag">Explore the related workflow <span aria-hidden="true">↗</span></a></section>
                 </div>
                 <details class="case-record"><summary>Implementation and acceptance notes</summary><dl>
                     <dt>Acceptance check</dt><dd>Run the same query constrained to each of the two weekly publication dates. Verify that the cited evidence was publicly available before the cutoff; trace back to the original passage by issue and page. Record recall count and response latency separately.</dd>
@@ -683,26 +847,26 @@ permalink: /en/
                 <header class="case-intro">
                     <p class="case-kicker">Document processing</p>
                     <h3 id="case-doc_intelligence-title">Recovering tables and headings from scanned PDFs</h3>
-                    <p class="case-lead">A scan can recognize every character and still produce the wrong table. The second row is shifted to the right, pushing its unit into the quantity column.</p>
+                    <p class="case-lead">A scan can recognize every character and still produce the wrong table. In this portfolio detail scan, the second row shifts right, pushing its rating into the weight column.</p>
                 </header>
                 <section class="case-lab" aria-labelledby="lab-scan-title">
-                    <header class="case-lab-head"><div><p class="case-lab-type">Simulated case file</p><h4 id="lab-scan-title">Correct the boundary between units and quantities</h4></div>
+                    <header class="case-lab-head"><div><p class="case-lab-type">Simulated case file</p><h4 id="lab-scan-title">Correct the boundary between rating and weight</h4></div>
                         <button class="lab-reset" type="button" data-case-reset disabled>Reset</button></header>
                     <div class="case-jumps"><button type="button" data-case-jump="source">Back to source</button><button type="button" data-case-jump="inspect">Go to review</button></div>
-                    <fieldset class="case-interaction" disabled aria-labelledby="lab-scan-title"><div data-case-surface><p class="lab-caption">In this fictional materials slip, the vertical rule is missing and the unit on the second row sits farther right. Move the column boundary, inspect both rows, then check the output.</p><div class="lab-workspace cd-scan">
+                    <fieldset class="case-interaction" disabled aria-labelledby="lab-scan-title"><div data-case-surface><p class="lab-caption">In this scanned bond portfolio excerpt (24-JIANGSU-MTN001 / 23-SHANGHAI-SCP002), the vertical rule is missing and the rating on the second row sits farther right. Move the column boundary, inspect both rows, then check the output.</p><div class="lab-workspace cd-scan">
                 <div class="lab-source"><h5>Source positions</h5><div class="cd-scan-page"><div class="cd-scan-head">Portfolio detail · Scan fragment</div>
                     <div class="cd-scan-words" style="--cd-cut:59%"><div class="cd-scan-row"><span>24-JIANGSU-MTN001</span><i style="left:52%">AA+</i><i style="left:77%">8.3%</i></div><div class="cd-scan-row"><span>23-SHANGHAI-SCP002</span><i style="left:63%">AAA</i><i style="left:83%">12.1%</i></div></div></div>
-                    <label class="lab-control cd-adjust"><span>Unit–quantity boundary <b data-cut-label>59%</b></span><input type="range" min="45" max="88" step="1" value="59" data-case-change="boundary"></label><p>Tokens left of the rule belong to the unit column. Tokens to its right belong to quantity. Use the slider or the arrow keys.</p></div>
+                    <label class="lab-control cd-adjust"><span>Rating–weight boundary <b data-cut-label>59%</b></span><input type="range" min="45" max="88" step="1" value="59" data-case-change="boundary"></label><p>Tokens left of the rule belong to the rating column. Tokens to its right belong to weight. Use the slider or the arrow keys.</p></div>
                 <div class="lab-inspect"><h5>Current reconstruction</h5><div class="lab-table" data-scan-table><table><thead><tr><th scope="col">Bond code</th><th scope="col">Rating</th><th scope="col">Weight</th></tr></thead><tbody><tr><th scope="row">24-JIANGSU-MTN001</th><td>AA+</td><td>8.3%</td></tr><tr><th scope="row">23-SHANGHAI-SCP002</th><td class="cd-empty">Empty</td><td>AAA 12.1%</td></tr></tbody></table></div><div class="lab-actions"><button type="button" data-case-action="check">Check both rows and generate the table</button></div><div data-scan-verdict><p class="cd-pending" data-case-feedback>An empty column still needs checking.</p></div></div>
                 </div></div></fieldset>
                     <span class="case-live" role="status" aria-live="polite" aria-atomic="true"></span>
                 </section>
                 <div class="case-notes">
-                    <section><h4>Engineering decisions</h4><p>Retain the positions of text on the source page, then check each reconstructed cell against the original tokens. Merged and empty cells flag areas to inspect. Every exported quantity must still belong to the right row and unit.</p></section>
-                    <section><h4>Project delivery notes</h4><p>Raw coordinate extraction + multi-level fallback table reconstruction to Markdown</p><a class="casebook-related" href="#flow-rag">Explore the related workflow <span aria-hidden="true">↗</span></a></section>
+                    <section><h4>Engineering decisions</h4><p>Retain the positions of text on the source page, then check each reconstructed cell against the original tokens. Merged and empty cells flag areas to inspect so every exported bond code, rating, and weight stays aligned to its source row.</p></section>
+                    <section><h4>Project delivery notes</h4><p>Reconstructs tables and multi-level outlines from true page coordinates into clean structured files</p><a class="casebook-related" href="#flow-rag">Explore the related workflow <span aria-hidden="true">↗</span></a></section>
                 </div>
                 <details class="case-record"><summary>Implementation and acceptance notes</summary><dl>
-                    <dt>Acceptance check</dt><dd>Check each item, unit and quantity against its own source row. The project records describe a set of 50 difficult samples used for regression checks. This two-row example isolates the column-boundary problem.</dd>
+                    <dt>Acceptance check</dt><dd>Check each bond code, rating, and weight against its own source row. Project acceptance uses 50 difficult real-world samples for regression checks; this two-row fragment isolates the column-boundary shift.</dd>
                     <dt>When to request review</dt><dd>Merged cells, blank columns and missing values can distort downstream totals. Inspect character positions on the original page before releasing the extracted table.</dd>
                 </dl></details>
             </article><article class="casebook-entry" id="case-group_management_bot" data-case-kind="ledger" aria-labelledby="case-group_management_bot-title">
@@ -738,7 +902,7 @@ permalink: /en/
                 </section>
                 <div class="case-notes">
                     <section><h4>Engineering decisions</h4><p>Keep the ledger, payment proof and incoming transfer record distinct and link them by order identifier. An exception stays with a reviewer, who can trace what was submitted and why it was accepted.</p></section>
-                    <section><h4>Project delivery notes</h4><p>Each escrow transaction has an audit trail. If a balance looks unusual, the system alerts the team so they can trace what happened.</p><a class="casebook-related" href="#flow-community">Explore the related workflow <span aria-hidden="true">↗</span></a></section>
+                    <section><h4>Project delivery notes</h4><p>Every order and review attempt keeps a full audit trail; missing or mismatched receipts trigger instant alerts</p><a class="casebook-related" href="#flow-community">Explore the related workflow <span aria-hidden="true">↗</span></a></section>
                 </div>
                 <details class="case-record"><summary>Implementation and acceptance notes</summary><dl>
                     <dt>Acceptance check</dt><dd>Trace the payment document and the incoming receipt back to their order identifiers. Check that the exception ticket references the same order. A neighbouring order’s proof is included to test that association.</dd>
@@ -748,22 +912,22 @@ permalink: /en/
                 <header class="case-intro">
                     <p class="case-kicker">Engineering workflow</p>
                     <h3 id="case-tool-orchestration-title">Calling multiple tools from a business application</h3>
-                    <p class="case-lead">Reading a file successfully does not guarantee a usable table. The selected page and the handling of empty columns both affect the downstream result.</p>
+                    <p class="case-lead">Reading a file successfully does not guarantee a usable table. On the same research holding detail, picking the notes page or leaving a blank column breaks the downstream bond investment log.</p>
                 </header>
                 <section class="case-lab" aria-labelledby="lab-tools-title">
                     <header class="case-lab-head"><div><p class="case-lab-type">Simulated case file</p><h4 id="lab-tools-title">Find where the extraction run stopped</h4></div>
                         <button class="lab-reset" type="button" data-case-reset disabled>Reset</button></header>
                     <div class="case-jumps"><button type="button" data-case-jump="source">Back to source</button><button type="button" data-case-jump="inspect">Go to review</button></div>
-                    <fieldset class="case-interaction" disabled aria-labelledby="lab-tools-title"><div data-case-surface><p class="lab-caption">Count the pieces on slip IN-07 and inspect the inputs, outputs and validation for each run.</p><div class="lab-workspace tools-lab">
+                    <fieldset class="case-interaction" disabled aria-labelledby="lab-tools-title"><div data-case-surface><p class="lab-caption">Extract and total bond face values from this research holding detail while preserving the inputs, outputs, and validation result for each run.</p><div class="lab-workspace tools-lab">
             <div class="lab-source"><h5>Research holding detail · IN-07</h5>
-            <label class="lab-control"><span>Document page</span><select data-case-change="tools-page"><option value="1">Page 1 · Instructions</option><option value="2" selected>Page 2 · Items received</option></select></label>
-            <div class="tools-slip"><p>Page 2 · Items received</p><div class="lab-table"><table><caption>Bond investment log</caption><thead><tr><th scope="col">Bond type</th><th scope="col">Face value (10k)</th></tr></thead><tbody><tr><th scope="row">A-17</th><td>12</td></tr><tr><th scope="row">B-06</th><td>7</td></tr></tbody></table></div></div>
+            <label class="lab-control"><span>Document page</span><select data-case-change="tools-page"><option value="1">Page 1 · Filing Notes</option><option value="2" selected>Page 2 · Holding Details</option></select></label>
+            <div class="tools-slip"><p>Page 2 · Holding Details</p><div class="lab-table"><table><caption>Bond investment log</caption><thead><tr><th scope="col">Bond type</th><th scope="col">Face value (10k)</th></tr></thead><tbody><tr><th scope="row">A-17</th><td>12</td></tr><tr><th scope="row">B-06</th><td>7</td></tr></tbody></table></div></div>
             <label class="lab-control"><span>Table extraction rule</span><select data-case-change="tools-mode"><option value="keep" selected>Keep all detected columns</option><option value="trim">Drop entirely blank columns</option></select></label>
             <div class="lab-actions"><button type="button" data-case-action="tools-run" data-value="">Run workflow</button></div></div>
             <div class="lab-inspect"><h5>Run request</h5>
-            <div class="tools-request" data-tools-request><p class="tools-request-input" data-case-feedback>IN-07 · Page 2 · Items received · Keep all detected columns</p>
+            <div class="tools-request" data-tools-request><p class="tools-request-input" data-case-feedback>IN-07 · Page 2 · Holding Details · Keep all detected columns</p>
             <h6>Acceptance criteria</h6><p>The page must contain data rows. If three or more columns are detected, reject any column whose heading and entries are all blank.</p>
-            <h6>After the audit</h6><ul><li>No table: choose another page.</li><li>Blank column: revise extraction.</li><li>Pass: total the pieces received.</li></ul></div></div></div></div></fieldset>
+            <h6>After the audit</h6><ul><li>No holdings table: choose another page.</li><li>Blank column: revise extraction.</li><li>Pass: total the bond face values.</li></ul></div></div></div></div></fieldset>
                     <span class="case-live" role="status" aria-live="polite" aria-atomic="true"></span>
                 </section>
                 <div class="case-notes">
@@ -776,7 +940,44 @@ permalink: /en/
                 </dl></details>
             </article></div>
         </section></div>
-            <article id="glide-delivery" class="delivery-story" aria-labelledby="delivery-title">
+            <div class="studio-partner-slot"><section id="partner" class="studio-partner content-section" aria-labelledby="partner-title">
+            <header class="section-head partner-head">
+                <p class="section-eyebrow">CO-BUILD · SEEKING COMPLEMENTARY PARTNERS</p>
+                <h2 id="partner-title">You bring traffic &amp; distribution. I ship the full stack.</h2>
+                <p class="partner-story">I’ve spent 8 years learning how to turn complex business logic into reliable, polished software—and I respect that traffic and distribution are their own craft. Instead of grinding from zero on marketing alone, I’d rather partner with someone strong in audience, channels, overseas reach, or a validated business angle so both sides focus on what they do best.</p>
+            </header>
+            <div class="partner-columns">
+                <article class="partner-card partner-card--mine">
+                    <h3>What I Bring · Full-Stack Execution</h3>
+                    <ul class="partner-check-list"><li><svg class="partner-check-svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Clean product scoping, intuitive user flows, and minimalist UI craft</span></li><li><svg class="partner-check-svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Stack-agnostic builds across Mac apps, commercial websites, and custom AI</span></li><li><svg class="partner-check-svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Production-grade launches ready for real paying users—never fragile demos</span></li><li><svg class="partner-check-svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Ongoing maintenance, reliability guardrails, and rapid market-driven iteration</span></li></ul>
+                </article>
+                <article class="partner-card partner-card--yours">
+                    <h3>What You Bring · Traffic, Channels &amp; Market</h3>
+                    <ul class="partner-check-list"><li><svg class="partner-check-svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>An active audience, content engine, or repeatable user acquisition channel</span></li><li><svg class="partner-check-svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Or domain reach across B2B export, enterprise buyers, or overseas markets</span></li><li><svg class="partner-check-svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Or a proven business idea with real paying demand waiting on execution</span></li><li><svg class="partner-check-svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Straightforward communication and a long-term mindset on product quality</span></li></ul>
+                </article>
+            </div>
+            <div class="partner-modes"><article class="partner-mode-card">
+                    <h4>Co-Market Live Products</h4>
+                    <p>Glide, CrossLeads, and File2QBO are already live—partner on distribution and revenue share.</p>
+                </article><article class="partner-mode-card">
+                    <h4>0→1 Joint Product Build</h4>
+                    <p>You bring a validated niche problem and channel; I ship the commercial product fast.</p>
+                </article><article class="partner-mode-card">
+                    <h4>Productize Industry Reach</h4>
+                    <p>Turn your domain know-how and client network into scalable, repeatable software.</p>
+                </article></div>
+            <div class="partner-cta-wrap">
+                <a href="#contact" class="partner-cta-btn" data-select-intent="partner">
+                    <span>I Have Traffic, Channels, or an Idea — Let’s Talk</span>
+                    <span aria-hidden="true">→</span>
+                </a>
+            </div>
+        </section></div>
+            <section id="studio-library" class="studio-library">
+                <header class="library-heading"><h2>Studio archive &amp; technical notes</h2><p>I’m Abu, an 8-year AI full-stack engineer running a one-person company (OPC) in Shanghai. Expand any chapter below to browse my 8-year timeline, cross-stack capabilities, Glide craft notes, and collaboration options.</p></header>
+                <details id="experience" class="library-chapter"><summary>8-Year Track Record</summary><ul class="library-page"><li><strong>Shanghai One-Person Company (OPC) · Live Products &amp; Co-Build</strong> · Independently built and operate Glide (native Mac app), CrossLeads (global export buyer finder), and File2QBO (bank statement converter), while shipping custom enterprise AI systems and partnering with distribution leads.</li><li><strong>Private Knowledge Bases &amp; Document Intelligence Delivery</strong> · Shipped private retrieval and scanned-document extraction systems for research, policy, and finance teams—solving shifted tables, stale citations, and on-premise deployment.</li><li><strong>High-Concurrency Bots, Reconciliation &amp; Team Automation</strong> · Architected commercial community hubs, escrow reconciliation systems, and Lark/WeCom automation pipelines with reliable queues and auditable exception workflows.</li><li><strong>Cross-Platform Full-Stack Engineering Foundation</strong> · Built backend services, web frontends, and data pipelines—forging the stack-agnostic end-to-end execution behind my desktop, web, and AI products today.</li></ul></details>
+                <details id="skills" class="library-chapter"><summary>Cross-Stack Capabilities</summary><ul class="library-page"><li><strong>Desktop &amp; Commercial Full-Stack Web</strong> · Native Swift Mac utilities plus modern commercial websites and global checkout flows with minimalist polish</li><li><strong>Private Knowledge Bases &amp; Verifiable Search</strong> · Smart chunking of reports &amp; contracts, joint text-and-chart search, authority ranking, and exact page citations</li><li><strong>Complex PDF &amp; Scanned Table Recovery</strong> · Watermark &amp; stamp cleanup, exact coordinate alignment, multi-page table stitching, and automatic math audits</li><li><strong>Lark / WeCom &amp; 24/7 Workflow Automation</strong> · Automated inbox capture, multi-store account reconciliation, two-version contract diffing, and human-in-the-loop alerts</li></ul></details>
+                <details id="glide-delivery" class="library-chapter"><summary>Glide · Notes from my one-person company · Fixing a disappearing right-click menu</summary><div class="library-page library-page--delivery"><div class="delivery-story delivery-story--nested" aria-labelledby="delivery-title">
             <header class="delivery-heading">
                 <p class="delivery-eyebrow">Glide · Notes from my one-person company</p>
                 <h2 id="delivery-title">Fixing a disappearing right-click menu</h2><p class="delivery-intro">I built Glide so I could control Mac windows with an ordinary mouse. After I shared it on V2EX, users reported that even a slight movement could swallow a browser right-click. I followed that report from the first reproducible case through to the release.</p>
@@ -790,27 +991,31 @@ permalink: /en/
                     <h3 id="delivery-proof-title">What should each input do?</h3>
                     <table aria-labelledby="delivery-proof-title"><thead><tr><th scope="col">Input</th><th scope="col">Expected result</th></tr></thead><tbody><tr><th scope="row">Right-click without moving the pointer</th><td>The current app opens its context menu.</td></tr><tr><th scope="row">Click with a slight wobble and no directional stroke</th><td>The menu opens where the click began.</td></tr><tr><th scope="row">With the default global gestures, hold the right button, stroke upward and release</th><td>The current window maximizes.</td></tr></tbody></table>
                     <ul class="delivery-sources">
-                        <li><a href="https://www.v2ex.com/t/1244175?p=1#r_18126913">User feedback on V2EX</a></li>
-                        <li><a href="https://www.glidemac.com/#changelog">Read the Glide 1.1.8 release notes</a></li>
-                        <li><a href="https://www.glidemac.com/downloads/Glide_v1.1.8_arm64.dmg.sha256">Installer checksum record</a></li>
+                        <li><a href="https://www.v2ex.com/t/1244175?p=1#r_18126913" target="_blank" rel="noopener noreferrer">User feedback on V2EX</a></li>
+                        <li><a href="https://www.glidemac.com/#changelog" target="_blank" rel="noopener noreferrer">Read the Glide 1.1.8 release notes</a></li>
+                        <li><a href="https://www.glidemac.com/downloads/Glide_v1.1.8_arm64.dmg.sha256" target="_blank" rel="noopener noreferrer">Installer checksum record</a></li>
                     </ul>
-                    <p class="delivery-evolution">Evolved through v1.1.45: building on this wobble-safe state machine, Glide now packs 21 window snap layouts, Option-drag &amp; nearest-corner resize from anywhere, independent wheel inversion with 120Hz smooth scrolling, 7-dimension Game Mode, and Glide Input Lab inside 25–50 MB of native RAM.</p>
+                    <p class="delivery-evolution">Continuously refined since: built on this wobble-safe state machine, Glide now brings together 21 window snap layouts, Option-drag &amp; resize from anywhere, independent smooth scroll inversion, automatic game suppression, and a free online mouse test lab—all in one lightweight, Apple-notarized native Mac app.</p>
                 </aside>
             </div>
             <section class="delivery-collaboration" aria-labelledby="delivery-next">
                 <header><h3 id="delivery-next">Where does your project get stuck?</h3>
                     <p>We can start with a problem you can reproduce or a module you already know you need.</p><a href="#services">View all ways to work together</a></header>
-                <div class="delivery-routes"><article><h4>15-Min Problem Triage &amp; Fit Check</h4><p>Bring a short recording or a sample with sensitive details removed. Show me what happens and what you expected. We’ll use 15 minutes to narrow down the problem.</p>
-                <a href="#contact" data-delivery-route="💬">Request a 15-minute scoping call</a></article><article><h4>Modular Pipeline Delivery</h4><p>Bring a sample input, the output you need and an example that tends to fail. We’ll agree on the module’s scope, what you’ll receive and which examples it must pass.</p>
+                <div class="delivery-routes"><article><h4>15-Min Free Scope &amp; Fit Chat</h4><p>Bring a short recording or a sample with sensitive details removed. Show me what happens and what you expected. We’ll use 15 minutes to narrow down the problem.</p>
+                <a href="#contact" data-delivery-route="💬">Request a 15-minute scoping call</a></article><article><h4>Focused Module Delivery</h4><p>Bring a sample input, the output you need and an example that tends to fail. We’ll agree on the module’s scope, what you’ll receive and which examples it must pass.</p>
                 <a href="#contact" data-delivery-route="📦">Discuss a module build</a></article></div>
             </section>
-        </article>
-            <section id="studio-library" class="studio-library">
-                <header class="library-heading"><h2>Studio handbook</h2><p>I’m Abu. I run Abu Studio as a one-person company (OPC) in Shanghai. I develop Glide and CrossLeads and build tools for businesses to search financial reports, extract tables from PDFs and reconcile accounts.</p></header>
-                <details id="skills" class="library-chapter"><summary>Core capabilities</summary><ul class="library-page"><li><strong>AI application engineering</strong> · Full RAG path / Agents in prod / LLM services / Multi-Agent / MCP toolchains</li><li><strong>Domain text and knowledge bases</strong> · Report/filing chunking and vectors, recall rerank, chart recall, tagging, Q&amp;A gateways</li><li><strong>Document intelligence</strong> · PDF parsing / OCR-VL / watermark cleanup / tables / TOC / structured extract</li><li><strong>Platform integration and automation</strong> · IM bots / Feishu / email RPA / Celery scheduling and reconciliation loops</li></ul></details>
-                <details class="library-chapter"><summary>Ways to work together</summary><ul id="services" class="library-page"><li><strong>15-Min Problem Triage &amp; Fit Check</strong> · Align on problem scope and mutual fit. Bring your raw scenario. Direct guidance on whether an audit or build makes sense.</li><li><strong>Production Readiness Audit Package</strong> · Bring your dirtiest 30 documents for a closed-door benchmark test. Receive an architecture sketch, risk radar, and prioritized backlog. 100% credited toward full delivery.</li><li><strong>Turnkey Engine Delivery</strong> · Abu implements the hardest pre-ingestion &amp; rerank pipelines, shipping a private Docker image. Replaces 3-4 analyst roles with &gt;200% first-year ROI.</li><li><strong>Fractional AI Advisory Retainer</strong> · Act as your external fractional CTO. Weekly architecture reviews, design sign-offs, 2-hour emergency escalation, and strict anti-scope-creep defense.</li><li><strong>Modular Pipeline Delivery</strong> · Fixed-scope modules: PDF coordinate parsing pipeline, temporal authority Rerank, or Bot reconciliation. Sealed 50-doc benchmark acceptance.</li></ul></details>
+        </div></div></details>
+                <details id="services" class="library-chapter"><summary>Ways to Work Together</summary><ul class="library-page"><li><strong>15-Min Free Scope &amp; Fit Chat</strong> · No slide deck required. Bring one redacted sample or a quick idea and talk straight with Abu to verify fit and spot the real bottleneck.</li><li><strong>Real-Sample Feasibility Benchmark</strong> · For underperforming search or messy PDF workflows, test your hardest redacted files first and get a clear root-cause roadmap.</li><li><strong>End-to-End Product &amp; System Delivery</strong> · From workflow scoping and clean interface design to private hosting or live checkout, built directly by Abu and handed over cleanly.</li><li><strong>Traffic × Tech Co-Build &amp; Ongoing Advisory</strong> · You bring distribution, audience, or channels; I handle the full-stack build and evolution. Also open to monthly architecture guidance.</li><li><strong>Focused Module Delivery</strong> · Fixed scope for one hard bottleneck: complex table extraction, citation repair, workplace automation, or automated reconciliation.</li></ul></details>
             </section>
-            <section id="contact" class="content-section"><div class="section-head"><h2>Tell me about your project</h2><p>How does it work today? Which step takes the most time?</p></div></section>
+            <section id="contact" class="content-section contact-hub">
+                <div class="section-head">
+                    <p class="section-eyebrow">START A CONVERSATION</p>
+                    <h2>No pitch deck needed — just say hello</h2>
+                    <p>Whether you want to explore a traffic × tech co-build, scope a custom enterprise tool, or share feedback on my products, pick a topic below or copy a quick opener.</p>
+                </div>
+                <div class="contact-trust-strip"><div class="footer-chips"><span>Direct with the builder · Zero agency handoffs</span><span>Start from one real sample · Clear scope first</span><span>Clean, maintainable handoff you fully own</span></div></div>
+            </section>
             <footer class="site-footer">
                 <nav class="site-footer-topics" aria-label="Services, Case Studies &amp; Editions">
                     <p class="site-footer-topics__label">Services, Case Studies &amp; Editions</p>

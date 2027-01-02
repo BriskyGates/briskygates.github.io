@@ -1,6 +1,6 @@
 # Jekyll 配置文件（url / title / description / verification 由 npm run build 依据 site.config.json 同步）
-title: "阿布软件工作室 · 企业级 RAG、PDF 文档解析与一人公司（OPC）工程案例"
-description: "阿布（BriskyGates）在上海经营软件一人公司（OPC），独立研发 macOS 鼠标手势分屏工具 Glide 与外贸海关数据获客系统 CrossLeads 搜买家，并为企业私有化交付金融研报检索（RAG）、复杂扫描 PDF 表格坐标解析、AI 工作流自动化与交易自动对账系统，提供 50 份真实样本基准集客观验收。"
+title: "阿布 · 上海 8 年 AI 全栈一人公司（OPC）| Glide 妙划 · 搜买家 · 企业 AI 定制与合伙共创"
+description: "阿布在上海经营软件一人公司（OPC），拥有 8 年 AI 与全栈实战经验。不限技术栈，你说清业务逻辑，我把产品完整落地。独立打造 Mac 鼠标手势分屏工具 Glide 妙划、外贸获客软件搜买家 CrossLeads 与 File2QBO，同时承接企业私有知识库、复杂表格提取与自动化系统定制，欢迎流量与商业伙伴联合共创。"
 url: https://briskygates.github.io
 baseurl: ""
 author: 阿布

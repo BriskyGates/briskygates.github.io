@@ -1,7 +1,7 @@
 ---
 layout: seo-page
-title: "Glide macOS Window Manager & Mouse Gestures (Swift 6 Engineering) · Abu Studio"
-description: "How Abu Studio engineered Glide (v1.1.45, native Swift 6), a lightweight 25–50 MB macOS window manager combining 21-zone snapping, 8-way mouse gestures, independent 120Hz reverse scroll, driverless side buttons, and zero-screen-recording Alt-Tab."
+title: "Glide macOS Window Manager & Mouse Gestures (Native Swift Engineering) · Abu Studio"
+description: "How Abu Studio engineered Glide, a lightweight Apple-notarized native Swift macOS window manager combining 21-zone snapping, 8-way mouse gestures, independent 120Hz reverse scroll, driverless side buttons, and zero-screen-recording Alt-Tab."
 html_lang: en
 og_locale: en_US
 page_canonical: /en/cases/glide-macos-window-manager/
@@ -32,35 +32,35 @@ permalink: /en/cases/glide-macos-window-manager/
             <li aria-hidden="true">/</li>
             <li><a href="/en/#case-studies">Case Studies</a></li>
             <li aria-hidden="true">/</li>
-            <li aria-current="page">Glide: A 25 MB Native Swift 6 macOS Window Manager &amp; Mouse Gesture Engine</li>
+            <li aria-current="page">Glide: A Lightweight Native Swift macOS Window Manager &amp; Mouse Gesture Engine</li>
         </ol>
     </nav>
     <article>
         <header class="seo-hero">
             <p class="seo-eyebrow">Product Engineering · Native macOS Utility</p>
-            <h1>Glide: A 25 MB Native Swift 6 macOS Window Manager &amp; Mouse Gesture Engine</h1>
-            <p class="seo-lead">Mac power users using an external mouse often juggle four separate background apps—one for window snapping, one to reverse scroll without breaking the trackpad, one for mouse gestures, and another for side buttons. I built Glide (v1.1.45) in native Swift 6 to unify all of them in a single 25–50 MB process with free core features.</p>
+            <h1>Glide: A Lightweight Native Swift macOS Window Manager &amp; Mouse Gesture Engine</h1>
+            <p class="seo-lead">Mac power users using an external mouse often juggle four separate background apps and bloated vendor drivers—one for window snapping, one to reverse scroll without breaking the trackpad, one for mouse gestures, and another for side buttons. I built Glide in native Swift to unify all of them in one Apple-notarized app backed by 2,150+ automated tests, a 14 active-day free trial, free core features forever, and a one-time Pro license.</p>
             <div class="seo-actions">
                 <a class="seo-btn-primary" href="https://www.glidemac.com/" target="_blank" rel="noopener noreferrer">Visit Official Glide Site (glidemac.com)</a>
                 <a class="seo-btn-secondary" href="/en/#showcase">Try the Gesture Pad on Homepage</a>
             </div>
         </header>
-        <ul class="seo-metrics" aria-label="Key Delivery Metrics"><li class="seo-metric-card"><span class="seo-metric-value">v1.1.45</span><span class="seo-metric-label">Continuously shipped public release</span></li><li class="seo-metric-card"><span class="seo-metric-value">25–50 MB</span><span class="seo-metric-label">Native Swift 6 memory footprint</span></li><li class="seo-metric-card"><span class="seo-metric-value">21 Zones</span><span class="seo-metric-label">Window snapping + Option drag/resize</span></li><li class="seo-metric-card"><span class="seo-metric-value">0 Screen Rec</span><span class="seo-metric-label">Option+Tab switcher without screen capture</span></li></ul>
-        <section class="seo-section"><h2>Why Build an All-in-One Native macOS Window Manager?</h2><p>Using an external mouse on macOS 13+ exposes four frustrating defaults: mouse and trackpad scroll directions are coupled, window tiling lacks fluid gesture control, side buttons require bloated vendor suites, and stacking multiple third-party event taps creates conflicts that break context menus or interrupt games.</p><p>Glide (available at www.glidemac.com) unifies 8-way mouse and trackpad gestures, independent external-mouse reverse &amp; 120Hz smooth scrolling, 21-zone window snapping with Option-drag/corner-resize, driverless side-button mapping, 7-dimension game anti-misfire detection, and a zero-screen-recording Option+Tab window switcher inside one coherent Swift 6 event state machine.</p></section>
-<section class="seo-section"><h2>Public Engineering Proof: Fixing a Right-Click Micro-Jitter Bug</h2><ul class="seo-list"><li>Isolated Three Real Input States: Separated stationary right-clicks, short presses with slight hand jitter, and intentional directional/loop strokes.</li><li>Decoupled Stroke Feedback from Action Commit: Trail rendering waits for a real travel threshold while micro-jitter clicks replay cleanly to the frontmost app with corrected timestamps.</li><li>Locked Into Regression Tests &amp; Verifiable Builds: Shipped in v1.1.8 with public changelogs and SHA-256 checksums for Apple Silicon and Universal DMGs, now evolved through v1.1.45.</li></ul></section>
+        <ul class="seo-metrics" aria-label="Key Delivery Metrics"><li class="seo-metric-card"><span class="seo-metric-value">2,150+</span><span class="seo-metric-label">Automated tests guarding gesture &amp; event edge cases</span></li><li class="seo-metric-card"><span class="seo-metric-value">Notarized</span><span class="seo-metric-label">Lightweight native Swift · Apple Developer ID signed</span></li><li class="seo-metric-card"><span class="seo-metric-value">21 Zones</span><span class="seo-metric-label">Window snapping + Option drag/resize</span></li><li class="seo-metric-card"><span class="seo-metric-value">14 Active Days</span><span class="seo-metric-label">Free full trial (idle days never count) · Free core</span></li></ul>
+        <section class="seo-section"><h2>Why Build an All-in-One Native macOS Window Manager?</h2><p>Using an external mouse on macOS 13+ exposes four frustrating defaults: mouse and trackpad scroll directions are coupled, window tiling lacks fluid gesture control, side buttons require bloated vendor suites, and stacking multiple third-party event taps creates conflicts that break context menus or interrupt games.</p><p>Glide (available at www.glidemac.com) unifies 8-way mouse and trackpad gestures, independent external-mouse reverse &amp; 120Hz smooth scrolling, 21-zone window snapping with Option-drag/corner-resize, driverless side-button mapping, automatic game &amp; 3D-app anti-misfire detection, and a zero-screen-recording Option+Tab window switcher inside one coherent native Swift event state machine.</p></section>
+<section class="seo-section"><h2>Public Engineering Proof: Fixing a Right-Click Micro-Jitter Bug</h2><ul class="seo-list"><li>Isolated Three Real Input States: Separated stationary right-clicks, short presses with slight hand jitter, and intentional directional/loop strokes.</li><li>Decoupled Stroke Feedback from Action Commit: Trail rendering waits for a real travel threshold while micro-jitter clicks replay cleanly to the frontmost app with corrected timestamps.</li><li>Locked Into Regression Tests &amp; Verifiable Builds: Baked edge-case assertions into the release pipeline with Apple-notarized Apple Silicon &amp; Universal installers and public SHA-256 checksums.</li></ul></section>
         <section class="seo-section">
         <h2>Stacking Four Utilities vs. Glide Native All-in-One</h2>
         <div class="seo-table-wrap">
             <table class="seo-table">
-                <thead><tr><th scope="col">Aspect</th><th scope="col">4 Separate Mac Utilities</th><th scope="col">Glide (v1.1.45, Native Swift 6)</th></tr></thead>
-                <tbody><tr><th scope="row">Event Conflicts</th><td>Multiple event taps fight over right-click &amp; gestures</td><td>Single unified Swift 6 state machine with jitter guard</td></tr><tr><th scope="row">Memory &amp; Privacy</th><td>Heavy multi-process RAM; switchers ask for screen recording</td><td>25–50 MB footprint; zero-screen-recording Option+Tab</td></tr><tr><th scope="row">Gaming &amp; High-Hz Mice</th><td>Global gestures misfire during fullscreen games</td><td>7-dimension game suppression + 120Hz smooth scrolling</td></tr><tr><th scope="row">Pricing &amp; Trust</th><td>Multiple paid licenses or opaque vendor drivers</td><td>Core features permanently free; public SHA-256 builds</td></tr></tbody>
+                <thead><tr><th scope="col">Aspect</th><th scope="col">4 Separate Mac Utilities</th><th scope="col">Glide (Lightweight Native Swift)</th></tr></thead>
+                <tbody><tr><th scope="row">Event Conflicts</th><td>Multiple event taps fight over right-click &amp; gestures</td><td>Single unified native Swift state machine with jitter guard</td></tr><tr><th scope="row">Footprint &amp; Privacy</th><td>Heavy multi-process RAM; switchers ask for screen recording</td><td>Lightweight native footprint; zero-screen-recording Option+Tab</td></tr><tr><th scope="row">Gaming &amp; High-Hz Mice</th><td>Global gestures misfire during fullscreen games</td><td>Automatic game &amp; CAD suppression + 120Hz smooth scrolling</td></tr><tr><th scope="row">Pricing &amp; Trust</th><td>Multiple subscriptions or opaque vendor drivers</td><td>14 active-day free trial, core free forever, one-time Pro buy</td></tr></tbody>
             </table>
         </div>
     </section>
         <section class="seo-section" aria-labelledby="seo-faq-heading">
         <h2 id="seo-faq-heading">Frequently Asked Questions</h2>
         <div class="seo-faq-list">
-            <details class="seo-faq-item" open><summary>Which macOS versions and Apple chips does Glide support?</summary><p>Glide supports macOS 13+ with native Apple Silicon (M1–M4) and Universal downloads available directly at https://www.glidemac.com/ alongside public SHA-256 checksums.</p></details><details class="seo-faq-item"><summary>Does reversing external mouse scrolling break MacBook trackpad natural scrolling?</summary><p>No. Glide distinguishes external scroll wheels from built-in trackpads at the event level, reversing and smoothing only the external mouse while keeping native trackpad scrolling untouched.</p></details><details class="seo-faq-item"><summary>Is Glide free to use?</summary><p>Yes—Glide's core window snapping, mouse gestures, independent reverse smooth scrolling, driverless side-button mapping, and Option+Tab window switcher are permanently free.</p></details>
+            <details class="seo-faq-item" open><summary>Which macOS versions and Apple chips does Glide support?</summary><p>Glide supports macOS 13+ with Apple-notarized Apple Silicon (M1–M4) and Universal downloads available directly at https://www.glidemac.com/ alongside public SHA-256 checksums.</p></details><details class="seo-faq-item"><summary>Does reversing external mouse scrolling break MacBook trackpad natural scrolling?</summary><p>No. Glide distinguishes external scroll wheels from built-in trackpads at the event level, reversing and smoothing only the external mouse while keeping native trackpad scrolling untouched.</p></details><details class="seo-faq-item"><summary>How do Glide's trial and pricing work?</summary><p>You get 14 active usage days of full-feature trial with no signup (days you don't use Glide never deduct). After the trial, core mouse gestures, 21-zone window snapping, and independent mouse scroll inversion remain permanently free—and Pro is a one-time purchase with zero subscriptions.</p></details>
         </div>
     </section>
         <section class="seo-diagnostic-cta" aria-labelledby="seo-diag-heading">
@@ -86,7 +86,7 @@ permalink: /en/cases/glide-macos-window-manager/
             </a><a class="seo-related-card" href="/en/services/ai-automation-consultant/">
                 <span class="seo-related-tag">Service</span>
                 <strong>AI Automation Consultant for Auditable Production Workflows</strong>
-                <span>Hands-on AI automation consultant running a Shanghai one-person software company (OPC). Ship auditable multi-t…</span>
+                <span>Hands-on AI automation consultant with 8 years of AI full-stack experience running a Shanghai one-person softw…</span>
             </a><a class="seo-related-card" href="/en/services/document-intelligence/">
                 <span class="seo-related-tag">Service</span>
                 <strong>Document Processing Services, On-Premise OCR &amp; PDF Table Extraction API</strong>
@@ -97,7 +97,7 @@ permalink: /en/cases/glide-macos-window-manager/
 </main>
 <footer class="seo-footer">
     <div class="seo-footer-inner">
-        <span>© 2026 Abu Studio · Shanghai One-Person Software Company (OPC)</span>
+        <span>© 2026–2027 Abu Studio · Shanghai One-Person Software Company (OPC)</span>
         <div class="seo-footer-links">
             <a href="/en/">Studio Home</a>
             <a href="https://www.glidemac.com/" target="_blank" rel="noopener noreferrer">Glide (glidemac.com)</a>

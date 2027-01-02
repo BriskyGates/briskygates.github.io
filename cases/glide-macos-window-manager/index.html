@@ -1,7 +1,7 @@
 ---
 layout: seo-page
-title: "Glide 妙划（macOS 窗口分屏与外接鼠标手势）Swift 6 工程手记 · 阿布软件工作室"
-description: "阿布一人公司（OPC）自研原生 Swift 6 macOS 效率工具 Glide 妙划（v1.1.45）工程实战复盘：21 种窗口吸附分屏、八向鼠标手势、120Hz 外接滚轮独立反向与平滑滚动、免驱侧键与 7 维游戏防误触，常驻 25–50 MB，核心免费。"
+title: "Glide 妙划（macOS 窗口分屏与外接鼠标手势）原生 Swift 工程手记 · 阿布软件工作室"
+description: "阿布 8 年全栈一人公司（OPC）自研轻量纯原生 macOS 效率工具 Glide 妙划工程实战复盘：21 种窗口吸附分屏、八向鼠标手势、120Hz 外接滚轮独立反向与平滑滚动、免驱侧键与游戏防误触，Apple 官方公证，14 个活跃日免费体验，核心功能永久免费。"
 html_lang: zh-CN
 og_locale: zh_CN
 page_canonical: /cases/glide-macos-window-manager/
@@ -32,35 +32,35 @@ permalink: /cases/glide-macos-window-manager/
             <li aria-hidden="true">/</li>
             <li><a href="/#case-studies">工程案例</a></li>
             <li aria-hidden="true">/</li>
-            <li aria-current="page">Glide 妙划：将 macOS 窗口分屏、外接鼠标手势与平滑滚动合进一个 25MB 原生工具</li>
+            <li aria-current="page">Glide 妙划：把 macOS 窗口分屏、外接鼠标手势与平滑滚动合进一个轻量纯原生工具</li>
         </ol>
     </nav>
     <article>
         <header class="seo-hero">
             <p class="seo-eyebrow">自研产品与工程手记 · macOS 原生开发</p>
-            <h1>Glide 妙划：将 macOS 窗口分屏、外接鼠标手势与平滑滚动合进一个 25MB 原生工具</h1>
-            <p class="seo-lead">很多 Mac 用户为了外接鼠标好用，不得不同时安装 4 个常驻软件：分屏装一个、滚轮反转装一个、手势装一个、侧键映射再装一个。我用原生 Swift 6 打造了 Glide 妙划（v1.1.45），把这些高频能力合一并公开交付每一次边界修复。</p>
+            <h1>Glide 妙划：把 macOS 窗口分屏、外接鼠标手势与平滑滚动合进一个轻量纯原生工具</h1>
+            <p class="seo-lead">很多 Mac 用户为了外接鼠标好用，不得不同时安装 4 个互相冲突的常驻软件和臃肿外设驱动。我用纯原生 Swift 打造了 Glide 妙划，将手势、分屏、滚轮反向与免驱侧键合一，通过 Apple 官方签名公证并配备 2,150+ 自动化测试，免注册享 14 个活跃日全功能体验，核心功能永久免费。</p>
             <div class="seo-actions">
                 <a class="seo-btn-primary" href="https://www.glidemac.com/" target="_blank" rel="noopener noreferrer">访问 Glide 官方网站（glidemac.com）</a>
                 <a class="seo-btn-secondary" href="/#showcase">回主页试划在线手势画板</a>
             </div>
         </header>
-        <ul class="seo-metrics" aria-label="核心交付指标"><li class="seo-metric-card"><span class="seo-metric-value">v1.1.45</span><span class="seo-metric-label">持续高频迭代的最新公开版本</span></li><li class="seo-metric-card"><span class="seo-metric-value">25–50 MB</span><span class="seo-metric-label">原生 Swift 6 极低常驻内存</span></li><li class="seo-metric-card"><span class="seo-metric-value">21 种</span><span class="seo-metric-label">窗口吸附分屏 + Option 拖移缩放</span></li><li class="seo-metric-card"><span class="seo-metric-value">零录屏</span><span class="seo-metric-label">无需录屏权限的 Option+Tab 切窗</span></li></ul>
-        <section class="seo-section"><h2>为什么用原生 Swift 6 做一个“四合一”的 macOS 窗口与外设工具？</h2><p>在 macOS 13+ 上，外接鼠标的体验断层长期存在：系统把触控板和鼠标的自然滚动绑在一起；窗口分屏要么快捷键繁琐、要么缺乏拖放预览；外接鼠标侧键往往要装臃肿厂商驱动；而多工具共存更容易在事件监听层互相抢占导致右键失灵或游戏误触。</p><p>Glide 妙划（官方主站 www.glidemac.com）把八向鼠标/触控板手势、外接滚轮独立反向与 120Hz 平滑滚动、21 种窗口吸附分屏 + 按住 Option 任意位置拖移与近角缩放、免驱侧键映射、7 维游戏防误触以及零录屏权限 Option+Tab 窗口切换器整合在单一事件管线内，核心功能永久免费。</p></section>
-<section class="seo-section"><h2>一次真实右键误判修复：从 V2EX 用户反馈到回归测试</h2><ul class="seo-list"><li>复现三种边界输入：将右键操作拆分为「原地短按」「带轻微手抖的短按」「按住划出有效方向或闭环」三种状态。</li><li>轨迹与执行解耦：拖动超过距离阈值才绘轨迹，未形成有效方向时自动透传原应用右键菜单，修正补发点击的时间戳与抬起时序。</li><li>写进自动化回归并公开校验：自 v1.1.8 起将边界测试固化到发布流程，提供 Apple Silicon 与通用版 DMG 及公开 SHA-256 校验，并稳定演进至 v1.1.45。</li></ul></section>
+        <ul class="seo-metrics" aria-label="核心交付指标"><li class="seo-metric-card"><span class="seo-metric-value">2,150+</span><span class="seo-metric-label">自动化回归测试持续守护稳定性</span></li><li class="seo-metric-card"><span class="seo-metric-value">Apple 公证</span><span class="seo-metric-label">纯原生 Swift 轻量驻留、极低占用</span></li><li class="seo-metric-card"><span class="seo-metric-value">21 种</span><span class="seo-metric-label">窗口吸附分屏 + Option 拖移缩放</span></li><li class="seo-metric-card"><span class="seo-metric-value">14 活跃日</span><span class="seo-metric-label">免费全功能体验（不用不扣）· 核心永久免费</span></li></ul>
+        <section class="seo-section"><h2>为什么用原生 Swift 做一个“四合一”的 macOS 窗口与外设工具？</h2><p>在 macOS 13+ 上，外接鼠标的体验断层长期存在：系统把触控板和鼠标的自然滚动绑在一起；窗口分屏要么快捷键繁琐、要么缺乏拖放预览；外接鼠标侧键往往要装臃肿厂商驱动；而多工具共存更容易在事件监听层互相抢占导致右键失灵或游戏误触。</p><p>Glide 妙划（官方主站 www.glidemac.com）把八向鼠标/触控板手势、外接滚轮独立反向与 120Hz 平滑滚动、21 种窗口吸附分屏 + 按住 Option 任意位置拖移与近角缩放、免驱侧键映射、30+ 游戏与 3D 软件防误触以及零录屏权限 Option+Tab 窗口切换器整合在单一事件管线内；核心功能永久免费，Pro 支持一次性买断无订阅。</p></section>
+<section class="seo-section"><h2>一次真实右键误判修复：从 V2EX 用户反馈到自动化回归测试</h2><ul class="seo-list"><li>复现三种边界输入：将右键操作拆分为「原地短按」「带轻微手抖的短按」「按住划出有效方向或闭环」三种状态。</li><li>轨迹与执行解耦：拖动超过距离阈值才绘轨迹，未形成有效方向时自动透传原应用右键菜单，修正补发点击的时间戳与抬起时序。</li><li>写进自动化回归并公开校验：将边界测试固化进发布流水线，每次发版均提供 Apple Silicon 与通用版公证安装包及公开 SHA-256 校验。</li></ul></section>
         <section class="seo-section">
         <h2>传统拼装 4 款工具 vs Glide 妙划原生一体化方案</h2>
         <div class="seo-table-wrap">
             <table class="seo-table">
-                <thead><tr><th scope="col">使用体验</th><th scope="col">分别安装多款独立小工具</th><th scope="col">Glide 妙划（v1.1.45）</th></tr></thead>
-                <tbody><tr><th scope="row">核心功能覆盖</th><td>需叠加分屏、滚轮反转、手势、侧键 4 个软件</td><td>单应用原生整合，单一事件状态机无冲突</td></tr><tr><th scope="row">常驻内存与权限</th><td>多进程占用高，部分切窗工具强要录屏权限</td><td>原生 Swift 6 仅 25–50 MB，Option+Tab 零录屏权限</td></tr><tr><th scope="row">游戏与高刷外设</th><td>全屏游戏常被全局手势误打断</td><td>内置 7 维游戏防误触与 120Hz 外接滚轮平滑算法</td></tr><tr><th scope="row">交付透明度</th><td>闭源黑盒，更新不透明</td><td>官网公开更新日志与 SHA-256 校验，核心功能永久免费</td></tr></tbody>
+                <thead><tr><th scope="col">使用体验</th><th scope="col">分别安装多款独立小工具</th><th scope="col">Glide 妙划（纯原生 Swift）</th></tr></thead>
+                <tbody><tr><th scope="row">核心功能覆盖</th><td>需叠加分屏、滚轮反转、手势、侧键 4 个软件</td><td>单应用原生整合，单一事件状态机无冲突</td></tr><tr><th scope="row">轻量驻留与权限</th><td>多进程占用高，部分切窗工具强要录屏权限</td><td>纯原生轻量运行，Option+Tab 零录屏权限</td></tr><tr><th scope="row">游戏与高刷外设</th><td>全屏游戏常被全局手势误打断</td><td>内置游戏与 3D 软件自动防误触 + 120Hz 平滑滚动</td></tr><tr><th scope="row">试用与买断政策</th><td>多套软件分别订阅收费</td><td>14 个活跃日免费体验（不用不扣），核心永久免费，Pro 一次买断无订阅</td></tr></tbody>
             </table>
         </div>
     </section>
         <section class="seo-section" aria-labelledby="seo-faq-heading">
         <h2 id="seo-faq-heading">常见问题解答</h2>
         <div class="seo-faq-list">
-            <details class="seo-faq-item" open><summary>Glide 妙划支持哪些 macOS 版本和芯片？</summary><p>支持 macOS 13 及以上系统，官网（https://www.glidemac.com/）同时提供 Apple Silicon（M1/M2/M3/M4）原生版与 Intel/Apple 通用版安装包，并附带完整 SHA-256 校验。</p></details><details class="seo-faq-item"><summary>开启外接鼠标反向滚动后，会影响 MacBook 自带触控板的自然滚动吗？</summary><p>不会。Glide 妙划在底层区分外接滚轮与内置触控板事件，仅对外接鼠标独立反转并叠加 120Hz 平滑滚轮曲线，触控板原生手势和惯性丝毫不受影响。</p></details><details class="seo-faq-item"><summary>除了 Glide 妙划，阿布软件工作室还提供哪些产品与服务？</summary><p>除了面向个人桌面效率的 Glide 妙划，工作室还自研了面向外贸团队的海关提单获客 SaaS「CrossLeads 搜买家」（app.soumaijia.cn），同时承接企业级 RAG、复杂 PDF 文档智能与 AI 自动化工程交付。</p></details>
+            <details class="seo-faq-item" open><summary>Glide 妙划支持哪些 macOS 版本和芯片？</summary><p>支持 macOS 13 及以上系统，官网（https://www.glidemac.com/）同时提供 Apple Silicon（M1/M2/M3/M4）原生版与通用版安装包，均经 Apple 官方公证并附带完整 SHA-256 校验。</p></details><details class="seo-faq-item"><summary>开启外接鼠标反向滚动后，会影响 MacBook 自带触控板的自然滚动吗？</summary><p>不会。Glide 妙划在底层区分外接滚轮与内置触控板事件，仅对外接鼠标独立反转并叠加 120Hz 平滑滚轮曲线，触控板原生手势和惯性丝毫不受影响。</p></details><details class="seo-faq-item"><summary>除了 Glide 妙划，阿布软件工作室还提供哪些产品与服务？</summary><p>除了面向 Mac 用户的 Glide 妙划，工作室还自研了面向外贸团队的海关提单获客软件「搜买家 · CrossLeads」（app.soumaijia.cn）与出海银行账单转换工具「File2QBO」（file2qbo.com），同时承接企业私有知识库、复杂 PDF 表格解析与自动化系统交付，并欢迎流量/商业伙伴合作共创。</p></details>
         </div>
     </section>
         <section class="seo-diagnostic-cta" aria-labelledby="seo-diag-heading">
@@ -86,7 +86,7 @@ permalink: /cases/glide-macos-window-manager/
             </a><a class="seo-related-card" href="/services/ai-automation/">
                 <span class="seo-related-tag">服务专题</span>
                 <strong>AI 自动化工程顾问与生产级工作流交付</strong>
-                <span>上海一人公司（OPC）主理人阿布提供企业 AI 自动化工程顾问与关键模块交付：覆盖多智能体 MCP 工具编排…</span>
+                <span>8 年 AI 全栈实战 · 上海一人公司（OPC）主理人阿布提供企业 AI 自动化工程顾问与关键模块交付：覆…</span>
             </a><a class="seo-related-card" href="/services/document-intelligence/">
                 <span class="seo-related-tag">服务专题</span>
                 <strong>文档智能与复杂扫描 PDF 表格提取管线</strong>
@@ -97,7 +97,7 @@ permalink: /cases/glide-macos-window-manager/
 </main>
 <footer class="seo-footer">
     <div class="seo-footer-inner">
-        <span>© 2026 阿布软件工作室 · 上海一人公司（OPC）</span>
+        <span>© 2026–2027 阿布软件工作室 · 上海一人公司（OPC）</span>
         <div class="seo-footer-links">
             <a href="/">主页</a>
             <a href="https://www.glidemac.com/" target="_blank" rel="noopener noreferrer">Glide (glidemac.com)</a>
