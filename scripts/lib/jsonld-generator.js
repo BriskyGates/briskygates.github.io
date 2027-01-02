@@ -56,7 +56,7 @@ function generateJsonLd(config, siteUrlArg, options = {}) {
         eco.glideUrl,
         ...(eco.glideLegacyUrls || []),
         eco.crossleadsUrl,
-        eco.linguabriefUrl,
+        eco.file2qboUrl,
         eco.afdianUrl
     ].filter(Boolean)));
 
@@ -153,7 +153,6 @@ function generateJsonLd(config, siteUrlArg, options = {}) {
                 name: isEn ? 'Glide' : 'Glide 妙划',
                 applicationCategory: 'UtilitiesApplication',
                 operatingSystem: 'macOS 13+',
-                softwareVersion: '1.1.45',
                 description: stripHtml(glideProject?.description || ''),
                 url: eco.glideUrl || 'https://www.glidemac.com/',
                 sameAs: eco.glideLegacyUrls || [],

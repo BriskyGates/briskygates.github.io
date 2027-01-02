@@ -3,8 +3,8 @@
 
   const images = '/assets/img/studio/';
   const artworks = {
-    glide_ai: { key: 'glide', mark: 'glide-app-icon.webp' },
-    crossleads_soumaijia: { key: 'freight', mark: 'crossleads-mark.svg' }
+    glide_ai: { key: 'glide', mark: 'glide-app-icon.webp', photo: 'glide-in-motion.webp' },
+    crossleads_soumaijia: { key: 'freight', mark: 'crossleads-mark.svg', photo: 'crossleads-at-sea.webp' }
   };
   const activeMounts = new WeakMap();
 
@@ -19,27 +19,52 @@
     } catch { return ''; }
   }
 
+  function safeActionHref(value) {
+    const raw = String(value ?? '').trim();
+    if (!raw) return '';
+    if (raw.startsWith('#') || raw.startsWith('/')) return raw;
+    return externalLink(raw);
+  }
+
   function format(template, values) {
     return template.replace(/\{(\w+)\}/g, (_, key) => String(values[key]));
   }
 
-  function renderProductScene(key, copy) {
-    if (key === 'glide') {
-      const barText = copy.glideShotBar || 'Glide 1.1.45 · 25 MB';
-      const modeText = copy.glideShotMode || '';
-      return `<div class="glide-shot" role="img" aria-label="${html(copy.glideAlt)}">
-        <div class="glide-shot-menubar"><span class="glide-shot-status"><i aria-hidden="true"></i>${html(barText)}</span>${modeText ? `<span class="glide-shot-spec">${html(modeText)}</span>` : ''}</div>
-        <div class="glide-shot-window"><div class="glide-shot-bar"><i></i><i></i><i></i></div><div class="glide-shot-note"><b>${html(copy.workNote)}</b><i></i><i></i><i></i></div></div>
-        <div class="glide-shot-snapzone" aria-hidden="true"></div>
-        <span class="glide-shot-stroke"><i></i></span><span class="glide-shot-label">${html(copy.left)}</span>
-      </div>`;
+  function getMoreProductIcon(id) {
+    const key = String(id || '').toLowerCase();
+    if (key === 'file2qbo') {
+      return `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2.5"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="3" y1="15" x2="21" y2="15"/><line x1="9" y1="9" x2="9" y2="21"/></svg>`;
     }
-    const stepText = copy.freightShotStep || '';
-    return `<div class="freight-shot" role="img" aria-label="${html(copy.freightAlt)}">
-      <div class="freight-shot-bill"><span>${html(copy.sampleBill)}</span><b>${html(copy.bikes)}</b><i></i><i></i></div>
-      <i class="freight-shot-arrow"></i>
-      <div class="freight-shot-buyer"><span>${html(copy.sampleMatch)}</span><b>${html(copy.bikeName)}</b><div class="freight-shot-tags"><small lang="en">NL</small>${stepText ? `<em class="freight-shot-step">${html(stepText)}</em>` : ''}</div></div>
-    </div>`;
+    if (key === 'neatclip') {
+      return `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1"/><polyline points="9 13 11 15 15 10"/></svg>`;
+    }
+    if (key === 'mindisle') {
+      return `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><circle cx="12.5" cy="9.5" r="2.2"/></svg>`;
+    }
+    return `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2.5 4 13.5 11.5 13.5 10.5 21.5 20 10.5 12.5 10.5 13 2.5"/></svg>`;
+  }
+
+  function renderBrandName(item, key, alias) {
+    const productName = String(item.name ?? '').trim();
+    const cleanAlias = String(alias ?? '').trim();
+    if (key === 'glide') {
+      if (cleanAlias && productName.endsWith(' ' + cleanAlias)) {
+        const brand = productName.slice(0, -cleanAlias.length).trimEnd();
+        return `<span class="bento-product-name" lang="en">${html(brand)}</span> <span class="work-brand-zh">${html(cleanAlias)}</span>`;
+      }
+      if (cleanAlias && productName.includes(cleanAlias)) {
+        return `<span class="bento-product-name">${html(productName)}</span>`;
+      }
+      const brand = productName.replace(/\s+\([^()]*\)$/, '');
+      const aliasMarkup = cleanAlias ? ` <span class="work-brand-zh">${html(cleanAlias)}</span>` : '';
+      return `<span class="bento-product-name" lang="en">${html(brand)}</span>${aliasMarkup}`;
+    }
+    if (cleanAlias && productName.includes(cleanAlias)) {
+      return `<span class="bento-product-name">${html(productName)}</span>`;
+    }
+    const brand = productName.replace(/\s+\([^()]*\)$/, '');
+    const aliasMarkup = cleanAlias ? ` <span class="work-brand-zh">${html(cleanAlias)}</span>` : '';
+    return `<span class="bento-product-name"><span lang="en">${html(brand)}</span>${aliasMarkup}</span>`;
   }
 
   function renderFeaturePanel(item, index, featureCopy, demoCopy) {
@@ -51,30 +76,31 @@
     const key = art.key;
     const story = featureCopy?.[key] || {};
     const alias = demoCopy[key + 'Alias'];
-    const productName = String(item.name ?? '');
-    const brand = alias && productName.endsWith(' ' + alias)
-      ? productName.slice(0, -alias.length).trimEnd()
-      : productName.replace(/\s+\([^()]*\)$/, '');
-    const name = `<span${key === 'glide' ? ' class="bento-product-name"' : ''} lang="en">${html(brand)}</span>`;
-    const aliasMarkup = alias ? ` <span class="work-brand-zh">${html(alias)}</span>` : '';
+    const brandHtml = renderBrandName(item, key, alias);
     const headline = story.title || item.title;
     const actionLabel = story.action || demoCopy[key + 'Try'];
-    const disclaimer = key === 'freight' ? `<small class="freight-shot-disclaimer">${html(demoCopy.fictional)}</small>` : '';
-    const pills = Array.isArray(story.pills) && story.pills.length
-      ? `<ul class="studio-feature-pills">${story.pills.map(pill => `<li>${html(pill)}</li>`).join('')}</ul>`
+    const photoAlt = story.alt || demoCopy[key + 'Alt'] || headline;
+    const rawPills = Array.isArray(story.pills) && story.pills.length
+      ? story.pills
+      : (Array.isArray(item.tags) ? item.tags.slice(0, 4) : []);
+    const pills = rawPills.length
+      ? `<ul class="studio-feature-pills">${rawPills.slice(0, 4).map(pill => `<li>${html(pill)}</li>`).join('')}</ul>`
       : '';
     const meta = story.meta
       ? `<p class="studio-feature-meta">${html(story.meta)}</p>`
       : '';
 
-    return `<article class="studio-feature-panel studio-feature-panel--${key} bento-product-tile" id="feature-panel-${key}" data-feature-panel="${key}" data-work="${key}" data-platform="${html(item.platform)}" data-intro="${html(item.title)}" role="tabpanel" aria-labelledby="feature-tab-${key}"${index === 0 ? '' : ' hidden'}>
+    return `<article class="studio-feature-panel studio-feature-panel--${key} bento-product-tile" id="feature-panel-${key}" data-feature-panel="${key}" data-work="${key}" data-platform="${html(item.platform)}" data-intro="${html(item.title)}">
+      <div class="studio-feature-media studio-feature-media--${key}">
+        <img class="studio-feature-photo" src="${images}${art.photo}" alt="${html(photoAlt)}" width="800" height="450" loading="${index === 0 ? 'eager' : 'lazy'}" decoding="async">
+      </div>
       <div class="studio-feature-copy">
         <div class="studio-feature-brand">
           <img class="work-mark" src="${images}${art.mark}" alt="" width="40" height="40">
-          <p class="studio-feature-product work-brand${key === 'freight' ? ' bento-product-name' : ''}">${name}${aliasMarkup}</p>
+          <p class="studio-feature-product work-brand">${brandHtml}</p>
           <span class="studio-feature-platform">${html(item.platform)}</span>
         </div>
-        <h2>${html(headline)}</h2>
+        <h3>${html(headline)}</h3>
         <p class="studio-feature-summary bento-product-subtitle">${html(item.description)}</p>
         ${pills}
         ${meta}
@@ -83,11 +109,38 @@
           <a class="studio-feature-site work-link bento-product-link" href="${url}" target="_blank" rel="noopener noreferrer" aria-label="${html(item.cta || demoCopy.home)}"><span>${html(demoCopy.home)}</span><span class="studio-feature-site-arrow" aria-hidden="true">↗</span></a>
         </div>
       </div>
-      <div class="studio-feature-visual studio-feature-visual--${key}">
-        ${disclaimer}
-        ${renderProductScene(key, demoCopy)}
-      </div>
     </article>`;
+  }
+
+  function renderMoreProducts(config, lang) {
+    const shelf = config?.moreProducts;
+    if (!shelf || !Array.isArray(shelf.items) || !shelf.items.length) return '';
+    const isEn = lang === 'en' || lang === 'plain-en';
+    const cards = shelf.items.map(item => {
+      const href = safeActionHref(item.url);
+      const isExternal = href.startsWith('http://') || href.startsWith('https://');
+      const linkHtml = href && item.linkLabel
+        ? `<a class="more-product-link" href="${html(href)}"${isExternal ? ' target="_blank" rel="noopener noreferrer"' : ''}><span>${html(item.linkLabel)}</span><span aria-hidden="true">${isExternal ? '↗' : '→'}</span></a>`
+        : '';
+      return `<article class="more-product-card">
+        <div class="more-product-top">
+          <span class="more-product-icon">${getMoreProductIcon(item.id)}</span>
+          ${item.badge ? `<span class="more-product-badge">${html(item.badge)}</span>` : ''}
+        </div>
+        <h4>${html(item.name)}</h4>
+        <p class="more-product-summary">${html(item.summary)}</p>
+        ${item.proof ? `<p class="more-product-proof">${html(item.proof)}</p>` : ''}
+        ${linkHtml}
+      </article>`;
+    }).join('');
+    return `<div class="studio-more-products" aria-label="${html(shelf.title || (isEn ? 'More shipped work' : '更多已落地作品'))}">
+      <header class="more-products-head">
+        ${shelf.eyebrow ? `<p class="section-eyebrow">${html(shelf.eyebrow)}</p>` : ''}
+        <h3>${html(shelf.title)}</h3>
+        ${shelf.subtitle ? `<p>${html(shelf.subtitle)}</p>` : ''}
+      </header>
+      <div class="more-products-grid">${cards}</div>
+    </div>`;
   }
 
   function renderStudioProducts(config, lang = 'zh') {
@@ -97,15 +150,18 @@
     const demoCopy = config.ui?.studio?.productDemo;
     const featuredItems = projects.items.filter(item => Object.hasOwn(artworks, item.id));
     if (!featuredItems.length || !demoCopy) return '';
-    const tabLabels = { glide: 'Glide', freight: 'CrossLeads' };
-    const tabs = featuredItems.map((item, i) => {
-      const key = artworks[item.id].key;
-      return `<button type="button" role="tab" id="feature-tab-${key}" aria-controls="feature-panel-${key}" aria-selected="${i === 0}" tabindex="${i === 0 ? '0' : '-1'}" data-feature-select="${key}">${tabLabels[key] || html(item.name)}</button>`;
-    }).join('');
+    const isEn = lang === 'en' || lang === 'plain-en';
+    const isHant = lang === 'zh-Hant' || lang === 'plain-Hant';
+    const eyebrow = projects.eyebrow || (isEn ? 'Live Self-Built Products' : (isHant ? '線上運行 · 自研旗艦產品' : '线上运行 · 自研旗舰产品'));
     const panels = featuredItems.map((item, i) => renderFeaturePanel(item, i, featureCopy, demoCopy)).join('');
     return `<div class="studio-feature-stage" aria-label="${html(projects.title)}">
-      <div class="studio-feature-tabs" role="tablist" aria-label="${html(featureCopy?.choose || projects.title)}">${tabs}</div>
-      <div class="studio-feature-frame">${panels}</div>
+      <header class="section-head showcase-head">
+        <p class="section-eyebrow">${html(eyebrow)}</p>
+        <h2>${html(projects.title)}</h2>
+        ${projects.subtitle ? `<p>${html(projects.subtitle)}</p>` : ''}
+      </header>
+      <div class="studio-flagship-grid studio-feature-frame">${panels}</div>
+      ${renderMoreProducts(config, lang)}
     </div>` + renderViewer(demoCopy);
   }
 

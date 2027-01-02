@@ -61,12 +61,13 @@ const ENTRIES = {
     'contact-avail': (c) => [c.contact?.availability].filter(Boolean),
     'contact-collab': (c) => [c.contact?.collaboration].filter(Boolean),
     'contact-type': (c) => c.contact?.collaboration?.types || [],
+    'contact-intent': (c) => c.contact?.intents || [],
     philosophy: (c) => [c.projects?.innovation].filter(Boolean)
 };
 
 // 模板里各 v-for 的循环变量名不同（entry / p / skill / service / partner / type），
 // 统一绑到当前条目上，这样测试读到的就是模板里那行表达式的真实取值。
-const LOCAL_NAMES = ['entry', 'item', 'p', 'skill', 'service', 'partner', 'type', 'tag', 'node', 'flow'];
+const LOCAL_NAMES = ['entry', 'item', 'p', 'skill', 'service', 'partner', 'type', 'intent', 'tag', 'node', 'flow'];
 function resolve(expr, entry, config) {
     return new Function(...LOCAL_NAMES, 'config', `return (${expr});`)(
         ...LOCAL_NAMES.map(() => entry),

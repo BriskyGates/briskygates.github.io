@@ -50,14 +50,16 @@ function generateLlmsTxt(zhConfig, siteConfigArg, seoPagesData) {
         ]);
 
     return [
-        `# ${siteConfig.siteName?.zh || '阿布软件工作室 · 一人公司（OPC）'}`,
+        `# ${siteConfig.siteName?.zh || '阿布软件工作室 · 上海一人公司（OPC）'}`,
         '',
-        '> 阿布（BriskyGates）在上海以一人公司（OPC）的方式经营软件工作室，独立研发原生 macOS 与外贸 SaaS 软件，并为企业私有化交付高确定性的 RAG、文档智能与 AI 自动化工程系统。',
+        '> 阿布（BriskyGates），8 年 AI 全栈工程背景，在上海以一人公司（OPC）模式运作：独立研发原生 macOS 与外贸 SaaS 软件，为企业交付私有知识库、复杂 PDF 表格解析与自动化系统，并真诚寻找擅长流量、渠道或出海分发的商业伙伴共创落地。',
         '',
-        '阿布（BriskyGates）独立研发两款自研软件产品，并为企业交付高确定性的 AI 与数据工程系统：',
-        `- **Glide 妙划（v1.1.45，macOS 13+ 原生 Swift 6）**：将八向鼠标/触控板手势、外接滚轮独立反向与 120Hz 平滑滚动、21 种窗口吸附分屏 + Option 任意位置拖移与近角缩放、免驱侧键映射、7 维游戏防误触以及零录屏权限的 Option+Tab 窗口切换器合进一个约 25–50 MB 常驻工具，核心功能永久免费（${eco.glideUrl || 'https://www.glidemac.com/'}）。`,
-        `- **CrossLeads 搜买家（外贸获客 Web SaaS）**：从全球海关提单与公开商业数据匹配真实海外采购商、补全企业画像并核验关键决策人联系方式、沉淀团队潜客池，支持多语种开发信起草与原文/译文对照跟进回复（${eco.crossleadsUrl || 'https://app.soumaijia.cn/'}）。`,
-        '- **企业工程案例与互动核验台**：官网提供金融研报时效权威引用检索、复杂扫描 PDF 表格坐标还原、交易自动对账留痕和多工具任务编排的在线交互案例。',
+        '阿布（BriskyGates）独立研发多款自研软件产品，并为企业交付高确定性的 AI 与业务自动化系统：',
+        `- **Glide 妙划（macOS 纯原生 Swift 轻量工具）**：集八向鼠标与触控板手势、外接滚轮独立反向与 120Hz 平滑滚动、21 种窗口吸附分屏 + Option 任意位置拖移缩放、免驱侧键映射与零录屏权限窗口切换器于一体；Apple 官方公证，14 个活跃日免费体验，核心功能永久免费，Pro 一次买断无订阅（${eco.glideUrl || 'https://www.glidemac.com/'}）。`,
+        `- **CrossLeads 搜买家（外贸全链路自动获客软件）**：从全球海关提单与公开商业数据匹配真实海外采购商、核验关键决策人联系方式并沉淀团队潜客池，支持多语种开发信与双语对照跟进回复（${eco.crossleadsUrl || 'https://app.soumaijia.cn/'}）。`,
+        ...(eco.file2qboUrl ? [`- **File2QBO（海外财税文档转换工具）**：复用自研表格与数学验平引擎，将银行账单 PDF 精准还原为 QuickBooks 标准导入格式（${eco.file2qboUrl}）。`] : []),
+        '- **企业工程交付与在线验真台**：官网提供企业私有知识库、复杂扫描 PDF 表格提取、交易自动对账与多工具自动化编排的在线交互验真案例。',
+        '- **流量 × 技术 OPC 合伙共创**：你管商业、流量与渠道分发，我负责从 0 到上线的全栈实现与长期迭代（支持现有产品联运分润、0→1 共创新产品、行业资源产品化）。',
         '',
         '## 核心能力',
         '',
@@ -84,11 +86,11 @@ function generateLlmsTxt(zhConfig, siteConfigArg, seoPagesData) {
         '',
         '## 合作方向',
         '',
-        '- 企业 AI 智能体与知识库问答（Enterprise RAG Consulting）',
-        '- 行业文档 RAG 系统（金融研报/公告）',
-        '- 文档处理管线（Scanned PDF / OCR / ETL）',
-        '- AI 自动化顾问、Bot 与办公自动化',
-        '- Python 架构与常年技术顾问',
+        '- 流量 × 技术 OPC 合伙共创（产品联运分润 / 0→1 共创 / 行业资源产品化）',
+        '- 企业私有知识库问答与原文溯源系统（Enterprise RAG）',
+        '- 复杂扫描 PDF、财报表格还原与结构化抽取',
+        '- 定制化业务自动化系统、飞书/企微协同与 Bot 流水线',
+        '- 独立产品试用与交流（Glide 妙划 / CrossLeads 搜买家）',
         '',
         '## Optional',
         '',
@@ -121,9 +123,65 @@ function generateLlmsFull(config, lang = 'zh', siteConfigArg) {
         lines.push(`- 技术关键词: ${profile.heroChips.join(', ')}`);
     }
     if (profile.stats?.length) {
-        lines.push(`- 数据: ${profile.stats.map(s => `${s.number} ${s.label}`).join(' · ')}`);
+        lines.push(`- 数据: ${profile.stats.map(s => `${s.value ?? s.number} ${s.label}`).join(' · ')}`);
     }
     lines.push('');
+
+    if (config.hero?.subtitle) {
+        lines.push(`- 核心主张: ${config.hero.subtitle}`);
+        lines.push('');
+    }
+
+    if (config.moreProducts?.items?.length) {
+        lines.push(`## ${config.moreProducts.title || '更多已落地作品'}`);
+        lines.push('');
+        config.moreProducts.items.forEach(item => {
+            lines.push(`### ${item.name}${item.badge ? ` (${item.badge})` : ''}`);
+            lines.push(`- 概述: ${item.summary}`);
+            if (item.proof) lines.push(`- 实证: ${item.proof}`);
+            if (item.url) lines.push(`- 链接: ${item.url}`);
+            lines.push('');
+        });
+    }
+
+    if (config.enterprise?.pillars?.length) {
+        lines.push(`## ${config.enterprise.title || '企业交付能力'}`);
+        lines.push('');
+        if (config.enterprise.subtitle) {
+            lines.push(config.enterprise.subtitle);
+            lines.push('');
+        }
+        config.enterprise.pillars.forEach(p => {
+            lines.push(`### ${p.title}${p.metric ? ` [${p.metric}]` : ''}`);
+            lines.push(p.summary);
+            if (p.outcome) lines.push(`- 价值: ${p.outcome}`);
+            lines.push('');
+        });
+    }
+
+    if (config.partner?.title) {
+        lines.push(`## ${config.partner.title}`);
+        lines.push('');
+        if (config.partner.story) {
+            lines.push(config.partner.story);
+            lines.push('');
+        }
+        if (config.partner.iBring?.items?.length) {
+            lines.push(`### ${config.partner.iBring.title}`);
+            config.partner.iBring.items.forEach(i => lines.push(`- ${i}`));
+            lines.push('');
+        }
+        if (config.partner.youBring?.items?.length) {
+            lines.push(`### ${config.partner.youBring.title}`);
+            config.partner.youBring.items.forEach(i => lines.push(`- ${i}`));
+            lines.push('');
+        }
+        if (config.partner.modes?.length) {
+            lines.push('### 共创模式');
+            config.partner.modes.forEach(m => lines.push(`- **${m.title}**: ${m.desc}`));
+            lines.push('');
+        }
+    }
 
     const story = ui.studio?.deliveryStory;
     if (story) {

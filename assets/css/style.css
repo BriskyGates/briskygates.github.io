@@ -34,7 +34,7 @@
     --sidebar-width: 252px;
     --topbar-height: 64px;
     --bottom-nav-height: 64px;
-    --font: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+    --font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "PingFang SC", "PingFang TC", "Hiragino Sans GB", sans-serif;
     --transition: 0.2s cubic-bezier(0.16, 1, 0.3, 1);
     --ease-snappy: cubic-bezier(0.16, 1, 0.3, 1);
     --ease-smooth: cubic-bezier(0.25, 1, 0.5, 1);

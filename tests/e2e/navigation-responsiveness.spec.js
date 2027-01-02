@@ -1,4 +1,7 @@
 const { test, expect } = require('@playwright/test');
+const zhConfig = require('../../assets/data/homeConfig.json');
+
+const NAV_IDS = (zhConfig.ui?.nav || []).map(item => item.id);
 
 for (const [width, nav] of [[390, '.mobile-bottom-nav'], [1440, '.sidebar-nav']]) {
     test.describe(`正式首页导航 · ${width}px`, () => {
@@ -7,7 +10,7 @@ for (const [width, nav] of [[390, '.mobile-bottom-nav'], [1440, '.sidebar-nav']]
         test('四个章节均可访问，滚动位置与当前导航一致', async ({ page }) => {
             await page.goto('/');
             await page.locator('#app[data-v-app]').waitFor();
-            for (const id of ['showcase', 'case-studies', 'studio-library', 'contact']) {
+            for (const id of NAV_IDS) {
                 const link = page.locator(`${nav} a[href="#${id}"]`);
                 await link.click();
                 await expect(link).toHaveAttribute('aria-current', 'location');
@@ -29,7 +32,6 @@ for (const [width, nav] of [[390, '.mobile-bottom-nav'], [1440, '.sidebar-nav']]
             await expect(page).toHaveURL(/#flow-rag$/);
             await expect(page.locator('#workflows')).toHaveAttribute('open', '');
             await expect(page.locator('#flow-rag')).toBeInViewport();
-            await expect(page.locator(nav + ' a[href="#studio-library"]')).toHaveClass(/active/);
             await page.goBack();
             await expect(page.locator('#casebook-heading')).toBeInViewport();
         });

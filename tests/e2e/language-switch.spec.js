@@ -1,6 +1,18 @@
 const { test, expect } = require('@playwright/test');
-const heroEN = require('../../assets/data/homeConfig.en.json').profile.heroTitle;
-const heroHant = require('../../assets/data/homeConfig.zh-Hant.json').profile.heroTitle;
+
+const cfgZH = require('../../assets/data/homeConfig.json');
+const cfgEN = require('../../assets/data/homeConfig.en.json');
+const cfgHant = require('../../assets/data/homeConfig.zh-Hant.json');
+const cfgPlain = require('../../assets/data/homeConfig.plain.json');
+const cfgPlainHant = require('../../assets/data/homeConfig.plain-Hant.json');
+const cfgPlainEN = require('../../assets/data/homeConfig.plain-en.json');
+
+const heroTitle = cfg => cfg.hero?.title || cfg.profile.heroTitle;
+const heroEN = heroTitle(cfgEN);
+const heroHant = heroTitle(cfgHant);
+const heroPlain = heroTitle(cfgPlain);
+const heroPlainHant = heroTitle(cfgPlainHant);
+const heroPlainEN = heroTitle(cfgPlainEN);
 
 async function waitForAppReady(page) {
     await page.waitForFunction(() => {
@@ -56,7 +68,7 @@ test('下拉列表可选择大白话', async ({ page }) => {
 
     await selectLanguage(page, '大白话');
 
-    await expect(page.locator('.hero-title')).toContainText(/少翻资料/);
+    await expect(page.locator('.hero-title')).toContainText(heroPlain);
     await expect(page.locator('.lang-dropdown .lang-btn').first()).toContainText('大白话');
     await expect(page).toHaveURL(/lang=plain/);
 });
@@ -78,7 +90,7 @@ test('下拉列表可选择大白話·繁', async ({ page }) => {
 
     await selectLanguage(page, '大白話·繁');
 
-    await expect(page.locator('.hero-title')).toContainText(/少翻資料/);
+    await expect(page.locator('.hero-title')).toContainText(heroPlainHant);
     await expect(page.locator('.lang-dropdown .lang-btn').first()).toContainText('大白話·繁');
     await expect(page).toHaveURL(/lang=plain-Hant/);
     await expect(page.locator('html')).toHaveAttribute('lang', 'zh-TW');
@@ -90,7 +102,7 @@ test('下拉列表可选择 Plain English', async ({ page }) => {
 
     await selectLanguage(page, 'Plain English');
 
-    await expect(page.locator('.hero-title')).toContainText(/Less searching/i);
+    await expect(page.locator('.hero-title')).toContainText(heroPlainEN);
     await expect(page.locator('.lang-dropdown .lang-btn').first()).toContainText('Plain English');
     await expect(page).toHaveURL(/lang=plain-en/);
     await expect(page.locator('html')).toHaveAttribute('lang', 'en');
@@ -123,7 +135,7 @@ test('URL 参数 lang=plain 直接加载大白话', async ({ page }) => {
     await page.goto('/?lang=plain');
     await waitForAppReady(page);
 
-    await expect(page.locator('.hero-title')).toContainText(/少翻资料/);
+    await expect(page.locator('.hero-title')).toContainText(heroPlain);
     await expect(page.locator('.lang-dropdown .lang-btn').first()).toContainText('大白话');
 });
 
@@ -131,7 +143,7 @@ test('URL 参数 lang=plain-Hant 直接加载大白話·繁', async ({ page }) =
     await page.goto('/?lang=plain-Hant');
     await waitForAppReady(page);
 
-    await expect(page.locator('.hero-title')).toContainText(/少翻資料/);
+    await expect(page.locator('.hero-title')).toContainText(heroPlainHant);
     await expect(page.locator('.lang-dropdown .lang-btn').first()).toContainText('大白話·繁');
     await expect(page.locator('html')).toHaveAttribute('lang', 'zh-TW');
 });
@@ -140,21 +152,20 @@ test('URL 参数 lang=plain-en 直接加载 Plain English', async ({ page }) => 
     await page.goto('/?lang=plain-en');
     await waitForAppReady(page);
 
-    await expect(page.locator('.hero-title')).toContainText(/Less searching/i);
+    await expect(page.locator('.hero-title')).toContainText(heroPlainEN);
     await expect(page.locator('.lang-dropdown .lang-btn').first()).toContainText('Plain English');
     await expect(page.locator('html')).toHaveAttribute('lang', 'en');
 });
 
-test('大白话版本展示问题清单和可复用工具，不展示技术长流程', async ({ page }) => {
+test('大白话版本与主站统一六段结构，不展示技术长流程', async ({ page }) => {
     await page.goto('/?lang=plain');
     await waitForAppReady(page);
 
-    await expect(page.locator('#plain-cases')).toBeVisible();
-    await expect(page.locator('.plain-case-card')).toHaveCount(7);
-    await expect(page.locator('.plain-tool-card')).toHaveCount(8);
-    await expect(page.locator('#showcase')).toHaveCount(0);
+    await expect(page.locator('#showcase')).toBeVisible();
+    await expect(page.locator('#enterprise')).toBeVisible();
+    await expect(page.locator('#partner')).toBeVisible();
+    await expect(page.locator('#contact')).toBeVisible();
     await expect(page.locator('#flow-rag')).toHaveCount(0);
-    await expect(page.locator('.mobile-bottom-nav .mobile-nav-item[href="#tools"]')).toContainText('工具');
 });
 
 test('URL 参数 lang=zh-Hant 直接加载繁体中文', async ({ page }) => {

@@ -81,7 +81,6 @@ function buildPageJsonLd(group, lang, siteConfig, lastMod) {
                 name: isEn ? 'Glide' : 'Glide 妙划',
                 applicationCategory: 'UtilitiesApplication',
                 operatingSystem: 'macOS 13+',
-                softwareVersion: '1.1.45',
                 url: siteConfig.ecosystem.glideUrl,
                 sameAs: siteConfig.ecosystem.glideLegacyUrls || [],
                 offers: {
@@ -291,7 +290,7 @@ function renderSeoPageBody(group, lang, allGroups, siteConfig) {
 </main>
 <footer class="seo-footer">
     <div class="seo-footer-inner">
-        <span>© 2026 ${isEn ? 'Abu Studio · Shanghai One-Person Software Company (OPC)' : '阿布软件工作室 · 上海一人公司（OPC）'}</span>
+        <span>© 2026–2027 ${isEn ? 'Abu Studio · Shanghai One-Person Software Company (OPC)' : '阿布软件工作室 · 上海一人公司（OPC）'}</span>
         <div class="seo-footer-links">
             <a href="${homeHref}">${isEn ? 'Studio Home' : '主页'}</a>
             <a href="${e(siteConfig.ecosystem.glideUrl)}" target="_blank" rel="noopener noreferrer">Glide (glidemac.com)</a>

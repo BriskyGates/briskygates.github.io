@@ -96,8 +96,6 @@ async function collectContrastViolations(page, rootSelector = 'body') {
             const el = textNode.parentElement;
             if (!el || ['SCRIPT', 'STYLE', 'NOSCRIPT', 'TEMPLATE'].includes(el.tagName)) continue;
             if (el.closest('[hidden], dialog:not([open]), .case-live, .freight-demo__announce, .studio-skip')) continue;
-            // Photo/gradient surfaces where background-image provides the dark backdrop
-            if (el.closest('.studio-feature-panel, .work-poster--glide')) continue;
             // WCAG 2.1 SC 1.4.3 exempts inactive/disabled UI controls
             if (el.matches(':disabled') || el.closest(':disabled')) continue;
 
@@ -217,7 +215,6 @@ test.describe('全站浅色主题对比度与暗色样式防泄漏回归测试',
         expect(await collectContrastViolations(page, '#project-viewer')).toEqual([]);
         await page.locator('.viewer-close').click();
 
-        await page.locator('#feature-tab-freight').click();
         await page.locator('#launch-freight').click();
         await expect(page.locator('#project-viewer')).toHaveAttribute('open', '');
         expect(await collectContrastViolations(page, '#project-viewer')).toEqual([]);

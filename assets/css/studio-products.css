@@ -50,10 +50,10 @@
   flex-wrap: wrap;
   gap: .28em;
   margin: 0;
-  font: 680 clamp(20px, 5.35cqi, 35px)/1.08 Inter, "Helvetica Neue", Arial, sans-serif;
-  letter-spacing: -.055em;
+  font: 680 clamp(20px, 5.35cqi, 35px)/1.08 -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang SC", "PingFang TC", sans-serif;
+  letter-spacing: -.045em;
 }
-.work-brand-zh { font: 570 max(12px, .58em)/1.25 "PingFang SC", "Microsoft YaHei", sans-serif; letter-spacing: .02em; }
+.work-brand-zh { font: 570 max(12px, .68em)/1.25 -apple-system, BlinkMacSystemFont, "PingFang SC", "PingFang TC", sans-serif; letter-spacing: .01em; }
 .work-poster--glide { color: #f3f5ff; background: linear-gradient(132deg, #141b33, #292a51 70%, #32365b); }
 .work-poster--glide .work-brand, .work-poster--glide .work-brand-zh { color: inherit; }
 .glide-shot {
@@ -997,7 +997,16 @@ html { scrollbar-gutter: stable; }
 .studio-products .bento-product-link, .studio-products .bento-product-link:hover { justify-content: flex-start; padding: 0; border: none; background: transparent; box-shadow: none; transform: none; white-space: normal; }
 .studio-products .work-entry { color: var(--ink); text-decoration: none; }
 .studio-products .work-brand { max-width: 100%; white-space: normal; }
-.project-viewer { --mono: "SFMono-Regular", Consolas, monospace; color-scheme: light; font-family: Inter, -apple-system, "PingFang SC", sans-serif; }
+.studio-homepage .studio-feature-panel--glide .bento-product-name,
+.studio-homepage .studio-feature-panel--glide .work-brand,
+.studio-homepage .studio-feature-panel--glide .work-brand-zh {
+  color: #f6f8ff;
+}
+.studio-homepage .studio-feature-panel--freight .bento-product-name,
+.studio-homepage .studio-feature-panel--freight .work-brand {
+  color: #11382e;
+}
+.project-viewer { --mono: "SFMono-Regular", Consolas, monospace; color-scheme: light; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "PingFang SC", "PingFang TC", sans-serif; }
 .project-viewer .viewer-icon { height: auto; }
 .project-viewer [hidden] { display: none !important; }
 .project-viewer button { cursor: pointer; }

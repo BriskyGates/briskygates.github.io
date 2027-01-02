@@ -92,7 +92,6 @@ async function collectContrastViolations(page, rootSelector = 'body') {
             const el = textNode.parentElement;
             if (!el || ['SCRIPT', 'STYLE', 'NOSCRIPT', 'TEMPLATE'].includes(el.tagName)) continue;
             if (el.closest('[hidden], dialog:not([open]), .case-live, .freight-demo__announce, .studio-skip')) continue;
-            if (el.closest('.studio-feature-panel, .work-poster--glide')) continue;
             if (el.matches(':disabled') || el.closest(':disabled')) continue;
 
             const style = getComputedStyle(el);
@@ -175,8 +174,8 @@ test.describe('Mobile UX Quality Matrix (320 / 375 / 390 x 6 languages)', () => 
                         const mobileSection = document.querySelector('.studio-brand .mobile-section');
                         const langBtn = document.querySelector('.sidebar-footer .lang-btn');
                         const heroTitle = document.querySelector('.hero-title');
-                        const cta = document.querySelector('#launch-glide');
-                        const tabs = [...document.querySelectorAll('.studio-feature-tabs button')];
+                        const cta = document.querySelector('#hero-primary-cta');
+                        const secondaryCta = document.querySelector('#hero-secondary-cta');
 
                         let brandLineCount = 0;
                         if (brandHandle) {
@@ -196,6 +195,7 @@ test.describe('Mobile UX Quality Matrix (320 / 375 / 390 x 6 languages)', () => 
                         const brandRect = brand.getBoundingClientRect();
                         const langRect = langBtn.getBoundingClientRect();
                         const ctaRect = cta ? cta.getBoundingClientRect() : null;
+                        const secondaryRect = secondaryCta ? secondaryCta.getBoundingClientRect() : null;
                         const titleRect = heroTitle ? heroTitle.getBoundingClientRect() : null;
 
                         return {
@@ -212,10 +212,8 @@ test.describe('Mobile UX Quality Matrix (320 / 375 / 390 x 6 languages)', () => 
                             titleBottom: titleRect ? Number(titleRect.bottom.toFixed(1)) : null,
                             ctaTop: ctaRect ? Number(ctaRect.top.toFixed(1)) : null,
                             ctaBottom: ctaRect ? Number(ctaRect.bottom.toFixed(1)) : null,
-                            tabBoxes: tabs.map(t => {
-                                const r = t.getBoundingClientRect();
-                                return { id: t.id, top: r.top, bottom: r.bottom, height: r.height, width: r.width };
-                            })
+                            ctaHeight: ctaRect ? Number(ctaRect.height.toFixed(1)) : null,
+                            secondaryBottom: secondaryRect ? Number(secondaryRect.bottom.toFixed(1)) : null
                         };
                     }, { vpWidth: vp.width, vpHeight: vp.height });
 
@@ -226,10 +224,11 @@ test.describe('Mobile UX Quality Matrix (320 / 375 / 390 x 6 languages)', () => 
                     expect(initialReport.brandLineCount, '.brand-handle must stay single-line without mid-word break').toBe(1);
                     expect(initialReport.brandOverlapLang, '.studio-brand must not overlap .lang-btn').toBe(false);
                     expect(initialReport.mobileSectionVisible, 'no .mobile-section stutter on #home').toBe(false);
-                    expect(initialReport.ctaTop, '#launch-glide below header').toBeGreaterThanOrEqual(initialReport.headerBottom - 1);
-                    expect(initialReport.ctaBottom, '#launch-glide CTA cleanly above .mobile-bottom-nav').toBeLessThanOrEqual(initialReport.bottomNavTop + 1);
-                    for (const tab of initialReport.tabBoxes) {
-                        expect(tab.height, `${tab.id} touch height >= 44px`).toBeGreaterThanOrEqual(43.9);
+                    expect(initialReport.ctaTop, '#hero-primary-cta below header').toBeGreaterThanOrEqual(initialReport.headerBottom - 1);
+                    expect(initialReport.ctaBottom, '#hero-primary-cta cleanly above .mobile-bottom-nav').toBeLessThanOrEqual(initialReport.bottomNavTop + 1);
+                    expect(initialReport.ctaHeight, '#hero-primary-cta touch height >= 44px').toBeGreaterThanOrEqual(43.9);
+                    if (initialReport.secondaryBottom !== null) {
+                        expect(initialReport.secondaryBottom, '#hero-secondary-cta cleanly above .mobile-bottom-nav').toBeLessThanOrEqual(initialReport.bottomNavTop + 1);
                     }
 
                     // 2. Touch targets (>= 44px), iOS 16px input guard, typography floor (>= 12px), pairwise non-overlap & clipping
@@ -239,10 +238,15 @@ test.describe('Mobile UX Quality Matrix (320 / 375 / 390 x 6 languages)', () => 
                             { selector: '.studio-brand', requireWidth: true },
                             { selector: '.sidebar-footer .lang-btn', requireWidth: true },
                             { selector: '.mobile-bottom-nav .mobile-nav-item', requireWidth: true },
-                            { selector: 'a.delivery-entry', requireWidth: true },
+                            { selector: '.hero-cta-primary', requireWidth: true },
+                            { selector: '.hero-cta-secondary', requireWidth: true },
+                            { selector: '.hero-path-card', requireWidth: true },
                             { selector: '.studio-feature-cta', requireWidth: true },
                             { selector: '.studio-feature-site', requireWidth: true },
-                            { selector: '.studio-feature-tabs button', requireWidth: true },
+                            { selector: '.more-product-link', requireWidth: true },
+                            { selector: '.enterprise-pillar-link', requireWidth: true },
+                            { selector: '.enterprise-process-cta', requireWidth: true },
+                            { selector: '.partner-cta-btn', requireWidth: true },
                             { selector: '.work-link', requireWidth: true },
                             { selector: '.casebook-index a', requireWidth: true },
                             { selector: '.casebook article:not([hidden]) .case-jumps button', requireWidth: true },
@@ -253,6 +257,10 @@ test.describe('Mobile UX Quality Matrix (320 / 375 / 390 x 6 languages)', () => 
                             { selector: '#glide-delivery .delivery-sources a', requireWidth: true },
                             { selector: '#glide-delivery .delivery-routes a', requireWidth: true },
                             { selector: '#glide-delivery .delivery-collaboration header a', requireWidth: true },
+                            { selector: '#contact .contact-intent-chip', requireWidth: true },
+                            { selector: '#contact .contact-copy-btn', requireWidth: true },
+                            { selector: '#contact .contact-email-copy-btn', requireWidth: true },
+                            { selector: '#contact .btn-channel-link', requireWidth: true },
                             { selector: '#contact form input, #contact form textarea', requireWidth: true },
                             { selector: '#contact form button[type="submit"]', requireWidth: true },
                             { selector: '#contact a.btn-support-link', requireWidth: true },
@@ -301,7 +309,8 @@ test.describe('Mobile UX Quality Matrix (320 / 375 / 390 x 6 languages)', () => 
                         const groupSelectors = [
                             '.studio-header-inner > :is(a, .sidebar-footer)',
                             '.mobile-bottom-nav .mobile-nav-item',
-                            '.studio-feature-tabs button',
+                            '.hero-cta-row > a',
+                            '.contact-intents > button',
                             '.casebook-index a',
                             '.casebook article:not([hidden]) .case-jumps button',
                             '#glide-delivery .delivery-sources a',
@@ -477,51 +486,38 @@ test.describe('Mobile UX Quality Matrix (320 / 375 / 390 x 6 languages)', () => 
     }
 });
 
-test.describe('Mobile Hero Touch Swipe (390x844)', () => {
+test.describe('Mobile Dual Flagship, 3-Path Intent Handoff & 1-Tap Copy (390x844)', () => {
     test.use({ viewport: { width: 390, height: 844 }, hasTouch: true, contextOptions: { reducedMotion: 'reduce' } });
 
-    test('horizontal touch swipe on .studio-feature-frame toggles Glide <-> CrossLeads; vertical swipe does not', async ({ page, context }) => {
+    test('both Glide and CrossLeads are simultaneously visible; 3-path router and intent chips update icebreaker and 1-tap copy feedback', async ({ page }) => {
         await page.goto('/');
         await waitForAppReady(page);
 
-        const frame = page.locator('.studio-feature-frame');
-        const box = await frame.boundingBox();
-        const midY = box.y + box.height * 0.45;
-
-        await expect(page.locator('#feature-tab-glide')).toHaveAttribute('aria-selected', 'true');
+        // Both flagship cards are visible simultaneously without clicking a hidden tab
         await expect(page.locator('#feature-panel-glide')).toBeVisible();
-
-        // Swipe left -> CrossLeads
-        await dispatchTouchSwipe(page, context, {
-            startX: box.x + box.width * 0.78,
-            startY: midY,
-            endX: box.x + box.width * 0.22,
-            endY: midY + 6
-        });
-        await expect(page.locator('#feature-tab-freight')).toHaveAttribute('aria-selected', 'true');
         await expect(page.locator('#feature-panel-freight')).toBeVisible();
+        await expect(page.locator('#launch-glide')).toBeVisible();
+        await expect(page.locator('#launch-freight')).toBeVisible();
 
-        // Mostly vertical swipe -> should NOT switch tab (and pan-y scrolling may shift frame position)
-        await dispatchTouchSwipe(page, context, {
-            startX: box.x + box.width * 0.5,
-            startY: box.y + box.height * 0.75,
-            endX: box.x + box.width * 0.5 + 12,
-            endY: box.y + box.height * 0.2
-        });
-        await expect(page.locator('#feature-tab-freight')).toHaveAttribute('aria-selected', 'true');
+        // Clicking the Enterprise path card pre-selects the enterprise intent in #contact
+        await page.locator('[data-hero-path="enterprise"]').click();
+        await expect(page).toHaveURL(/#enterprise$/);
+        await expect(page.locator('[data-contact-intent="enterprise"]')).toHaveAttribute('aria-pressed', 'true');
 
-        // Re-measure frame after pan-y scroll before swiping right -> Glide
-        await frame.scrollIntoViewIfNeeded();
-        const box2 = await frame.boundingBox();
-        const midY2 = box2.y + box2.height * 0.45;
-        await dispatchTouchSwipe(page, context, {
-            startX: box2.x + box2.width * 0.22,
-            startY: midY2,
-            endX: box2.x + box2.width * 0.78,
-            endY: midY2 - 4
-        });
-        await expect(page.locator('#feature-tab-glide')).toHaveAttribute('aria-selected', 'true');
-        await expect(page.locator('#feature-panel-glide')).toBeVisible();
+        // Switching intent chip updates icebreaker preview & topic
+        const beforeIcebreaker = await page.locator('[data-icebreaker-preview]').innerText();
+        await page.locator('[data-contact-intent="partner"]').click();
+        await expect(page.locator('[data-contact-intent="partner"]')).toHaveAttribute('aria-pressed', 'true');
+        const afterIcebreaker = await page.locator('[data-icebreaker-preview]').innerText();
+        expect(afterIcebreaker).not.toBe(beforeIcebreaker);
+
+        // 1-tap copy buttons give tactile copied state + toast
+        await page.locator('[data-copy-icebreaker]').click();
+        await expect(page.locator('[data-copy-icebreaker]')).toHaveClass(/is-copied/);
+        await expect(page.locator('#toast')).toBeVisible();
+
+        await page.locator('[data-copy-email]').click();
+        await expect(page.locator('[data-copy-email]')).toHaveClass(/is-copied/);
     });
 });
 
@@ -538,7 +534,7 @@ test.describe('Mobile Product Viewer Bottom Sheet Ergonomics & Gestures', () => 
                 await waitForAppReady(page);
 
                 const launcher = page.locator('#launch-glide');
-                await page.evaluate(() => window.scrollTo({ top: 120, behavior: 'instant' }));
+                await launcher.evaluate(el => el.scrollIntoView({ block: 'center', behavior: 'instant' }));
                 const originY = await page.evaluate(() => window.scrollY);
                 expect(originY).toBeGreaterThan(50);
 

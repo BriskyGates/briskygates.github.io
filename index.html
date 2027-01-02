@@ -72,71 +72,106 @@ json_ld_include: json-ld.html
     </header>
 
     <main class="main-view" id="main-content" tabindex="-1">
+        <!-- S1 · Above-the-Fold 5-Second Stranger Hero -->
         <div class="studio-hero-slot" v-html="heroHtml"></div>
-        <section :id="config.ui.brief.enabled ? 'products' : 'showcase'" class="bento-card--products studio-product-slot" v-html="productsHtml"></section>
+
+        <!-- S2 · Dual Flagship Showcase + Supporting Proof Shelf -->
+        <section id="showcase" class="bento-card--products studio-product-slot" v-html="productsHtml"></section>
+
+        <!-- S3 · Enterprise Delivery Overview + Interactive Verification Labs -->
+        <div class="studio-enterprise-slot" v-html="enterpriseHtml"></div>
         <div class="studio-cases-slot" v-html="casesHtml"></div>
-        <div v-html="deliveryHtml"></div>
 
-        <!-- Business-facing short version -->
-        <section id="plain-cases" v-if="config.ui && config.ui.brief && config.ui.brief.enabled" class="content-section plain-brief-section" aria-labelledby="plain-cases-title">
-            <div class="section-head">
-                <p class="plain-eyebrow">{{ config.ui.brief.eyebrow }}</p>
-                <h2 id="plain-cases-title">{{ config.ui.brief.casesTitle }}</h2>
-                <p>{{ config.ui.brief.casesSubtitle }}</p>
-                <p class="plain-audience">{{ config.ui.brief.audience }}</p>
-                <button type="button" class="plain-tech-link" @click="selectLanguage(currentLang === 'plain-en' ? 'en' : (currentLang === 'plain-Hant' ? 'zh-Hant' : 'zh'))">{{ config.ui.brief.technicalLabel }}</button>
-            </div>
-            <div class="plain-case-grid">
-                <article v-for="item in config.ui.brief.cases" :key="item.id" class="plain-case-card liquid-glass">
-                    <span class="plain-case-audience">{{ item.audience }}</span>
-                    <h3>{{ item.title }}</h3>
-                    <dl>
-                        <div><dt>{{ config.ui.brief.problemLabel }}</dt><dd>{{ item.problem }}</dd></div>
-                        <div><dt>{{ config.ui.brief.solutionLabel }}</dt><dd>{{ item.solution }}</dd></div>
-                        <div><dt>{{ config.ui.brief.resultLabel }}</dt><dd>{{ item.result }}</dd></div>
-                    </dl>
-                </article>
-            </div>
-        </section>
+        <!-- S4 · Signature OPC Co-Build Partner Section -->
+        <div class="studio-partner-slot" v-html="partnerHtml"></div>
 
-        <section id="tools" v-if="config.ui && config.ui.brief && config.ui.brief.enabled" class="content-section plain-brief-section" aria-labelledby="plain-tools-title">
-            <div class="section-head">
-                <h2 id="plain-tools-title">{{ config.ui.brief.toolsTitle }}</h2>
-                <p>{{ config.ui.brief.toolsSubtitle }}</p>
-            </div>
-            <p class="plain-tools-note">{{ config.ui.brief.toolsNote }}</p>
-            <div class="plain-tools-grid">
-                <article v-for="tool in config.ui.brief.tools" :key="tool.id" class="plain-tool-card">
-                    <div class="plain-tool-card__top">
-                        <h3>{{ tool.title }}</h3>
-                        <span class="plain-tool-status">{{ tool.status }}</span>
-                    </div>
-                    <p class="plain-tool-fit">{{ tool.fit }}</p>
-                    <div class="plain-tool-row"><strong>{{ config.ui.brief.inputLabel }}</strong><span>{{ tool.input }}</span></div>
-                    <div class="plain-tool-row"><strong>{{ config.ui.brief.outputLabel }}</strong><span>{{ tool.output }}</span></div>
-                    <div class="plain-tool-row plain-tool-row--setup"><strong>{{ config.ui.brief.setupLabel }}</strong><span>{{ tool.setup }}</span></div>
-                </article>
-            </div>
-        </section>
-
-        <section v-if="config.ui && config.ui.brief && config.ui.brief.enabled" class="content-section plain-brief-section plain-conversation-section">
-            <div class="section-head">
-                <h2>{{ config.ui.brief.conversationTitle }}</h2>
-            </div>
-            <div class="plain-questions">
-                <div v-for="(question, index) in config.ui.brief.questions" :key="question" class="plain-question">
-                    <span>{{ index + 1 }}</span><p>{{ question }}</p>
-                </div>
-            </div>
-            <p class="plain-conversation-note">{{ config.ui.brief.conversationNote }}</p>
-        </section>
-
-        <section id="studio-library" class="studio-library" v-if="!config.ui.brief.enabled" aria-labelledby="library-title">
+        <!-- S5 · Compact Expandable Studio Archive -->
+        <section id="studio-library" class="studio-library" aria-labelledby="library-title">
             <header class="library-heading">
                 <h2 id="library-title">{{ config.ui.studio.libraryTitle }}</h2>
                 <p>{{ config.ui.studio.libraryIntro }}</p>
             </header>
-            <details id="workflows" class="library-chapter">
+
+            <details id="experience" class="library-chapter">
+                <summary>{{ config.experience.title }}</summary>
+                <div class="library-page">
+                    <div class="section-head">
+                        <p>{{ config.experience.subtitle }}</p>
+                    </div>
+                    <div class="timeline">
+                        <article v-for="(item, idx) in config.experience.items" :key="idx" class="timeline-item">
+                            <div class="timeline-marker"></div>
+                            <div class="timeline-card liquid-glass">
+                                <span class="timeline-period">{{ item.period }}</span>
+                                <h3>{{ item.title }}</h3>
+                                <p>{{ item.description }}</p>
+                                <div class="tag-row">
+                                    <span v-for="tag in item.tags" :key="tag" class="tag-pill tag-pill--muted">{{ tag }}</span>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+            </details>
+
+            <details id="skills" class="library-chapter">
+                <summary>{{ config.skills.title }}</summary>
+                <div class="library-page">
+                    <div class="section-head">
+                        <p class="section-motto" v-html="config.skills.motto"></p>
+                    </div>
+                    <ul class="stack-list"><li v-for="tech in config.ui.marqueeBadges" :key="tech">{{ tech }}</li></ul>
+                    <div class="skills-grid reveal-stagger">
+                        <article v-for="skill in config.skills.items" :key="skill.title" class="skill-tile">
+                            <span class="skill-tile-icon" v-html="getTechIcon(skill.icon || skill.title, 'skill')"></span>
+                            <h3>{{ skill.title }}</h3>
+                            <p>{{ skill.description }}</p>
+                            <div class="tag-row">
+                                <span v-for="tag in skill.tags" :key="tag" class="tag-pill">{{ tag }}</span>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+            </details>
+
+            <details id="glide-delivery" class="library-chapter" v-if="config.ui && config.ui.studio && config.ui.studio.deliveryStory">
+                <summary>{{ glideDeliverySummary }}</summary>
+                <div class="library-page library-page--delivery" v-html="deliveryHtml"></div>
+            </details>
+
+            <details id="services" class="library-chapter">
+                <summary>{{ config.services.title }}</summary>
+                <div class="library-page">
+                    <div class="services-grid reveal-stagger">
+                        <article v-for="service in config.services.items" :key="service.title" class="service-tile">
+                            <div class="service-tile-top">
+                                <span class="service-tile-icon" v-html="getTechIcon(service.icon || service.title, 'service')"></span>
+                                <span class="service-badge">{{ service.badge }}</span>
+                            </div>
+                            <h3>{{ service.title }}</h3>
+                            <p>{{ service.description }}</p>
+                            <div class="tag-row">
+                                <span v-for="tech in service.technologies" :key="tech" class="tag-pill tag-pill--muted">{{ tech }}</span>
+                            </div>
+                        </article>
+                    </div>
+                    <div class="partners-banner" v-if="config.services.partners">
+                        <h3>{{ config.services.partners.title }}</h3>
+                        <div class="partners-row">
+                            <div v-for="partner in config.services.partners.types" :key="partner.type" class="partner-pill">
+                                <span class="partner-pill-icon" v-html="getTechIcon(partner.icon || partner.type, 'partner')"></span>
+                                <div>
+                                    <strong>{{ partner.type }}</strong>
+                                    <p>{{ partner.description }}</p>
+                                </div>
+                            </div>
+                        </div>
+                        <p class="partners-note" v-html="config.services.partners.note"></p>
+                    </div>
+                </div>
+            </details>
+
+            <details id="workflows" class="library-chapter" v-if="!config.ui.brief.enabled">
                 <summary>{{ config.ui.studio.flowLabel }}</summary>
                 <div class="library-page">
                     <section v-if="config.profile.heroFlowEntries" class="content-section">
@@ -187,106 +222,154 @@ json_ld_include: json-ld.html
                 </div>
             </details>
 
-            <details id="experience" class="library-chapter">
-                <summary>{{ config.experience.title }}</summary>
+            <details id="plain-cases" class="library-chapter" v-if="config.ui && config.ui.brief && config.ui.brief.enabled && config.ui.brief.cases && config.ui.brief.cases.length">
+                <summary>{{ config.ui.brief.casesTitle }}</summary>
                 <div class="library-page">
-                    <div class="section-head">
-                        <p>{{ config.experience.subtitle }}</p>
-                    </div>
-                    <div class="timeline">
-                        <article v-for="(item, idx) in config.experience.items" :key="idx" class="timeline-item">
-                            <div class="timeline-marker"></div>
-                            <div class="timeline-card liquid-glass">
-                                <span class="timeline-period">{{ item.period }}</span>
-                                <h3>{{ item.title }}</h3>
-                                <p>{{ item.description }}</p>
-                                <div class="tag-row">
-                                    <span v-for="tag in item.tags" :key="tag" class="tag-pill tag-pill--muted">{{ tag }}</span>
-                                </div>
-                            </div>
+                    <div class="plain-case-grid">
+                        <article v-for="item in config.ui.brief.cases" :key="item.id" class="plain-case-card liquid-glass">
+                            <span class="plain-case-audience">{{ item.audience }}</span>
+                            <h3>{{ item.title }}</h3>
+                            <dl>
+                                <div><dt>{{ config.ui.brief.problemLabel }}</dt><dd>{{ item.problem }}</dd></div>
+                                <div><dt>{{ config.ui.brief.solutionLabel }}</dt><dd>{{ item.solution }}</dd></div>
+                                <div><dt>{{ config.ui.brief.resultLabel }}</dt><dd>{{ item.result }}</dd></div>
+                            </dl>
                         </article>
                     </div>
                 </div>
             </details>
 
-            <details id="skills" class="library-chapter">
-                <summary>{{ config.skills.title }}</summary>
+            <details id="tools" class="library-chapter" v-if="config.ui && config.ui.brief && config.ui.brief.enabled && config.ui.brief.tools && config.ui.brief.tools.length">
+                <summary>{{ config.ui.brief.toolsTitle }}</summary>
                 <div class="library-page">
-                    <div class="section-head">
-                        <p class="section-motto" v-html="config.skills.motto"></p>
-                    </div>
-                    <ul class="stack-list"><li v-for="tech in config.ui.marqueeBadges" :key="tech">{{ tech }}</li></ul>
-                    <div class="skills-grid reveal-stagger">
-                        <article v-for="skill in config.skills.items" :key="skill.title" class="skill-tile">
-                            <span class="skill-tile-icon" v-html="getTechIcon(skill.icon || skill.title, 'skill')"></span>
-                            <h3>{{ skill.title }}</h3>
-                            <p>{{ skill.description }}</p>
-                            <div class="tag-row">
-                                <span v-for="tag in skill.tags" :key="tag" class="tag-pill">{{ tag }}</span>
+                    <p class="plain-tools-note" v-if="config.ui.brief.toolsNote">{{ config.ui.brief.toolsNote }}</p>
+                    <div class="plain-tools-grid">
+                        <article v-for="tool in config.ui.brief.tools" :key="tool.id" class="plain-tool-card">
+                            <div class="plain-tool-card__top">
+                                <h3>{{ tool.title }}</h3>
+                                <span class="plain-tool-status">{{ tool.status }}</span>
                             </div>
+                            <p class="plain-tool-fit">{{ tool.fit }}</p>
+                            <div class="plain-tool-row"><strong>{{ config.ui.brief.inputLabel }}</strong><span>{{ tool.input }}</span></div>
+                            <div class="plain-tool-row"><strong>{{ config.ui.brief.outputLabel }}</strong><span>{{ tool.output }}</span></div>
+                            <div class="plain-tool-row plain-tool-row--setup"><strong>{{ config.ui.brief.setupLabel }}</strong><span>{{ tool.setup }}</span></div>
                         </article>
                     </div>
                 </div>
             </details>
+        </section>
 
-            <details id="services" class="library-chapter">
-                <summary>{{ config.services.title }}</summary>
-                <div class="library-page">
-                    <div class="section-head">
+        <!-- S6 · Warm, Frictionless Contact Hub -->
+        <section id="contact" class="content-section contact-hub motion-reveal" v-if="config.contact && config.contact.form" aria-labelledby="contact-heading">
+            <div class="section-head">
+                <p v-if="config.contact.eyebrow" class="section-eyebrow">{{ config.contact.eyebrow }}</p>
+                <h2 id="contact-heading">{{ config.contact.title || config.contact.form.title }}</h2>
+                <p>{{ config.contact.subtitle || config.contact.form.subtitle }}</p>
+            </div>
+            <p v-if="contactAvailabilityText" class="availability-note">
+                <span class="opc-status-dot" aria-hidden="true"></span>
+                <span>{{ contactAvailabilityText }}</span>
+            </p>
+
+            <!-- 4 Interactive Intent Selector Chips -->
+            <div class="contact-intents" role="group" :aria-label="config.contact.title || config.contact.form.title">
+                <button
+                    v-for="intent in contactIntents"
+                    :key="intent.id"
+                    type="button"
+                    class="contact-intent-chip"
+                    :class="{ 'is-selected': activeContactIntent && activeContactIntent.id === intent.id }"
+                    :aria-pressed="activeContactIntent && activeContactIntent.id === intent.id ? 'true' : 'false'"
+                    :data-contact-intent="intent.id"
+                    @click="selectContactIntent(intent.id, { syncTopic: true })"
+                >
+                    <span class="contact-intent-icon" v-html="getTechIcon(intent.id || intent.icon, 'contact-intent')"></span>
+                    <span>{{ intent.label }}</span>
+                </button>
+            </div>
+
+            <div class="contact-layout contact-hub-layout">
+                <div class="contact-quick-col">
+                    <!-- 1-Tap Copy Ready-to-Send Icebreaker Card -->
+                    <div class="contact-quick-card" v-if="activeContactIntent">
+                        <div class="contact-quick-head">
+                            <h3>{{ contactQuickCopy.title }}</h3>
+                            <p>{{ contactQuickCopy.subtitle }}</p>
+                        </div>
+                        <blockquote class="contact-icebreaker-box" data-icebreaker-preview>{{ activeContactIntent.icebreaker }}</blockquote>
+                        <div class="contact-quick-actions">
+                            <button
+                                type="button"
+                                class="contact-copy-btn"
+                                :class="{ 'is-copied': copiedIcebreaker }"
+                                data-copy-icebreaker
+                                @click="copyIcebreaker"
+                            >
+                                <svg v-if="copiedIcebreaker" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                                <svg v-else width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                                <span>{{ copiedIcebreaker ? contactQuickCopy.copiedLabel : contactQuickCopy.copyLabel }}</span>
+                            </button>
+                        </div>
                     </div>
-                    <div class="services-grid reveal-stagger">
-                        <article v-for="service in config.services.items" :key="service.title" class="service-tile">
-                            <div class="service-tile-top">
-                                <span class="service-tile-icon" v-html="getTechIcon(service.icon || service.title, 'service')"></span>
-                                <span class="service-badge">{{ service.badge }}</span>
+
+                    <!-- Public Email 1-Tap Copy + Verified Channels -->
+                    <div class="contact-details contact-channels-card">
+                        <div class="contact-email-row">
+                            <div class="contact-email-meta">
+                                <span class="contact-email-label">{{ contactQuickCopy.emailLabel }}</span>
+                                <a class="contact-email-value" :href="'mailto:' + contactQuickCopy.email">{{ contactQuickCopy.email }}</a>
                             </div>
-                            <h3>{{ service.title }}</h3>
-                            <p>{{ service.description }}</p>
-                            <div class="tag-row">
-                                <span v-for="tech in service.technologies" :key="tech" class="tag-pill tag-pill--muted">{{ tech }}</span>
-                            </div>
-                        </article>
-                    </div>
-                    <div class="partners-banner" v-if="config.services.partners">
-                        <h3>{{ config.services.partners.title }}</h3>
-                        <div class="partners-row">
-                            <div v-for="partner in config.services.partners.types" :key="partner.type" class="partner-pill">
-                                <span class="partner-pill-icon" v-html="getTechIcon(partner.icon || partner.type, 'partner')"></span>
+                            <button
+                                type="button"
+                                class="contact-email-copy-btn"
+                                :class="{ 'is-copied': copiedEmail }"
+                                data-copy-email
+                                @click="copyPublicEmail"
+                            >
+                                <span>{{ copiedEmail ? contactQuickCopy.emailCopiedLabel : contactQuickCopy.emailCopyLabel }}</span>
+                            </button>
+                        </div>
+
+                        <div class="contact-meta-row" v-if="config.contact.availability && config.contact.availability.labels">
+                            <div class="contact-meta-item">
+                                <span class="contact-meta-icon" v-html="getTechIcon(config.contact.availability.icon, 'contact-avail')"></span>
                                 <div>
-                                    <strong>{{ partner.type }}</strong>
-                                    <p>{{ partner.description }}</p>
+                                    <strong>{{ config.contact.availability.title }}</strong>
+                                    <p>{{ config.contact.availability.labels.usuallyWithin }} {{ config.contact.availability.responseTime }} {{ config.contact.availability.labels.response }}</p>
+                                    <span class="contact-meta-sub">{{ config.contact.availability.labels.timezoneLabel }}{{ config.ui.labelSuffix }}{{ config.contact.availability.timezone }}</span>
                                 </div>
                             </div>
                         </div>
-                        <p class="partners-note" v-html="config.services.partners.note"></p>
+
+                        <div class="contact-verified-links">
+                            <a
+                                href="https://github.com/BriskyGates"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="btn-channel-link"
+                                aria-label="GitHub (BriskyGates)"
+                            >
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+                                <span>GitHub</span>
+                            </a>
+                            <a
+                                v-if="config.contact && config.contact.support"
+                                :href="config.contact.support.url"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="btn-support-link"
+                                :aria-label="config.contact.support.title + ' - ' + config.contact.support.platform"
+                            >
+                                <span>{{ config.contact.support.title }}</span>
+                                <svg class="external-arrow-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <line x1="7" y1="17" x2="17" y2="7"></line>
+                                    <polyline points="7 7 17 7 17 17"></polyline>
+                                </svg>
+                            </a>
+                        </div>
                     </div>
                 </div>
-            </details>
 
-        </section>
-
-        <!-- Contact Form -->
-        <section id="contact" class="content-section motion-reveal" v-if="config.contact && config.contact.form">
-            <div class="section-head">
-                <h2>{{ config.contact.form.title }}</h2>
-                <p>{{ config.contact.form.subtitle }}</p>
-            </div>
-            <p v-if="config.profile.status" class="availability-note">{{ config.profile.status }}</p>
-            <details v-if="config.ui.brief.enabled" id="services" class="library-chapter">
-                <summary>{{ config.services.title }}</summary>
-                <div class="library-page">
-                    <dl v-for="service in config.services.items" :key="service.icon" class="service-tile">
-                        <dt><strong>{{ service.title }}</strong></dt>
-                        <dd>{{ service.description }}</dd>
-                    </dl>
-                </div>
-            </details>
-            <div class="contact-layout">
-                <div class="contact-intro-card">
-                    <div class="contact-intro-icon" v-html="getTechIcon(config.contact.intro.icon, 'contact-intro')"></div>
-                    <h3>{{ config.contact.intro.title }}</h3>
-                    <p>{{ config.contact.intro.description }}</p>
-                </div>
                 <form class="contact-form" @submit.prevent="submitContactForm">
                     <div v-if="contactContextDisplay" class="contact-case-context" data-contact-context tabindex="-1"
                         ref="contactContext" role="group" aria-labelledby="contact-context-label" aria-describedby="contact-context-choice">
@@ -336,7 +419,7 @@ json_ld_include: json-ld.html
                             id="contact-message"
                             v-model="contactForm.message"
                             enterkeyhint="send"
-                            :placeholder="config.contact.form.fields.message.placeholder"
+                            :placeholder="contactMessagePlaceholder"
                             rows="4"
                             required
                         ></textarea>
@@ -363,56 +446,15 @@ json_ld_include: json-ld.html
                         >{{ contactRetryLabel }}</button>
                     </div>
                 </form>
-                <div class="contact-details">
-                    <div class="contact-meta-row">
-                        <div class="contact-meta-item">
-                            <span class="contact-meta-icon" v-html="getTechIcon(config.contact.availability.icon, 'contact-avail')"></span>
-                            <div>
-                                <strong>{{ config.contact.availability.title }}</strong>
-                                <p>{{ config.contact.availability.labels.usuallyWithin }} {{ config.contact.availability.responseTime }} {{ config.contact.availability.labels.response }}</p>
-                                <span class="contact-meta-sub">{{ config.contact.availability.labels.timezoneLabel }}{{ config.ui.labelSuffix }}{{ config.contact.availability.timezone }}</span>
-                            </div>
-                        </div>
-                        <div class="contact-meta-item">
-                            <span class="contact-meta-icon" v-html="getTechIcon(config.contact.collaboration.icon, 'contact-collab')"></span>
-                            <div>
-                                <strong>{{ config.contact.collaboration.title }}</strong>
-                                <div class="contact-collab-tags">
-                                    <span v-for="type in config.contact.collaboration.types" :key="type.text" class="tag-pill"><span class="tag-pill-icon" v-html="getTechIcon(type.icon || type.text, 'contact-type')"></span>{{ type.text }}</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="contact-support-card" v-if="config.contact && config.contact.support">
-                        <div class="contact-support-badge-row">
-                            <span class="support-auth-tag">
-                                <svg class="support-spark-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                    <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
-                                </svg>
-                                <span>{{ config.contact.support.badge }}</span>
-                            </span>
-                            <span class="support-platform-label">{{ config.contact.support.platform }}</span>
-                        </div>
-                        <p class="contact-support-desc">{{ config.contact.support.text }}</p>
-                        <a
-                            :href="config.contact.support.url"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            class="btn-support-link"
-                            :aria-label="config.contact.support.title + ' - ' + config.contact.support.platform"
-                        >
-                            <span>{{ config.contact.support.title }}</span>
-                            <svg class="external-arrow-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                <line x1="7" y1="17" x2="17" y2="7"></line>
-                                <polyline points="7 7 17 7 17 17"></polyline>
-                            </svg>
-                        </a>
-                    </div>
-                </div>
             </div>
-            <div class="contact-footer-chips" v-if="config.contact && config.contact.footer && config.contact.footer.highlights">
+
+            <!-- Calm 3-Item Trust Strip -->
+            <div class="contact-footer-chips contact-trust-strip" v-if="contactTrustStrip.length">
                 <div class="footer-chips">
-                    <span v-for="h in config.contact.footer.highlights" :key="h">{{ h }}</span>
+                    <span v-for="item in contactTrustStrip" :key="item">
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                        <span>{{ item }}</span>
+                    </span>
                 </div>
             </div>
         </section>
@@ -432,7 +474,7 @@ json_ld_include: json-ld.html
                         <span class="site-footer-sep">·</span>
                         <span class="site-footer-role">{{ config.profile.tagline }}</span>
                     </div>
-                    <p class="site-footer-copy">© 2026 {{ config.profile.name }}. All rights reserved.</p>
+                    <p class="site-footer-copy">© 2026–2027 {{ config.profile.name }}. All rights reserved.</p>
                 </div>
                 <div class="site-footer-links">
                     <a
@@ -449,7 +491,7 @@ json_ld_include: json-ld.html
                         <span>{{ config.contact.support.platform }}</span>
                     </a>
                     <a
-                        href="https://github.com/briskygates"
+                        href="https://github.com/BriskyGates"
                         target="_blank"
                         rel="noopener noreferrer"
                         class="footer-link"
@@ -483,7 +525,7 @@ json_ld_include: json-ld.html
         </a>
     </nav>
 
-    <div id="toast" class="toast" v-if="showToast">
+    <div id="toast" class="toast" role="status" aria-live="polite" v-if="showToast">
         <span>{{ toastMessage }}</span>
     </div>
 </div>

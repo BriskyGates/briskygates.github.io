@@ -126,6 +126,12 @@ function renderWithVue(config) {
                 _langMenuEscapeHandler: null,
                 _revealObserver: null,
                 _statsAnimated: false,
+                _copyIcebreakerTimer: null,
+                _copyEmailTimer: null,
+                _toastTimer: null,
+                selectedIntentId: 'partner',
+                copiedIcebreaker: false,
+                copiedEmail: false,
                 contactForm: {
                     name: '',
                     contact: '',
@@ -161,11 +167,87 @@ function renderWithVue(config) {
             productsHtml() {
                 return window.renderStudioProducts(this.config, this.currentLang);
             },
+            enterpriseHtml() {
+                return window.StudioHome.renderEnterpriseSection(this.config, this.currentLang);
+            },
             casesHtml() {
                 return window.renderCasebook(this.config, this.currentLang);
             },
+            partnerHtml() {
+                return window.StudioHome.renderPartnerSection(this.config, this.currentLang);
+            },
             deliveryHtml() {
                 return window.StudioHome.renderDeliveryStory(this.config);
+            },
+            glideDeliverySummary() {
+                const story = this.config?.ui?.studio?.deliveryStory;
+                if (!story) {
+                    return this.currentLang.includes('en') ? 'Glide Craft Note' : 'Glide 打磨手记';
+                }
+                return `${story.eyebrow} · ${story.title}`;
+            },
+            contactIntents() {
+                const list = this.config?.contact?.intents;
+                if (Array.isArray(list) && list.length) return list;
+                const isEn = this.currentLang === 'en' || this.currentLang === 'plain-en';
+                const isHant = this.currentLang === 'zh-Hant' || this.currentLang === 'plain-Hant';
+                if (isEn) {
+                    return [
+                        { id: 'partner', icon: '🤝', label: 'Traffic × Tech Co-Build', subject: 'Traffic × Tech Co-Build', icebreaker: 'Hi Abu, I saw your OPC page. I work on [channel/audience/business] and would love to explore a traffic × tech co-build.', placeholder: 'Share your traffic channel, distribution advantage, or product idea…' },
+                        { id: 'enterprise', icon: '🏢', label: 'Enterprise AI & Custom Build', subject: 'Enterprise AI & Custom System', icebreaker: 'Hi Abu, our team needs help with [knowledge base / PDF tables / workflow automation]. Happy to share 1 redacted sample to check fit.', placeholder: 'What workflow or messy document slows your team down most right now?' },
+                        { id: 'products', icon: '🚀', label: 'Product Trial & Feedback', subject: 'Glide / CrossLeads Feedback', icebreaker: 'Hi Abu, I tried [Glide / CrossLeads] and wanted to share feedback or ask a quick question about [topic].', placeholder: 'Which product are you trying, and how can I help?' },
+                        { id: 'chat', icon: '💬', label: 'Say Hi / OPC Peer', subject: 'OPC / Builder Chat', icebreaker: 'Hi Abu, fellow builder here working on [direction] — would love to connect and swap notes.', placeholder: 'What are you building or exploring lately?' }
+                    ];
+                }
+                if (isHant) {
+                    return [
+                        { id: 'partner', icon: '🤝', label: '流量 × 技術合夥', subject: '流量 × 技術合夥共創', icebreaker: '阿布你好，從主頁看到合夥共創。我這邊在做【方向/渠道】，手里有【流量/客戶/想法】，想聊聊怎麼互補合作。', placeholder: '聊聊你的流量渠道、行業資源或正在驗證的生意想法…' },
+                        { id: 'enterprise', icon: '🏢', label: '企業 AI 與系統定制', subject: '企業 AI 與自動化定制', icebreaker: '阿布你好，我們團隊在【私有知識庫 / PDF 表格 / 自動化辦公】卡住了，可以先發一份脫敏樣稿給你看看可行性嗎？', placeholder: '目前哪一步最費人工？方便帶 1 份脫敏樣稿聊效果…' },
+                        { id: 'products', icon: '🚀', label: '產品試用與反饋', subject: 'Glide / 搜買家 產品交流', icebreaker: '阿布你好，我在試用【Glide 妙劃 / 搜買家】，有個使用場景想反饋或諮詢一下。', placeholder: '你正在體驗哪款產品？遇到了什麼場景或建議？' },
+                        { id: 'chat', icon: '💬', label: 'OPC 交個朋友', subject: '一人公司交流', icebreaker: '阿布你好，同在上海/獨立開發圈，我最近在做【方向】，很高興認識你。', placeholder: '隨便聊聊你最近在做的事或感興趣的話題…' }
+                    ];
+                }
+                return [
+                    { id: 'partner', icon: '🤝', label: '流量 × 技术合伙', subject: '流量 × 技术合伙共创', icebreaker: '阿布你好，从主页看到合伙共创。我这边在做【方向/渠道】，手里有【流量/客户/想法】，想聊聊怎么互补合作。', placeholder: '聊聊你的流量渠道、行业资源或正在验证的生意想法…' },
+                    { id: 'enterprise', icon: '🏢', label: '企业 AI 与系统定制', subject: '企业 AI 与自动化定制', icebreaker: '阿布你好，我们团队在【私有知识库 / PDF 表格 / 自动化办公】卡住了，可以先发一份脱敏样稿给你看看可行性吗？', placeholder: '目前哪一步最费人工？方便带 1 份脱敏样稿聊效果…' },
+                    { id: 'products', icon: '🚀', label: '产品试用与反馈', subject: 'Glide / 搜买家 产品交流', icebreaker: '阿布你好，我在试用【Glide 妙划 / 搜买家】，有个使用场景想反馈或咨询一下。', placeholder: '你正在体验哪款产品？遇到了什么场景或建议？' },
+                    { id: 'chat', icon: '💬', label: 'OPC 交个朋友', subject: '一人公司交流', icebreaker: '阿布你好，同在上海/独立开发圈，我最近在做【方向】，很高兴认识你。', placeholder: '随便聊聊你最近在做的事或感兴趣的话题…' }
+                ];
+            },
+            activeContactIntent() {
+                const list = this.contactIntents;
+                return list.find(item => item.id === this.selectedIntentId) || list[0] || null;
+            },
+            contactQuickCopy() {
+                const qc = this.config?.contact?.quickCopy || {};
+                const isEn = this.currentLang === 'en' || this.currentLang === 'plain-en';
+                const isHant = this.currentLang === 'zh-Hant' || this.currentLang === 'plain-Hant';
+                return {
+                    title: qc.title || (isEn ? 'Ready-to-send intro' : (isHant ? '一鍵複製開場白' : '一键复制开场白')),
+                    subtitle: qc.subtitle || (isEn ? 'Pick a topic above, copy the prompt, or message me directly on the right.' : (isHant ? '先點上方話題切換，直接複製發給我，或在右側留句話。' : '先点上方话题切换，直接复制发给我，或在右侧留句话。')),
+                    copyLabel: qc.copyLabel || (isEn ? 'Copy intro text' : (isHant ? '複製這句開場白' : '复制这句开场白')),
+                    copiedLabel: qc.copiedLabel || (isEn ? 'Copied intro ✓' : (isHant ? '已複製開場白 ✓' : '已复制开场白 ✓')),
+                    emailLabel: qc.emailLabel || (isEn ? 'Public email' : (isHant ? '公開郵箱' : '公开邮箱')),
+                    email: qc.email || 'support@mail.glidemac.com',
+                    emailCopyLabel: qc.emailCopyLabel || (isEn ? 'Copy email' : (isHant ? '複製郵箱' : '复制邮箱')),
+                    emailCopiedLabel: qc.emailCopiedLabel || (isEn ? 'Email copied ✓' : (isHant ? '已複製郵箱 ✓' : '已复制邮箱 ✓'))
+                };
+            },
+            contactAvailabilityText() {
+                const c = this.config?.contact;
+                if (c?.availabilityText) return c.availabilityText;
+                if (typeof c?.availability === 'string') return c.availability;
+                return this.config?.profile?.status || '';
+            },
+            contactTrustStrip() {
+                const strip = this.config?.contact?.trustStrip;
+                if (Array.isArray(strip) && strip.length) return strip;
+                return this.config?.contact?.footer?.highlights || [];
+            },
+            contactMessagePlaceholder() {
+                return this.activeContactIntent?.placeholder
+                    || this.config?.contact?.form?.fields?.message?.placeholder
+                    || '';
             },
             timeGreeting() {
                 const greetings = this.config?.ui?.greetings;
@@ -333,6 +415,15 @@ function renderWithVue(config) {
             if (this._scrollIdleTimer) {
                 clearTimeout(this._scrollIdleTimer);
             }
+            if (this._copyIcebreakerTimer) {
+                clearTimeout(this._copyIcebreakerTimer);
+            }
+            if (this._copyEmailTimer) {
+                clearTimeout(this._copyEmailTimer);
+            }
+            if (this._toastTimer) {
+                clearTimeout(this._toastTimer);
+            }
             if (this._langMenuOutsideHandler) {
                 document.removeEventListener('click', this._langMenuOutsideHandler);
             }
@@ -367,13 +458,106 @@ function renderWithVue(config) {
                 if (location.hash) followHash();
                 this.updateActiveSection();
             },
+            selectContactIntent(intentId, options = {}) {
+                const { syncTopic = true } = options;
+                const intents = this.contactIntents;
+                const target = intents.find(item => item.id === intentId);
+                if (!target) return;
+                const presetSubjects = new Set(intents.map(item => item.subject).filter(Boolean));
+                this.selectedIntentId = target.id;
+                if (syncTopic && target.subject) {
+                    const current = String(this.contactForm.topic || '').trim();
+                    if (!current || presetSubjects.has(current)) {
+                        this.contactForm.topic = target.subject;
+                    }
+                }
+            },
+            async copyTextRaw(text) {
+                const value = String(text || '').trim();
+                if (!value) return false;
+                try {
+                    if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+                        await navigator.clipboard.writeText(value);
+                        return true;
+                    }
+                } catch (_) {
+                    // Fallback below
+                }
+                const textArea = document.createElement('textarea');
+                textArea.value = value;
+                textArea.setAttribute('readonly', '');
+                textArea.style.position = 'fixed';
+                textArea.style.opacity = '0';
+                document.body.appendChild(textArea);
+                textArea.select();
+                let ok = false;
+                try {
+                    ok = document.execCommand('copy');
+                } catch (e) {
+                    console.error('复制失败:', e);
+                }
+                document.body.removeChild(textArea);
+                return ok;
+            },
+            async copyIcebreaker() {
+                const text = this.activeContactIntent?.icebreaker;
+                if (!text) return;
+                await this.copyTextRaw(text);
+                this.copiedIcebreaker = true;
+                if (this._copyIcebreakerTimer) clearTimeout(this._copyIcebreakerTimer);
+                this._copyIcebreakerTimer = setTimeout(() => {
+                    this.copiedIcebreaker = false;
+                }, 2200);
+                this.showToastMessage(this.contactQuickCopy.copiedLabel);
+            },
+            async copyPublicEmail() {
+                const email = this.contactQuickCopy?.email;
+                if (!email) return;
+                await this.copyTextRaw(email);
+                this.copiedEmail = true;
+                if (this._copyEmailTimer) clearTimeout(this._copyEmailTimer);
+                this._copyEmailTimer = setTimeout(() => {
+                    this.copiedEmail = false;
+                }, 2200);
+                this.showToastMessage(this.contactQuickCopy.emailCopiedLabel);
+            },
             followDeliveryLink(event) {
                 if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
-                const link = event.target.closest('a[href="#contact"][data-delivery-route], a[href="#services"]');
+
+                const intentTrigger = event.target.closest('[data-hero-path], [data-select-intent]');
+                if (intentTrigger && (!intentTrigger.target || intentTrigger.target === '_self')) {
+                    const intentId = intentTrigger.dataset.intentId || intentTrigger.dataset.selectIntent;
+                    if (intentId) {
+                        this.selectContactIntent(intentId, { syncTopic: true });
+                    }
+                    const href = intentTrigger.getAttribute('href') || '';
+                    if (href.startsWith('#') && href.length > 1) {
+                        event.preventDefault();
+                        this.scrollToSection(href.slice(1));
+                        return;
+                    }
+                }
+
+                const heroCta = event.target.closest('.hero-cta-primary, .hero-cta-secondary, .more-product-link[href^="#"]');
+                if (heroCta && (!heroCta.target || heroCta.target === '_self')) {
+                    const href = heroCta.getAttribute('href') || '';
+                    if (href.startsWith('#') && href.length > 1) {
+                        event.preventDefault();
+                        this.scrollToSection(href.slice(1));
+                        return;
+                    }
+                }
+
+                const link = event.target.closest('a[href="#contact"][data-delivery-route], a[href="#services"], a[href="#glide-delivery"]');
                 if (!link || (link.target && link.target !== '_self')) return;
                 if (link.hash === '#services') {
                     const services = this.getSection('services');
                     if (services) services.open = true;
+                    return;
+                }
+                if (link.hash === '#glide-delivery') {
+                    event.preventDefault();
+                    this.scrollToSection('glide-delivery');
                     return;
                 }
                 const icon = link.dataset.deliveryRoute;
@@ -397,14 +581,12 @@ function renderWithVue(config) {
                 // Earlier portfolio versions linked directly to these chapters.
                 if (!id) return null;
                 if (document.getElementById(id)?.matches('article[data-case-kind]')) return document.getElementById('case-studies');
-                const plain = this.config.ui.brief.enabled;
-                const work = plain ? 'products' : 'showcase';
                 const aliases = {
-                    work, products: work, showcase: work, notes: 'case-studies',
-                    about: plain ? 'plain-cases' : 'studio-library',
-                    'studio-library': plain ? 'tools' : 'studio-library',
-                    'plain-cases': plain ? 'plain-cases' : 'case-studies',
-                    tools: plain ? 'tools' : 'studio-library'
+                    work: 'showcase',
+                    products: 'showcase',
+                    showcase: 'showcase',
+                    notes: 'case-studies',
+                    about: 'studio-library'
                 };
                 return document.getElementById(aliases[id] || id);
             },
@@ -428,6 +610,17 @@ function renderWithVue(config) {
                         <rect x="13.5" y="3.5" width="7" height="7" rx="1.75"/>
                         <rect x="3.5" y="13.5" width="7" height="7" rx="1.75"/>
                         <rect x="13.5" y="13.5" width="7" height="7" rx="1.75"/>
+                    </svg>`,
+                    enterprise: `<svg class="nav-svg" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polygon points="12 3 3 7.5 12 12 21 7.5 12 3"/>
+                        <polyline points="3 12 12 16.5 21 12"/>
+                        <polyline points="3 16.5 12 21 21 16.5"/>
+                    </svg>`,
+                    partner: `<svg class="nav-svg" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M16 11l2 2 4-4"/>
+                        <path d="M8 11l-2 2-4-4"/>
+                        <circle cx="12" cy="12" r="3"/>
+                        <path d="M12 3v3M12 18v3"/>
                     </svg>`,
                     'plain-cases': `<svg class="nav-svg" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <path d="M14 3H6.5A2 2 0 0 0 4.5 5v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V8.5L14 3z"/>
@@ -733,6 +926,16 @@ function renderWithVue(config) {
                             <circle cx="15.5" cy="8.5" r="1.5" fill="#fb7185"/>
                         </svg>`;
                     }
+                    if (k.includes('合伙') || k.includes('共创') || k.includes('Partner') || k.includes('Co-Build') || k === '🤝') {
+                        return `<svg class="service-icon-svg" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                            <path d="M16 11l2 2 4-4M8 11l-2 2-4-4" stroke="#174a51" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                            <circle cx="12" cy="12" r="3" stroke="#174a51" stroke-width="1.8"/>
+                        </svg>`;
+                    }
+                    return `<svg class="service-icon-svg" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <rect x="3" y="7" width="18" height="13" rx="2.5" stroke="#174a51" stroke-width="1.8"/>
+                        <path d="M8.5 7V5a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v2M3 12.5h18" stroke="#174a51" stroke-width="1.8"/>
+                    </svg>`;
                 }
 
                 // 4. Philosophy
@@ -1015,6 +1218,32 @@ function renderWithVue(config) {
                             <path d="M10 22v-4h4v4" stroke="#34d399" stroke-width="1.8"/>
                         </svg>`;
                     }
+                    return `<svg class="partner-icon-svg" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <path d="M16 11l2 2 4-4M8 11l-2 2-4-4" stroke="#174a51" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                        <circle cx="12" cy="12" r="3" stroke="#174a51" stroke-width="1.8"/>
+                    </svg>`;
+                }
+
+                // 6b. Contact Intent Chips
+                if (context === 'contact-intent') {
+                    if (k === 'partner' || k === '🤝') {
+                        return `<svg class="intent-chip-svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M16 11l2 2 4-4M8 11l-2 2-4-4"/><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3"/>
+                        </svg>`;
+                    }
+                    if (k === 'enterprise' || k === '🏢') {
+                        return `<svg class="intent-chip-svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <polygon points="12 3 3 7.5 12 12 21 7.5 12 3"/><polyline points="3 12 12 16.5 21 12"/><polyline points="3 16.5 12 21 21 16.5"/>
+                        </svg>`;
+                    }
+                    if (k === 'products' || k === 'tools' || k === '🚀') {
+                        return `<svg class="intent-chip-svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <rect x="3.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.6"/>
+                        </svg>`;
+                    }
+                    return `<svg class="intent-chip-svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+                    </svg>`;
                 }
 
                 // 7. Contact Info & Collaboration Tags
@@ -1066,6 +1295,10 @@ function renderWithVue(config) {
                             <circle cx="15.5" cy="8.5" r="1.5" fill="currentColor"/>
                         </svg>`;
                     }
+                    return `<svg class="tag-pill-svg" width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <path d="M16 11l2 2 4-4M8 11l-2 2-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="2"/>
+                    </svg>`;
                 }
 
                 // 兜底：绝不把 key 当文本吐出来（那会在页面上留下裸露文案，如「AI 應用」）。
@@ -1127,7 +1360,12 @@ function renderWithVue(config) {
                 this.sidebarOpen = false;
                 const el = target || this.getSection(id);
                 if (!el) return;
-                this.activeSection = el.closest('#studio-library') ? 'studio-library' : id;
+                const navIds = (this.config?.ui?.nav || []).map(item => item.id);
+                if (el.closest('#studio-library')) {
+                    this.activeSection = navIds.includes('studio-library') ? 'studio-library' : (navIds.includes('partner') ? 'partner' : id);
+                } else {
+                    this.activeSection = id;
+                }
                 if (location.hash !== '#' + id) {
                     history.pushState({ lang: this.currentLang }, '', '#' + id);
                 }
@@ -1197,7 +1435,7 @@ function renderWithVue(config) {
 
                 let currentSectionId = 'home';
                 for (const item of nav) {
-                    const el = document.getElementById(item.id);
+                    const el = this.getSection(item.id);
                     if (el && el.getBoundingClientRect().top <= triggerLine) currentSectionId = item.id;
                 }
                 this.activeSection = currentSectionId;
@@ -1273,13 +1511,28 @@ function renderWithVue(config) {
             showToastMessage(message) {
                 this.toastMessage = message;
                 this.showToast = true;
-                setTimeout(() => {
+                if (this._toastTimer) clearTimeout(this._toastTimer);
+                this._toastTimer = setTimeout(() => {
                     this.showToast = false;
-                }, 2000);
+                }, 2200);
             },
             async submitContactForm() {
                 const cfg = this.config?.contact?.form;
                 if (!cfg || this.contactSending) return;
+                const trimmed = {
+                    name: String(this.contactForm.name || '').trim(),
+                    contact: String(this.contactForm.contact || '').trim(),
+                    topic: String(this.contactForm.topic || '').trim(),
+                    message: String(this.contactForm.message || '').trim()
+                };
+                if (!trimmed.name || !trimmed.contact || !trimmed.topic || !trimmed.message) {
+                    const isEn = this.currentLang === 'en' || this.currentLang === 'plain-en';
+                    this.contactFeedback = isEn
+                        ? 'Please fill in all fields before sending.'
+                        : '请完整填写以上信息后再发送。';
+                    this.contactFeedbackType = 'error';
+                    return;
+                }
                 this.contactSending = true;
                 this.contactFeedback = '';
                 this.contactFeedbackType = '';
@@ -1288,6 +1541,7 @@ function renderWithVue(config) {
                 const timeStr = now.toLocaleString('zh-CN', { timeZone: 'Asia/Shanghai' });
                 const lang = navigator.language || 'zh-CN';
                 const context = this.contactContextDisplay;
+                const intent = this.activeContactIntent;
                 const submittedContext = this.contactContext;
                 const submittedForm = { ...this.contactForm };
 
@@ -1305,13 +1559,13 @@ function renderWithVue(config) {
                             {
                                 tag: 'div',
                                 fields: [
-                                    { is_short: true, text: { tag: 'lark_md', content: `**👤 称呼**\n${this._esc(this.contactForm.name)}` } },
-                                    { is_short: true, text: { tag: 'lark_md', content: `**📞 联系方式**\n${this._esc(this.contactForm.contact)}` } }
+                                    { is_short: true, text: { tag: 'lark_md', content: `**👤 称呼**\n${this._esc(trimmed.name)}` } },
+                                    { is_short: true, text: { tag: 'lark_md', content: `**📞 联系方式**\n${this._esc(trimmed.contact)}` } }
                                 ]
                             },
                             {
                                 tag: 'div',
-                                text: { tag: 'lark_md', content: `**💬 话题**\n${this._esc(this.contactForm.topic)}` }
+                                text: { tag: 'lark_md', content: `**💬 话题**\n${this._esc(trimmed.topic)}${intent ? `（${this._esc(intent.label)}）` : ''}` }
                             },
                             ...(context ? [{
                                 tag: 'div',
@@ -1322,7 +1576,7 @@ function renderWithVue(config) {
                             },
                             {
                                 tag: 'div',
-                                text: { tag: 'lark_md', content: `**📝 详细描述**\n${this._esc(this.contactForm.message)}` }
+                                text: { tag: 'lark_md', content: `**📝 详细描述**\n${this._esc(trimmed.message)}` }
                             },
                             {
                                 tag: 'hr'

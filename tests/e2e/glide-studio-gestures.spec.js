@@ -145,9 +145,6 @@ for (const [width, height, project] of [[1440, 900, 'glide'], [375, 667, 'freigh
         test('从产品舞台试用、切换、返回和前进，保持原入口位置', async ({ page }) => {
             const entryUrl = width === 1440 ? '/#showcase' : '/#work';
             await page.goto(entryUrl);
-            if (project === 'freight') {
-                await page.locator('#feature-tab-freight').click();
-            }
             const source = page.locator(`#launch-${project}`);
             await expect(source).toHaveAttribute('aria-haspopup', 'dialog');
             await source.evaluate(el => el.scrollIntoView({ block: 'center', behavior: 'instant' }));
@@ -206,15 +203,12 @@ for (const [width, height, project] of [[1440, 900, 'glide'], [375, 667, 'freigh
     });
 }
 
-test('首屏方向键切换到搜买家，进入体验后可返回同一入口', async ({ page }) => {
+test('键盘直接打开搜买家体验弹窗后可按 Escape 返回同一入口', async ({ page }) => {
     await page.goto('/');
     const launcher = page.locator('#launch-freight');
     await expect(launcher).toHaveAttribute('aria-haspopup', 'dialog');
-    await page.getByRole('tab', { name: 'Glide', exact: true }).focus();
-    await page.keyboard.press('ArrowRight');
-    await expect(page.getByRole('tab', { name: 'CrossLeads', exact: true })).toHaveAttribute('aria-selected', 'true');
     await expect(launcher).toBeVisible();
-    await page.keyboard.press('Tab');
+    await launcher.focus();
     await expect(launcher).toBeFocused();
     await page.keyboard.press('Enter');
     await expect(page).toHaveURL('/#desk-freight');

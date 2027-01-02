@@ -65,8 +65,20 @@
             </article>`);
         }
         if (!entries.length) return '';
+        const labsHeader = config?.enterprise?.labsHeader;
+        const isEn = lang === 'en' || lang === 'plain-en';
+        const isHant = lang === 'zh-Hant' || lang === 'plain-Hant';
+        const eyebrow = labsHeader?.eyebrow || (isEn ? 'Interactive Verification' : (isHant ? '在線驗真' : '在线验真'));
+        const heading = labsHeader?.title || text.heading;
+        const subtitle = labsHeader?.subtitle || reader.intro;
         return `<section class="casebook" id="case-studies" aria-labelledby="casebook-heading">
-            <header class="casebook-head"><h2 id="casebook-heading">${h(text.heading)}</h2><p>${h(reader.intro)}</p></header>
+            <header class="casebook-head">
+                <div class="casebook-head-copy">
+                    <p class="casebook-eyebrow">${h(eyebrow)}</p>
+                    <h2 id="casebook-heading">${h(heading)}</h2>
+                </div>
+                <p>${h(subtitle)}</p>
+            </header>
             <nav class="casebook-index" aria-label="${h(reader.nav)}">${links.join('')}</nav>
             <noscript><p>${h(reader.noScript)}</p></noscript>
             <div class="casebook-entries">${entries.join('')}</div>

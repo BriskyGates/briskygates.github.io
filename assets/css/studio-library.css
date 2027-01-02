@@ -9,21 +9,23 @@ html:has(.studio-homepage) { scroll-behavior: auto; }
 .studio-homepage .studio-product-slot {
     width: min(calc(100% - 2 * var(--page-gutter)), var(--studio-width));
     min-width: 0;
-    margin: 0 auto clamp(34px, 4.5vw, 68px);
-    padding: 0;
-    scroll-margin-top: 76px;
+    margin: 0 auto clamp(28px, 4vw, 56px);
+    padding-top: clamp(20px, 2.8vw, 36px);
+    border-top: 1px solid var(--border-hairline, #dde1e6);
+    scroll-margin-top: 72px;
 }
-.studio-homepage .studio-cases-slot { margin-block: clamp(60px, 7.5vw, 120px); }
+.studio-homepage .studio-cases-slot { margin-block: clamp(16px, 2.4vw, 32px) clamp(32px, 4.5vw, 60px); }
 .studio-homepage .casebook { margin: 0; }
 .studio-homepage .studio-library {
-    padding-block: clamp(30px, 4vw, 64px);
+    padding-block: clamp(30px, 4vw, 60px);
+    border-top: 1px solid var(--border-hairline, #dde1e6);
     display: grid;
     grid-template-columns: minmax(180px, .65fr) minmax(0, 1.35fr);
     column-gap: clamp(30px, 7vw, 120px);
     align-content: start;
     align-items: start;
 }
-.studio-homepage .library-heading { grid-column: 1; grid-row: 1 / span 4; }
+.studio-homepage .library-heading { grid-column: 1; grid-row: 1 / span 7; }
 .library-heading h2 { font-size: clamp(1.9rem, 3.5vw, 3.15rem); letter-spacing: -.055em; line-height: 1.15; }
 .library-heading p { max-width: 30em; margin-top: 14px; color: var(--text-secondary); }
 .library-chapter { grid-column: 2; min-width: 0; border-top: 1px solid var(--border-medium); overflow-wrap: anywhere; }
@@ -195,6 +197,27 @@ html:has(.studio-homepage) { scroll-behavior: auto; }
     color: var(--text-primary);
     overflow-wrap: anywhere;
     scroll-margin-top: 66px;
+}
+.studio-homepage .library-page .delivery-story.delivery-story--nested {
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+    padding-top: 10px;
+    border-top: 0;
+}
+.studio-homepage .library-page .delivery-story.delivery-story--nested .delivery-heading,
+.studio-homepage .library-page .delivery-story.delivery-story--nested .delivery-record,
+.studio-homepage .library-page .delivery-story.delivery-story--nested .delivery-collaboration {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+}
+.studio-homepage .library-page .delivery-story.delivery-story--nested .delivery-heading h2 {
+    max-width: none;
+    font-size: clamp(1.28rem, 1.9vw, 1.65rem);
+}
+.studio-homepage .library-page .delivery-story.delivery-story--nested .delivery-intro {
+    font-size: .94rem;
+    line-height: 1.65;
 }
 .delivery-heading, .delivery-record {
     display: grid;

@@ -29,14 +29,16 @@ test('renderAppShell: 输出真实姓名而非 Vue 占位符', () => {
     assert.doesNotMatch(html, /\{\{\s*config\./);
 });
 
-test('renderAppShell: 包含四篇工程案例、可读的交付内容、技能区块与专题内链', () => {
+test('renderAppShell: 包含四篇工程案例、企业交付、合伙共创、技能区块与专题内链', () => {
     const html = renderAppShell(zhConfig);
     for (const [, title] of zhConfig.ui.studio.casebook.cases) {
         assert.ok(html.includes(title));
     }
     assert.ok(html.includes(zhConfig.featured.items[0].highlights[2]));
-    assert.match(html, /核心能力/);
     assert.match(html, /id="showcase"/);
+    assert.match(html, /id="enterprise"/);
+    assert.match(html, /id="partner"/);
+    assert.match(html, /id="glide-delivery"/);
     assert.match(html, /\/services\/enterprise-rag\//);
     assert.match(html, /href="\/en\/"/);
 });
@@ -44,7 +46,7 @@ test('renderAppShell: 包含四篇工程案例、可读的交付内容、技能�
 test('generateLlmsFull: 生成可读的纯文本履历', () => {
     const text = generateLlmsFull(zhConfig, 'zh', siteConfig);
     assert.match(text, /^# 阿布/m);
-    assert.match(text, /企业\/金融文档 RAG/);
+    assert.match(text, /RAG|知识库/);
     assert.match(text, /homeConfig\.json/);
 });
 

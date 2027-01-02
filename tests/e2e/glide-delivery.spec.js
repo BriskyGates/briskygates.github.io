@@ -10,13 +10,12 @@ const versions = [
 ];
 
 async function openStory(page, lang) {
-    await page.goto('/?lang=' + lang);
+    await page.goto('/?lang=' + lang + '#glide-delivery');
     await page.locator('#app[data-v-app]').waitFor();
-    const entry = page.locator('#home a[href="#glide-delivery"]');
-    await expect(entry).toBeVisible();
-    await entry.click();
+    const story = page.locator('#glide-delivery');
+    await expect(story).toHaveAttribute('open', '');
     await expect(page).toHaveURL(/#glide-delivery$/);
-    return page.locator('#glide-delivery');
+    return story;
 }
 
 for (const [lang, config] of versions) {
