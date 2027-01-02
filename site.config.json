@@ -2,9 +2,19 @@
   "siteUrl": "https://briskygates.github.io",
   "customDomain": "",
   "siteName": {
-    "zh": "阿布软件工作室 · 一人公司（OPC）",
-    "zh-Hant": "阿布軟件工作室 · 一人公司（OPC）",
-    "en": "Abu Studio · One-Person Software Company (OPC)"
+    "zh": "阿布软件工作室 · 8 年 AI 全栈一人公司（OPC）",
+    "zh-Hant": "阿布軟件工作室 · 8 年 AI 全端一人公司（OPC）",
+    "en": "Abu Studio · 8-Year AI Full-Stack One-Person Company (OPC)"
+  },
+  "tagline": {
+    "zh": "上海一人公司（OPC）· 8 年 AI 全栈工程师，跨桌面端、商业网站与企业 AI 系统端到端落地",
+    "zh-Hant": "上海一人公司（OPC）· 8 年 AI 全端工程師，跨桌面端、商業網站與企業 AI 系統端到端落地",
+    "en": "Shanghai One-Person Company (OPC) · 8-Year AI Full-Stack Engineer shipping desktop apps, web SaaS & enterprise AI systems"
+  },
+  "siteDescription": {
+    "zh": "阿布在上海经营软件一人公司（OPC），拥有 8 年 AI 与全栈实战经验。独立打造 Glide 妙划（Mac 鼠标手势分屏工具）、搜买家 CrossLeads（外贸获客软件）与 File2QBO，并为企业私有化交付知识库、复杂表格提取与自动化系统，同时欢迎流量与商业伙伴联合共创。",
+    "zh-Hant": "阿布在上海經營軟件一人公司（OPC），擁有 8 年 AI 與全端實戰經驗。獨立打造 Glide 妙劃（Mac 滑鼠手勢分屏工具）、搜買家 CrossLeads（外貿獲客軟件）與 File2QBO，並為企業私有化交付知識庫、複雜表格提取與自動化系統，同時歡迎流量與商業夥伴聯合共創。",
+    "en": "Shanghai one-person software studio (OPC) by an 8-year AI full-stack engineer. Creator of Glide for Mac, CrossLeads & File2QBO, delivering private enterprise AI systems and partnering with distribution leads."
   },
   "author": {
     "nameZh": "阿布",
@@ -21,10 +31,11 @@
       "https://www.glide-ai.fun/"
     ],
     "crossleadsUrl": "https://app.soumaijia.cn/",
-    "linguabriefUrl": "https://linguabriefbot.com/",
+    "file2qboUrl": "https://file2qbo.com/",
     "githubUrl": "https://github.com/BriskyGates",
     "repoUrl": "https://github.com/BriskyGates/briskygates.github.io",
     "afdianUrl": "https://afdian.com/a/abuai",
+    "publicEmail": "support@mail.glidemac.com",
     "v2exGlideThread": "https://www.v2ex.com/t/1244175?p=1#r_18126913"
   },
   "verification": {

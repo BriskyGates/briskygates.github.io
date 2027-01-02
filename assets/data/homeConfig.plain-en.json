@@ -1,52 +1,52 @@
 {
   "ui": {
-    "pageTitle": "Abu Studio · A one-person company (OPC) helping teams cut busywork",
-    "pageDescription": "I run a one-person software studio in Shanghai building Glide for Mac & CrossLeads, helping teams find source reports, read scanned tables & reconcile orders.",
+    "pageTitle": "Abu Studio (Plain English) · Products, Custom Tools & Co-Build OPC",
+    "pageDescription": "I’m Abu, an 8-year AI full-stack builder running a one-person software studio in Shanghai. Try Glide for Mac & CrossLeads, or partner on custom tools.",
     "labelSuffix": ": ",
-    "searchPlaceholder": "Problems, tools, and your next step",
-    "heroCtaPrimary": "Explore tools",
-    "heroCtaSecondary": "Get in touch",
-    "statsTitle": "DELIVERY IMPACT",
-    "marqueeTitle": "ENGINEERING STACK",
-    "marqueeSubtitle": "Production-Ready · High Throughput · Low Latency",
-    "scenarioTitle": "SCENARIO SOLUTIONS",
+    "searchPlaceholder": "Explore tools, real business fixes, or co-build ideas",
+    "heroCtaPrimary": "See My Products",
+    "heroCtaSecondary": "Say Hello",
+    "statsTitle": "8-YEAR FULL-STACK TRACK RECORD",
+    "marqueeTitle": "CROSS-STACK FOUNDATION",
+    "marqueeSubtitle": "Stack-Agnostic · Built for Production · Maintainable",
+    "scenarioTitle": "COMMON WORKFLOW BOTTLENECKS",
     "marqueeBadges": [
-      "Enterprise RAG Pipeline",
-      "Multi-Agent Orchestration",
-      "Complex Layout & OCR",
-      "FastAPI + Celery Workers",
-      "Hybrid Vector Search",
-      "Re-ranking & Verification",
-      "Private Docker Deployment",
-      "Automated Bots & Webhooks"
+      "Native macOS Desktop Apps",
+      "Commercial Full-Stack Websites",
+      "Private Document Search",
+      "Accurate PDF Table Extraction",
+      "Lark & WeCom Automation",
+      "Automated Payment Reconciliation",
+      "Multi-Step Workflow Pipelines",
+      "Self-Hosted & Maintainable"
     ],
     "contactMethodsTitle": "Contact",
     "languageToggle": {
       "tooltip": "Choose language"
     },
     "toast": {
-      "wechatCopied": "WeChat ID copied to clipboard",
-      "xianyuCopied": "Store name copied to clipboard",
-      "imCopied": "IM ID copied to clipboard"
+      "wechatCopied": "Copied to clipboard",
+      "xianyuCopied": "Copied to clipboard",
+      "imCopied": "Contact copied to clipboard"
     },
     "nav": [
       {
-        "id": "products",
-        "label": "Work",
-        "shortLabel": "Work",
+        "id": "showcase",
+        "label": "Products",
+        "shortLabel": "Products",
         "icon": "fas fa-fire"
       },
       {
-        "id": "case-studies",
-        "label": "Case studies",
-        "shortLabel": "Case studies",
+        "id": "enterprise",
+        "label": "Enterprise",
+        "shortLabel": "Enterprise",
         "icon": "fas fa-layer-group"
       },
       {
-        "id": "tools",
-        "label": "Tools",
-        "shortLabel": "Tools",
-        "icon": "fas fa-bolt"
+        "id": "partner",
+        "label": "Co-Build",
+        "shortLabel": "Co-Build",
+        "icon": "fas fa-handshake"
       },
       {
         "id": "contact",
@@ -72,180 +72,180 @@
     },
     "brief": {
       "enabled": true,
-      "eyebrow": "For business teams · A 2-minute overview",
-      "audience": "For research, news, operations, and office teams",
-      "technicalLabel": "View the full technical version",
-      "casesTitle": "What problems have I worked on?",
-      "casesSubtitle": "Start with a problem your team recognizes.",
-      "problemLabel": "The problem",
-      "solutionLabel": "The project",
-      "resultLabel": "How it helps",
+      "eyebrow": "Plain English · Understand what I build in 1 minute",
+      "audience": "For founders, export teams, Mac users, and traffic or distribution partners",
+      "technicalLabel": "Switch to standard edition",
+      "casesTitle": "What everyday bottlenecks have I turned into working software?",
+      "casesSubtitle": "Zero buzzwords—just real repetitive work made simple.",
+      "problemLabel": "The headache",
+      "solutionLabel": "What I built",
+      "resultLabel": "Why it helps",
       "cases": [
         {
           "id": "fastapi_celery_kb",
-          "title": "Lots of reports, but the knowledge base still answers badly",
-          "audience": "Finance research / news teams",
-          "problem": "Documents are ingested, yet answers are off and citations are unreliable.",
-          "solution": "Finance knowledge base: improve parsing, chunking, search, and citation ranking.",
-          "result": "Answers stay closer to the source and can be checked and expanded for team use."
+          "title": "Files and reports keep piling up, yet people still cite outdated versions",
+          "audience": "Research / consulting / knowledge teams",
+          "problem": "Important facts live across folders and chats, and basic search surfaces old summaries instead of the latest source.",
+          "solution": "A private company knowledge base that searches text and charts together, favors the latest primary source, and links exact page numbers.",
+          "result": "Your data stays private, answers take seconds to verify, and manual lookup shrinks dramatically."
         },
         {
           "id": "doc_intelligence",
-          "title": "Scans, tables, and complex PDFs are hard to use",
-          "audience": "Research / risk / data teams",
-          "problem": "Scans cannot be read cleanly, while tables and document structure get lost.",
-          "solution": "Complex document processing: extract text, tables, sections, and layout into searchable data.",
-          "result": "Difficult files become usable input for Q&A, extraction, and analysis."
+          "title": "Scanned PDFs, stamped contracts, and financial tables export into a mess",
+          "audience": "Finance / legal / operations teams",
+          "problem": "Skewed scans, watermarks, and borderless multi-page tables shift columns so staff end up re-typing numbers by hand.",
+          "solution": "Reads each word’s real position on the page, rebuilds clean tables, and checks totals automatically before export.",
+          "result": "Eliminates 90% of manual copying while flagging any math mismatch for quick human review."
         },
         {
           "id": "report_recall",
-          "title": "Data inside report charts cannot be found",
-          "audience": "Research / financial data teams",
-          "problem": "Text is searchable, but chart numbers and conclusions remain hidden.",
-          "solution": "Joint text-and-chart retrieval for reports, returning both types of evidence.",
-          "result": "Search covers charts as well as text and reduces manual page checking."
+          "title": "Comparing two long contract versions by eye takes hours and misses subtle edits",
+          "audience": "Legal / procurement / operations teams",
+          "problem": "Checking a signed scan against an earlier Word draft makes it easy to miss changed numbers or liability clauses.",
+          "solution": "Extracts key terms and lines up both versions clause by clause, highlighting every insertion, deletion, or edit.",
+          "result": "Turns half a day of stressful manual reading into a fast, traceable review."
         },
         {
           "id": "email_auto_crawl",
-          "title": "Collecting and organizing reports by email takes too much time",
-          "audience": "Finance research / news teams",
-          "problem": "People download, rename, register, and extract report attachments by hand.",
-          "solution": "Automated report collection: watch mailboxes and extract structured information.",
-          "result": "Fewer missed files and less repetitive entry into downstream workflows."
+          "title": "Downloading email attachments and logging them into spreadsheets every single day",
+          "audience": "Export / research / admin teams",
+          "problem": "Reports, invoices, and inquiries arrive by email all day; manual saving and data entry lead to missed files.",
+          "solution": "An automatic inbox helper that grabs attachments on schedule, pulls key fields, and updates shared sheets cleanly.",
+          "result": "Saves hours of mechanical copy-paste every week with fewer missed records."
         },
         {
           "id": "announcement_tagging",
-          "title": "Too much news to sort and prioritize",
-          "audience": "News / research operations teams",
-          "problem": "Classifying, tagging, and distributing announcements manually is slow.",
-          "solution": "Financial news classification by topic, company, event, and business labels.",
-          "result": "Teams can filter important items before summarizing, pushing, or researching."
+          "title": "Matching payments, receipts, and orders across stores keeps teams up late",
+          "audience": "Multi-store / supply chain / operations teams",
+          "problem": "Mismatched formats and missing payment proofs make month-end reconciliation slow and error-prone.",
+          "solution": "Automatic cross-checking by order number, amount, and date—missing or mismatched receipts stop and alert a reviewer.",
+          "result": "Clean transactions clear automatically while finance focuses only on real exceptions."
         },
         {
           "id": "etf_unusual",
-          "title": "Intraday changes are easy to miss",
-          "audience": "Quant / research teams",
-          "problem": "Markets and news move too quickly for a person to watch continuously.",
-          "solution": "Intraday monitoring that checks market and news signals and sends alerts.",
-          "result": "Move from noticing changes late to receiving timely signals for research decisions."
+          "title": "Busy chats and fast-moving alerts bury real leads and urgent issues",
+          "audience": "Sales / community / research ops teams",
+          "problem": "Nobody can read thousands of messages a day without missing buying signals or operational warnings.",
+          "solution": "Round-the-clock monitoring that filters noise, spots high-value leads or anomalies, and pushes crisp alerts.",
+          "result": "Important opportunities reach the right person right away instead of getting buried."
         },
         {
           "id": "multi_agent_collab",
-          "title": "An AI assistant demos well but cannot handle complex work",
-          "audience": "Fintech / enterprise AI teams",
-          "problem": "Long, multi-role tasks drift and are difficult to ship reliably.",
-          "solution": "Multi-agent workflows that split research, checking, and summarization into roles.",
-          "result": "Complex processes become easier to review, hand off, and release step by step."
+          "title": "You have traffic, channels, or a proven business angle—but need a reliable builder",
+          "audience": "Creators / channel owners / export & domain partners",
+          "problem": "Agencies are slow and detached, while hiring a full engineering team up front is heavy and risky.",
+          "solution": "Partner directly with an 8-year full-stack builder who ships Mac apps, web products, and AI tools end to end.",
+          "result": "You focus on growth, customers, and positioning while I handle shipping, polish, and upkeep."
         }
       ],
-      "toolsTitle": "Which tools can be adapted?",
-      "toolsSubtitle": "Each item below builds on an existing project.",
-      "toolsNote": "These are reusable project bases, not off-the-shelf products. A trial still needs samples, permissions, data connections, and acceptance criteria.",
-      "inputLabel": "You provide",
+      "toolsTitle": "Which proven building blocks can be adapted for your workflow?",
+      "toolsSubtitle": "Every block below already runs in real projects—no starting from scratch.",
+      "toolsNote": "Bring one redacted sample file or a short description, and we can check within 15 minutes what can be reused directly.",
+      "inputLabel": "You bring",
       "outputLabel": "The tool handles",
-      "setupLabel": "What needs adapting",
+      "setupLabel": "Quick tailoring",
       "tools": [
         {
           "id": "paddle_ocr_vl",
-          "title": "Complex PDF and scan processing",
-          "status": "Existing core service",
-          "fit": "Teams with scans, tables, or stamped documents",
-          "input": "PDF or image samples.",
-          "output": "Extracted text, tables, sections, and layout.",
-          "setup": "Confirm sample quality, fields, and output format."
+          "title": "Scanned PDF & financial table extractor",
+          "status": "Proven core · Fast to tailor",
+          "fit": "Teams handling scans, bank statements, annual reports, or stamped files",
+          "input": "1–3 redacted sample documents.",
+          "output": "Cleaned, structured tables with automatic math balance checks.",
+          "setup": "Confirm required fields and preferred spreadsheet format."
         },
         {
           "id": "pdf_chunker",
-          "title": "Report chunking and chart retrieval",
-          "status": "Existing project base",
-          "fit": "Teams building a finance knowledge base or report Q&A",
-          "input": "Report samples and common questions.",
-          "output": "Semantic chunks for text and tables with joint retrieval.",
-          "setup": "Tune industry terms, chunk rules, and evaluation questions."
+          "title": "Private document search with page citations",
+          "status": "Proven core · Runs privately",
+          "fit": "Teams tired of digging through binders and guessing which version is current",
+          "input": "Sample documents and 10 everyday questions.",
+          "output": "Fast answers grounded in both text and charts with exact page citations.",
+          "setup": "Tune terminology and source-priority rules for your domain."
         },
         {
           "id": "email_auto_crawl",
-          "title": "Automated report collection",
-          "status": "Existing collection project",
-          "fit": "Teams receiving reports by email",
-          "input": "Mailbox, attachment samples, and fields to extract.",
-          "output": "Collect attachments, organize files, and extract structured data.",
-          "setup": "Connect the mailbox and configure file and field rules."
+          "title": "Automatic inbox capture & sheet logging",
+          "status": "Proven core · Hands-off",
+          "fit": "Teams receiving recurring reports, invoices, or buyer inquiries by email",
+          "input": "Mailbox rules and fields you want captured.",
+          "output": "Organized files plus structured entries written straight to your workspace.",
+          "setup": "Connect mailbox permissions and map sheet columns."
         },
         {
           "id": "temp_ner",
-          "title": "Financial entity and metric extraction",
-          "status": "Existing recognition project",
-          "fit": "Teams organizing companies, people, dates, and metrics from reports",
-          "input": "Report samples and entity types to watch.",
-          "output": "Extract companies, sectors, metrics, dates, and other key facts.",
-          "setup": "Add domain vocabulary and calibrate with samples."
+          "title": "Contract clause extraction & two-version redline",
+          "status": "Proven core · Highlights edits",
+          "fit": "Teams reviewing commercial contracts, supplier agreements, or bids",
+          "input": "Two redacted contract drafts and your key review checklist.",
+          "output": "Key terms extracted plus every text or number change highlighted by page.",
+          "setup": "Add your industry-specific risk checks."
         },
         {
           "id": "announcement_tagging",
-          "title": "Automatic news and announcement tagging",
-          "status": "Existing classification project",
-          "fit": "Teams processing large volumes of finance news",
-          "input": "News samples and category rules.",
-          "output": "Classify and label content for filtering, summaries, and distribution.",
-          "setup": "Confirm category levels and boundary examples."
+          "title": "Lark / WeCom everyday workplace helpers",
+          "status": "Proven core · Zero habit change",
+          "fit": "Teams that prefer working inside chat instead of learning clunky new software",
+          "input": "Your current approval, photo-logging, or milestone-tracking routine.",
+          "output": "Photo-to-table logging, overdue alerts, and document tracking right in chat.",
+          "setup": "Connect to your team’s Lark or WeCom workspace."
         },
         {
           "id": "etf_unusual",
-          "title": "ETF and trade anomaly monitoring",
-          "status": "Existing monitoring project · data feed needed",
-          "fit": "Research teams that need timely market signals",
-          "input": "Market data, instruments, and alert conditions.",
-          "output": "Monitor signals and push alerts with related information.",
-          "setup": "Connect the data source and agree on indicators and channels."
+          "title": "Multi-channel payment & order reconciliation",
+          "status": "Proven core · Full audit trail",
+          "fit": "Multi-store, trade, or finance teams matching ledgers against receipts",
+          "input": "Sample order sheet and bank or payment records.",
+          "output": "Automated matching with clear exception tickets whenever proof is missing.",
+          "setup": "Agree on matching tolerances, schedule, and alert recipients."
         },
         {
           "id": "enterprise_chat_openapi",
-          "title": "Knowledge-base Q&A API",
-          "status": "Existing gateway project",
-          "fit": "Teams connecting Q&A to an existing system",
-          "input": "Document sources, permissions, and Q&A scenarios.",
-          "output": "A standard Q&A API with citations and call records.",
-          "setup": "Connect identity, data sources, and business systems."
+          "title": "Fast launch for commercial websites & niche tools",
+          "status": "Proven core · Built to sell",
+          "fit": "Partners with distribution or a clear niche demand ready to launch quickly",
+          "input": "Your validated angle, target audience, and go-to-market plan.",
+          "output": "Clean responsive website, core product features, and live checkout.",
+          "setup": "Align on first-release scope, pricing, and launch rhythm."
         },
         {
           "id": "mcp_json_rpc",
-          "title": "Multi-tool workflow orchestration",
-          "status": "Existing orchestration project",
-          "fit": "Teams automating query, organize, and review steps with AI",
-          "input": "Connected systems and one concrete workflow.",
-          "output": "Plan and run tool calls in order from a natural-language request.",
-          "setup": "Connect tools and define permissions, boundaries, and approval points."
+          "title": "Multi-step daily workflow automation",
+          "status": "Proven core · Human-checked",
+          "fit": "Teams ready to automate routine collect → clean → check → notify work",
+          "input": "One concrete workflow your team repeats every day.",
+          "output": "Automated execution with one-click human confirmation on sensitive steps.",
+          "setup": "Define which steps run automatically and where approval gates sit."
         }
       ],
-      "conversationTitle": "Three questions to ask a finance team",
+      "conversationTitle": "Three quick questions to start a conversation",
       "questions": [
-        "Which repetitive task takes the most time every day?",
-        "Where does the data live, and can you share a sample?",
-        "What would a useful result from a small trial look like?"
+        "Which repetitive task eats the most time—or what traffic, channel, or idea do you want to pair with a builder?",
+        "Can you share one redacted sample or a 3-sentence summary of how it works today?",
+        "What would a genuinely useful first milestone look like?"
       ],
-      "conversationNote": "Start with reports, document extraction, news tagging, or market alerts. A sample makes it clear what can be reused and what needs custom work."
+      "conversationNote": "No technical jargon needed. Describe the business reality in plain words and I’ll map out the simplest reliable way to build it."
     },
     "studio": {
       "deliveryStory": {
-        "eyebrow": "Glide · Notes from my one-person company",
-        "title": "Can Glide keep the right-click menu working?",
-        "intro": "I built Glide for Mac so you can hold the right mouse button and draw to move a window. A user found that the slightest wobble could make the browser menu disappear when all they wanted was a right-click.",
+        "eyebrow": "Glide · Product Craft Notes",
+        "title": "Can Glide keep the normal right-click menu working?",
+        "intro": "I built a lightweight Mac mouse gesture app so holding the right button and drawing snaps windows cleanly. Early on, a user noticed that even a tiny hand wobble could swallow a normal browser right-click.",
         "steps": [
           {
-            "title": "Work out what the person meant to do",
-            "body": "One mouse button can mean three things. Try a quick click, a slightly wobbly click and a deliberate stroke. The first two should open the menu. Only the third is meant to move a window."
+            "title": "Separate what the hand actually meant",
+            "body": "One mouse button carries three different intents: a still click, a slightly wobbly click, and a deliberate directional stroke. Only the third should move a window."
           },
           {
-            "title": "Give the click time to finish",
-            "body": "I made the trail appear once the mouse had moved far enough. Holding still can bring up hints. When you release the button, Glide checks for a direction or a loop. A quick click still opens the app’s menu even if your hand wobbled."
+            "title": "Wait before taking over the click",
+            "body": "I waited until the pointer traveled clearly before drawing a trail. On release, Glide checks for a real stroke—if it was just a wobbly click, the right-click goes right back to the app."
           },
           {
-            "title": "Keep examples I can check again",
-            "body": "I turned those actions into automated checks and fixed the timing of the click sent back to the app. The fix appears in the public Glide 1.1.8 release notes alongside the Mac installers."
+            "title": "Lock the edge cases into automated tests",
+            "body": "I turned clicks, wobbles, and strokes into automated checks, fixed click timing, and documented the fix in the public Glide 1.1.8 changelog with verifiable Apple-notarized downloads."
           }
         ],
-        "proofTitle": "What should you see?",
+        "proofTitle": "What should happen for each input?",
         "proofColumns": [
           "What you do",
           "What should happen"
@@ -253,77 +253,77 @@
         "checks": [
           [
             "Right-click without moving",
-            "The app’s menu opens."
+            "The app’s normal menu opens."
           ],
           [
-            "Right-click with a slight wobble and no clear stroke",
-            "The menu opens where you clicked."
+            "Right-click with a slight wobble and no clear direction",
+            "The menu still opens right where you clicked."
           ],
           [
-            "With the default global settings, hold the right button, draw upward and release",
-            "The current window maximizes."
+            "With defaults on, hold right-click, draw upward and release",
+            "The current window maximizes cleanly."
           ]
         ],
         "releaseLabel": "Read the Glide 1.1.8 release notes",
         "collaborationTitle": "What are you working on?",
-        "collaborationIntro": "One concrete example is enough to start a conversation.",
+        "collaborationIntro": "One real example is plenty to start a useful conversation.",
         "routes": [
           {
             "icon": "💬",
-            "body": "Bring a screenshot or short recording with sensitive details removed. Show me where you get stuck and what you wanted to see. We can work through it on a 15-minute call.",
-            "action": "Ask for a 15-minute call"
+            "body": "Share a screenshot or short recording with sensitive details hidden. Show me what slows you down and we’ll sort out the best path in 15 minutes.",
+            "action": "Ask for a free 15-min chat"
           },
           {
             "icon": "📦",
-            "body": "Want to turn one step into a tool? Bring an example of what goes in and what should come out. We’ll pick an everyday case and a tricky one, then agree on what both should do before work begins.",
-            "action": "Talk about building one module"
+            "body": "Want to turn one painful step into a dependable tool? Bring one sample input and your ideal output so we agree on clear pass checks up front.",
+            "action": "Discuss building one module"
           }
         ],
         "contextLabel": "Inquiry topic",
         "clearContext": "Clear selection",
-        "contextTitle": "Glide delivery notes",
-        "entryLabel": "Read how I shipped the Glide fix",
-        "feedbackLabel": "User feedback on V2EX",
-        "servicesLabel": "View all ways to work together",
+        "contextTitle": "Glide craft notes",
+        "entryLabel": "Read how I refined Glide",
+        "feedbackLabel": "Original user thread on V2EX",
+        "servicesLabel": "See all ways to work together",
         "checksumLabel": "Installer checksum record",
-        "evolutionNote": "Since then, Glide has grown to v1.1.45 — adding 21 window snaps, Option-drag & resize from anywhere, and smooth 120Hz external wheel scrolling in one 25 MB native app."
+        "evolutionNote": "Continuously refined since: bringing 21 window snaps, Option-drag & resize from anywhere, independent smooth scroll inversion, and automatic game suppression into one lightweight, Apple-notarized native Mac app."
       },
       "workstation": "At my workbench",
       "imageAlt": "A vintage computer with a pixel-art border collie on its green screen.",
       "navigation": "Section navigation",
-      "libraryTitle": "Studio handbook",
-      "libraryIntro": "I’m Abu. I run a one-person company (OPC) in Shanghai. I make tools that help teams find the original passage in a report, read a scanned table or check the day’s accounts.",
+      "libraryTitle": "Studio archive & technical notes",
+      "libraryIntro": "I’m Abu, an 8-year full-stack builder running a one-person company (OPC) in Shanghai. I build practical tools like Glide and CrossLeads, help teams automate busywork, and team up with traffic and channel partners.",
       "flowLabel": "Workflows",
       "homeLabel": "Back to home",
       "skipLabel": "Skip to content",
       "feature": {
-        "author": "Abu’s one-person company (OPC) · Shanghai",
+        "author": "Abu · Shanghai One-Person Company · 8-Yr AI Full-Stack",
         "choose": "Choose a featured product",
         "glide": {
-          "name": "Glide",
-          "title": "One gesture. Windows in place.",
+          "name": "Glide 妙划",
+          "title": "One gesture. Every Mac window in place.",
           "action": "Try a window gesture",
           "alt": "A hand glides a white mouse across a deep blue desk.",
           "pills": [
-            "8-Way Gestures",
-            "21 Snaps + Option Drag",
-            "120Hz Wheel Inversion",
-            "25 MB Native · Free Core"
+            "8-Way Gestures · Safe Click",
+            "21 Snaps · Smooth Reverse Scroll",
+            "14 Active-Day Free Trial",
+            "Free Core · One-Time Pro"
           ],
-          "meta": "Native Swift 6 4-in-1 · Zero Screen Recording switcher · Input Lab"
+          "meta": "Lightweight native Mac app · Apple notarized · Replaces 4 conflicting utilities"
         },
         "freight": {
-          "name": "CrossLeads",
-          "title": "Find your next buyer in shipping records.",
+          "name": "CrossLeads · 搜买家",
+          "title": "Find your next real overseas buyer in global shipping records.",
           "action": "Try a buyer search",
           "alt": "A loaded container ship crosses open water in the evening light.",
           "pills": [
-            "Customs & Public Trade Data",
-            "Verified Buyer Matching",
-            "Decision-Maker Discovery",
-            "Multilingual Outreach & Replies"
+            "Global Customs Buyer Search",
+            "Verified Decision-Makers",
+            "Multilingual Outreach",
+            "Side-by-Side Bilingual Replies"
           ],
-          "meta": "Closed-loop B2B workflow from shipment records to prospect pool & reply follow-up"
+          "meta": "Closed-loop export workflow from trade records to prospect pool & bilingual follow-up"
         }
       },
       "productDemo": {
@@ -334,21 +334,21 @@
         "backDesk": "Back to desktop",
         "tryOther": "Try {name}",
         "visit": "Visit the {name} website",
-        "home": "Product website",
+        "home": "Visit website",
         "glideTry": "Try window gestures",
         "freightTry": "Find a buyer",
-        "glideAlias": "",
+        "glideAlias": "妙划",
         "freightAlias": "",
-        "glideAlt": "An upward stroke turns left and snaps the window to the left half of the desktop under the Glide 1.1.45 menu bar.",
+        "glideAlt": "An upward stroke turns left and snaps the window to the left half of the desktop under the Glide menu bar.",
         "freightAlt": "A fictional e-bike bill of lading matches a verified buyer in the Netherlands.",
         "sampleBill": "Bill of lading",
         "sampleMatch": "Matched buyer",
         "workNote": "Work notes",
-        "glideShotBar": "Glide 1.1.45 · 25 MB",
-        "glideShotMode": "21 Snaps · 120Hz Wheel",
+        "glideShotBar": "Glide · Apple Notarized",
+        "glideShotMode": "21 Snaps · Independent Scroll",
         "freightShotStep": "Verified Contact · Multilingual",
-        "glideInfo": "Built natively in Swift 6 (25–50 MB RAM, < 0.1% idle CPU), Glide v1.1.45 unifies 8-way mouse & trackpad gestures, independent external wheel inversion with 120Hz smooth scrolling, 21 window snap layouts plus Option-drag & nearest-corner resize, driverless side buttons, 7-dimension Game Mode, and a zero-Screen-Recording Option+Tab switcher — core free forever.",
-        "freightInfo": "CrossLeads turns customs bills of lading and public commercial data into qualified B2B pipeline: match active buyers by product category, verify company profiles and key decision-makers into a shared prospect pool, and follow up with multilingual outreach and side-by-side translated replies.",
+        "glideInfo": "Glide is a lightweight, Apple-notarized native Mac utility that unifies 8-way mouse & trackpad gestures, independent external mouse scroll inversion with smooth scrolling, 21 window snap layouts plus Option-drag & resize from anywhere, driverless side buttons, automatic game suppression, and a zero-screen-recording window switcher. Enjoy 14 active days of full trial (unused days never deduct), free core features forever, and a one-time Pro purchase with no subscription.",
+        "freightInfo": "CrossLeads (搜买家) turns global customs bills of lading and public trade data into qualified export leads: match active overseas buyers by product, verify company profiles and key decision-makers into a shared prospect pool, and follow up with multilingual outreach and side-by-side bilingual replies.",
         "glideDemo": "Glide gesture demo",
         "board": "Gesture pad",
         "reset": "Reset",
@@ -534,11 +534,11 @@
           },
           "scan": {
             "short": "Scanned tables",
-            "task": "Correct the boundary between units and quantities",
-            "lead": "A scan can recognize every character and still produce the wrong table. The second row is shifted to the right, pushing its unit into the quantity column.",
-            "decision": "Retain the positions of text on the source page, then check each reconstructed cell against the original tokens. Merged and empty cells flag areas to inspect. Every exported quantity must still belong to the right row and unit.",
+            "task": "Correct the boundary between rating and weight",
+            "lead": "A scan can recognize every character and still produce the wrong table. In this portfolio detail scan, the second row shifts right, pushing its rating into the weight column.",
+            "decision": "Retain the positions of text on the source page, then check each reconstructed cell against the original tokens. Merged and empty cells flag areas to inspect so every exported bond code, rating, and weight stays aligned to its source row.",
             "navShort": "Tables",
-            "check": "Check each item, unit and quantity against its own source row. The project records describe a set of 50 difficult samples used for regression checks. This two-row example isolates the column-boundary problem.",
+            "check": "Check each bond code, rating, and weight against its own source row. Project acceptance uses 50 difficult real-world samples for regression checks; this two-row fragment isolates the column-boundary shift.",
             "review": "Merged cells, blank columns and missing values can distort downstream totals. Inspect character positions on the original page before releasing the extracted table."
           },
           "ledger": {
@@ -553,7 +553,7 @@
           "tools": {
             "short": "Tool execution",
             "task": "Find where the extraction run stopped",
-            "lead": "Reading a file successfully does not guarantee a usable table. The selected page and the handling of empty columns both affect the downstream result.",
+            "lead": "Reading a file successfully does not guarantee a usable table. On the same research holding detail, picking the notes page or leaving a blank column breaks the downstream bond investment log.",
             "decision": "Inspect document reading, table extraction and validation separately. This example combines orchestration and table-audit techniques from several projects. Each rerun retains its own sample inputs and outputs.",
             "navShort": "Tools",
             "check": "Record the input page, extraction rule, table dimensions and audit branch for each run. After a successful retry, inspect the original run to see which output blocked it.",
@@ -628,42 +628,42 @@
             "verdicts": {
               "valid": {
                 "title": "Citation supported",
-                "body": "The passage discusses new orders directly and comes from the latest first-hand report available by the cutoff."
+                "body": "This passage directly addresses city-investment credit spreads and comes from the latest primary weekly available by the cutoff."
               },
               "future": {
                 "title": "Not yet published by the cutoff",
-                "body": "This would use future information. Choose an issue already published and check its demand passage."
+                "body": "Using this issue would leak future information. Pick a weekly already published by the cutoff and select its credit spreads passage."
               },
               "section": {
-                "title": "This passage answers a supply question",
-                "body": "Delivery times cannot establish whether orders recovered. Keep the document and select demand."
+                "title": "This passage covers funding, not credit spreads",
+                "body": "Interbank funding conditions alone cannot establish how credit spreads moved. Keep this issue and select the credit spreads passage."
               },
               "secondary": {
-                "title": "Later publication, older evidence",
-                "body": "The digest repeats the March 6 interviews. Check the demand passage in the March 13 primary report."
+                "title": "Later publication, older underlying evidence",
+                "body": "This digest repeats the March 6 Issue 9 view. Check the credit spreads passage in the March 13 Issue 10 primary weekly instead."
               },
               "outdated": {
-                "title": "A newer primary source was available",
-                "body": "This passage does discuss orders, but it predates a later survey. Check the later issue."
+                "title": "A newer primary weekly was available",
+                "body": "This passage covers credit spreads, but a newer primary weekly was already published before the cutoff. Check Issue 10 instead."
               }
             }
           },
           "scan": {
-            "brief": "In this fictional materials slip, the vertical rule is missing and the unit on the second row sits farther right. Move the column boundary, inspect both rows, then check the output.",
+            "brief": "In this scanned bond portfolio excerpt (24-JIANGSU-MTN001 / 23-SHANGHAI-SCP002), the vertical rule is missing and the rating on the second row sits farther right. Move the column boundary, inspect both rows, then check the output.",
             "sourceTitle": "Source positions",
             "sheet": "Portfolio detail · Scan fragment",
-            "boundary": "Unit–quantity boundary",
-            "hint": "Tokens left of the rule belong to the unit column. Tokens to its right belong to quantity. Use the slider or the arrow keys.",
+            "boundary": "Rating–weight boundary",
+            "hint": "Tokens left of the rule belong to the rating column. Tokens to its right belong to weight. Use the slider or the arrow keys.",
             "output": "Current reconstruction",
             "empty": "Empty",
-            "missingUnit": "Unit missing. Move the boundary right until the unit and number separate.",
-            "missingQty": "Quantity missing. Move the boundary left to return the number to its column.",
+            "missingUnit": "Rating missing. Move the boundary right until the rating and weight separate.",
+            "missingQty": "Weight missing. Move the boundary left to return the percentage to its column.",
             "check": "Check both rows and generate the table",
             "review": "Output held for column review",
-            "valid": "Verified · Markdown table",
+            "valid": "Verified · Structured table",
             "ready": "Both rows are separated and ready to check.",
             "pending": "An empty column still needs checking.",
-            "download": "Download Markdown table"
+            "download": "Download structured table"
           },
           "ledger": {
             "sample": "Compare the payment proofs and receipts for the two orders, then log the missing evidence.",
@@ -699,19 +699,19 @@
             "creditB": "R-B"
           },
           "tools": {
-            "brief": "Count the pieces on slip IN-07 and inspect the inputs, outputs and validation for each run.",
+            "brief": "Extract and total bond face values from this research holding detail while preserving the inputs, outputs, and validation result for each run.",
             "sourceTitle": "Research holding detail",
             "pageLabel": "Document page",
             "pages": {
-              "1": "Page 1 · Instructions",
-              "2": "Page 2 · Items received"
+              "1": "Page 1 · Filing Notes",
+              "2": "Page 2 · Holding Details"
             },
             "sheetCaption": "Bond investment log",
             "fields": {
               "batch": "Bond type",
               "pieces": "Face value (10k)"
             },
-            "cover": "Instructions: one row per bond, record face value in CNY 10k. See page 2 for detailed holdings.",
+            "cover": "Filing notes: one row per bond, record face value in CNY 10k. See page 2 for detailed holdings.",
             "modeLabel": "Table extraction rule",
             "modes": {
               "keep": "Keep all detected columns",
@@ -728,19 +728,19 @@
               "passed": "Audit passed"
             },
             "reason": {
-              "noTable": "This page contains instructions. Choose page 2 for the receiving log, then run again.",
-              "ghost": "Column {col} has an empty heading and all {rows} of its data cells are blank. Compare the result with the receipt, then change the extraction rule.",
-              "passed": "Both batches have a batch ID and a piece count. The workflow can now send the counts to the summation step."
+              "noTable": "This page contains filing notes. Switch to page 2 for the holding details, then run again.",
+              "ghost": "Column {col} has an empty heading and all {rows} of its data cells are blank. Compare against the bond investment log, then change the extraction rule.",
+              "passed": "Both bond holdings have a bond type and face value. Validation passed, sending both values to the summation step."
             },
             "pageRef": "Page {page}",
             "shape": "{rows} data rows, {cols} columns",
-            "total": "{n} pieces in total",
+            "total": "Total {n} (×10k CNY)",
             "noRows": "No data rows were extracted.",
             "blank": "Blank",
             "parsed": "Extracted columns and rows",
             "pageOutput": {
-              "cover": "Instructions, with no receiving table",
-              "lines": "Itemized batches and piece counts"
+              "cover": "Filing notes page, no holdings table",
+              "lines": "Holding details page, itemized bond types and face values"
             },
             "routes": {
               "noTable": "Return to page selection. Total withheld.",
@@ -754,9 +754,9 @@
               "rule": "The page must contain data rows. If three or more columns are detected, reject any column whose heading and entries are all blank.",
               "route": "After the audit",
               "paths": [
-                "No table: choose another page.",
+                "No holdings table: choose another page.",
                 "Blank column: revise extraction.",
-                "Pass: total the pieces received."
+                "Pass: total the bond face values."
               ]
             }
           }
@@ -768,47 +768,51 @@
     "name": "Abu",
     "studioName": "Abu Studio",
     "avatar": "🐶",
-    "tagline": "One-person company (OPC) owner",
-    "status": "2026 Q4 · 2 Delivery & Audit Slots Open",
-    "heroTitle": "Less searching. Less busywork.",
+    "tagline": "8-Yr AI Full-Stack · Shanghai One-Person Company (OPC)",
+    "status": "Shanghai · One-Person Company · 8-Yr AI Full-Stack",
+    "heroTitle": "Less searching, less busywork — ship real software.",
     "title": "About",
     "greeting": {
       "text": "Hi, I’m Abu",
-      "description": "I’m Abu. I run a one-person company (OPC) in Shanghai. I make tools that help teams find the original passage in a report, read a scanned table or check the day’s accounts."
+      "description": "I’m Abu, an 8-year AI full-stack engineer running a one-person software studio in Shanghai. Mac apps, commercial websites, or custom team tools—explain the business logic in plain English and I ship the finished product."
     },
     "heroChips": [
-      "Finance document AI",
-      "Research automation",
-      "Market alerts"
+      "Mac & Export Tools",
+      "Private Search & PDF Tables",
+      "Traffic × Tech Co-Build"
     ],
     "roles": [
       {
         "label": "In one line",
-        "value": "I turn repetitive information work into practical tools.",
+        "value": "You explain the business logic; I ship clean, dependable software—zero jargon.",
         "type": "primary"
       },
       {
-        "label": "For",
-        "value": "Research, operations, and office teams",
+        "label": "Best for",
+        "value": "Mac & export tool users · Founders cutting busywork · Traffic partners seeking a builder",
         "type": "secondary"
       }
     ],
     "stats": [
       {
-        "number": "6+",
-        "label": "years building"
+        "value": "8 Yrs",
+        "number": "8 Yrs",
+        "label": "Full-Stack (Desktop · Web · AI)"
       },
       {
-        "number": "80+",
-        "label": "projects"
+        "value": "150+",
+        "number": "150+",
+        "label": "Shipped Projects & Modules"
       },
       {
-        "number": "15+",
-        "label": "AI projects"
+        "value": "2 Live",
+        "number": "2 Live",
+        "label": "Self-Built Flagship Products"
       },
       {
-        "number": "End-to-end",
-        "label": "delivery"
+        "value": "1-on-1",
+        "number": "1-on-1",
+        "label": "Direct with Abu · End-to-End"
       }
     ],
     "location": {
@@ -820,163 +824,370 @@
       "#1e3a5f",
       "#312e81"
     ],
-    "heroFlowEntries": null
+    "heroFlowEntries": [
+      {
+        "id": "flow-rag",
+        "icon": "📚",
+        "title": "Internal search misses facts or cites stale files",
+        "sub": "From messy scans to page-cited answers in one reliable chain"
+      },
+      {
+        "id": "flow-agent",
+        "icon": "🤖",
+        "title": "AI demos impress, then break on real workflows",
+        "sub": "Multi-step execution with validation checks and clear audit logs"
+      },
+      {
+        "id": "flow-finance",
+        "icon": "📈",
+        "title": "Too many reports and alerts to sort by hand",
+        "sub": "Auto-collect attachments, extract tables, and push timely alerts"
+      },
+      {
+        "id": "flow-community",
+        "icon": "🤝",
+        "title": "Busy groups and multi-store ops outgrew manual tracking",
+        "sub": "Hand reconciliation, lead radar, and chat ops to automated workflows"
+      }
+    ]
+  },
+  "hero": {
+    "eyebrow": "Plain English · Shanghai One-Person Company · 8-Yr Full-Stack",
+    "title": "Less searching, less busywork — ship real software.",
+    "subtitle": "Zero tech jargon required. Whether it’s a Mac utility, an export lead platform, or custom software that searches files, extracts tables, and reconciles accounts—describe the workflow and I build the whole thing.",
+    "primaryCta": {
+      "label": "See My Products",
+      "href": "#showcase"
+    },
+    "secondaryCta": {
+      "label": "Say Hello",
+      "href": "#contact"
+    },
+    "paths": [
+      {
+        "id": "tools",
+        "icon": "🧰",
+        "audience": "Mac Users · Export Teams",
+        "title": "Try My Live Products",
+        "summary": "Explore Glide 妙划 (native Mac mouse gestures & window snapping) and CrossLeads · 搜买家 (global B2B buyer finder).",
+        "href": "#showcase",
+        "intentId": "products"
+      },
+      {
+        "id": "enterprise",
+        "icon": "🏢",
+        "audience": "Founders · Ops & Tech Leads",
+        "title": "Custom Enterprise AI",
+        "summary": "Private knowledge bases with page citations, accurate PDF table extraction, and 24/7 automated workflows.",
+        "href": "#enterprise",
+        "intentId": "enterprise"
+      },
+      {
+        "id": "partner",
+        "icon": "🤝",
+        "audience": "Growth Leads · Channel Partners",
+        "title": "Traffic × Tech Co-Build",
+        "summary": "You bring traffic, channels, or a proven business angle; I own the full-stack build and ongoing iteration.",
+        "href": "#partner",
+        "intentId": "partner"
+      }
+    ]
+  },
+  "moreProducts": {
+    "eyebrow": "MORE CROSS-STACK WORK",
+    "title": "One 8-year engineering foundation across export tools, Mac apps & team ops",
+    "subtitle": "Beyond my two flagship products, these additional builds prove fast, reliable delivery across platforms.",
+    "items": [
+      {
+        "id": "file2qbo",
+        "name": "File2QBO",
+        "badge": "Export Finance Tool · Live",
+        "summary": "Converts bank statements and scanned PDFs into clean QuickBooks/Xero imports with automatic balance verification and zero manual re-typing.",
+        "proof": "Shipped from idea to live USD checkout in under 10 days using my core table engine",
+        "url": "https://file2qbo.com/",
+        "linkLabel": "Visit Site"
+      },
+      {
+        "id": "neatclip",
+        "name": "NeatClip 妙贴",
+        "badge": "Native Mac Clipboard · Beta",
+        "summary": "A local-first native Mac clipboard manager with instant full-screen recall, fast search, automatic password-manager skipping, and offline secret scrubbing.",
+        "proof": "Built on the same lightweight native Mac foundation as Glide",
+        "url": "#contact",
+        "linkLabel": "Join Beta"
+      },
+      {
+        "id": "mindisle",
+        "name": "MindIsle · Local Second Brain",
+        "badge": "Personal Knowledge Desk · Active",
+        "summary": "A local-first personal knowledge workspace keeping notes, decisions, and references on your own drive so every AI assistant shares your long-term context.",
+        "proof": "100% local files with instant source-cited search and zero vendor lock-in",
+        "url": "#contact",
+        "linkLabel": "Ask About It"
+      },
+      {
+        "id": "office_auto",
+        "name": "Lark / WeCom Workflow Suite",
+        "badge": "Team Automation · Reusable",
+        "summary": "Plugs straight into the workplace apps teams already use: photo-to-sheet data entry, two-version contract diffing, multi-store reconciliation, and overdue alerts.",
+        "proof": "Zero new habits for staff—proven across multi-store finance checks and project tracking",
+        "url": "#enterprise",
+        "linkLabel": "See Enterprise Work"
+      }
+    ]
+  },
+  "enterprise": {
+    "eyebrow": "CUSTOM ENTERPRISE DELIVERY",
+    "title": "Turn your team’s most repetitive busywork into software that runs smoothly.",
+    "subtitle": "No hype decks and no rigid templates. Backed by 8 years and 150+ shipped projects & modules, I deliver private systems tailored to the exact document, table, or reconciliation bottlenecks slowing your team down.",
+    "pillars": [
+      {
+        "id": "kb",
+        "icon": "📚",
+        "title": "Private Knowledge Base (Instant Answers with Page Citations)",
+        "summary": "When reports, policies, and contracts pile up, generic search tools hallucinate or cite last year’s files. I index both prose and charts, rank by freshness and source authority, and attach exact page citations to every answer.",
+        "outcome": "Data stays on your own infrastructure, cutting 4 people’s manual lookup work down to 1 reviewer.",
+        "metric": "Verifiable Page Citations · Private Hosting",
+        "serviceHref": "/en/services/enterprise-rag/",
+        "serviceLabel": "Explore Knowledge Base Delivery"
+      },
+      {
+        "id": "doc",
+        "icon": "📄",
+        "title": "Accurate Complex PDF & Scanned Table Extraction",
+        "summary": "Skewed scans, heavy watermarks, red stamps, and borderless multi-page financial tables break ordinary tools. My pipeline maps true character positions and runs automatic math balance checks so off-by-one errors get caught before export.",
+        "outcome": "Eliminate 90% of manual re-typing on annual reports, bank statements, and scanned contracts.",
+        "metric": "Auto Math Audit · Zero Silent Errors",
+        "serviceHref": "/en/services/document-intelligence/",
+        "serviceLabel": "Explore PDF Table Extraction"
+      },
+      {
+        "id": "auto",
+        "icon": "⚡",
+        "title": "24/7 Automated Office & Reconciliation Systems",
+        "summary": "Collecting inbox attachments, matching multi-store payments, redlining contract revisions, and flagging overdue milestones—built right into Lark, WeCom, or a clean lightweight dashboard that runs round the clock.",
+        "outcome": "Automation handles 95% of routine checks while routing money or edge cases to one-click human review.",
+        "metric": "Fits Existing Habits · Full Audit Trail",
+        "serviceHref": "/en/services/ai-automation-consultant/",
+        "serviceLabel": "Explore Workflow Automation"
+      }
+    ],
+    "processBar": {
+      "label": "Simple 3-Step Start",
+      "steps": [
+        "Share 1 redacted real sample",
+        "Free 15-min call to align on root cause & scope",
+        "Verify on your real files before full handoff"
+      ],
+      "ctaLabel": "Bring a Sample & Chat",
+      "intentId": "enterprise"
+    },
+    "labsHeader": {
+      "eyebrow": "INTERACTIVE PROOF · TRY IT LIVE",
+      "title": "Don’t just take my word for it — test the real delivery logic yourself",
+      "subtitle": "These 4 browser-based interactive labs are anonymized from real enterprise systems (no sign-in required). Click around to see how bad citations, shifted columns, and mismatched receipts get caught.",
+      "expandLabel": "Open 4 Interactive Proof Labs",
+      "collapseLabel": "Hide Interactive Proof Labs"
+    }
+  },
+  "partner": {
+    "eyebrow": "CO-BUILD · SEEKING COMPLEMENTARY PARTNERS",
+    "title": "You bring traffic & distribution. I ship the full stack.",
+    "story": "I’ve spent 8 years learning how to turn complex business logic into reliable, polished software—and I respect that traffic and distribution are their own craft. Instead of grinding from zero on marketing alone, I’d rather partner with someone strong in audience, channels, overseas reach, or a validated business angle so both sides focus on what they do best.",
+    "iBring": {
+      "title": "What I Bring · Full-Stack Execution",
+      "items": [
+        "Clean product scoping, intuitive user flows, and minimalist UI craft",
+        "Stack-agnostic builds across Mac apps, commercial websites, and custom AI",
+        "Production-grade launches ready for real paying users—never fragile demos",
+        "Ongoing maintenance, reliability guardrails, and rapid market-driven iteration"
+      ]
+    },
+    "youBring": {
+      "title": "What You Bring · Traffic, Channels & Market",
+      "items": [
+        "An active audience, content engine, or repeatable user acquisition channel",
+        "Or domain reach across B2B export, enterprise buyers, or overseas markets",
+        "Or a proven business idea with real paying demand waiting on execution",
+        "Straightforward communication and a long-term mindset on product quality"
+      ]
+    },
+    "modes": [
+      {
+        "id": "revshare",
+        "title": "Co-Market Live Products",
+        "desc": "Glide, CrossLeads, and File2QBO are already live—partner on distribution and revenue share."
+      },
+      {
+        "id": "cobuild",
+        "title": "0→1 Joint Product Build",
+        "desc": "You bring a validated niche problem and channel; I ship the commercial product fast."
+      },
+      {
+        "id": "incubate",
+        "title": "Productize Industry Reach",
+        "desc": "Turn your domain know-how and client network into scalable, repeatable software."
+      }
+    ],
+    "cta": {
+      "label": "I Have Traffic, Channels, or an Idea — Let’s Talk",
+      "intentId": "partner"
+    }
   },
   "featured": {
-    "title": "Production Cases",
-    "subtitle": "Engineering breakthroughs that unlock clear commercial FTE replacement ledgers",
+    "title": "Selected Delivery Cases",
+    "subtitle": "Anonymized from real production engagements—turning repetitive manual work into verifiable software",
     "items": [
       {
         "id": "fastapi_celery_kb",
-        "title": "Massive Research Reports, yet Knowledge Base Hallucinates",
-        "subtitle": "Financial Document RAG · Authority Rerank · $75K/Yr Labor Saved",
-        "description": "Mid-sized research team: 4 junior analysts spent days manually segmenting reports with an 8% error rate. Our private Rerank pipeline reduced manual review to 1 person with 99% accuracy, saving $55K+ net annually.",
+        "title": "Massive Reports, Yet Internal Search Cites the Wrong Passage",
+        "subtitle": "Private Knowledge Base · Freshness & Source Ranking · 4 Reviewers → 1",
+        "description": "A mid-sized research team had 4 junior analysts manually reading and logging reports daily with an ~8% error rate. After launching a privately hosted search engine with source-page citations, 1 reviewer reaches 99% precision.",
         "tags": [
-          "RAG",
-          "Chunking",
-          "Rerank",
-          "Celery"
+          "Private Search",
+          "Page Citations",
+          "Source Ranking",
+          "Self-Hosted"
         ],
         "icon": "📚",
         "accent": "#b49bc8",
         "status": "production",
         "highlights": [
-          "Custom dual-column PDF segmentation eliminating layout breakage & table shifts",
-          "Time-weighted + institutional authority Rerank gateway pushing recall to 91.4%",
-          "Private Docker Compose turnkey image, reducing P95 latency to <320ms"
+          "Dual-column report parsing that preserves reading order and prevents broken tables",
+          "Ranks primary research above outdated second-hand digests by cutoff date and authority",
+          "Self-hosted privately inside the firm’s network with fast responses and exact page citations"
         ]
       },
       {
         "id": "doc_intelligence",
-        "title": "Scanned PDFs & Wild Layouts Dragging RAG into a Quagmire",
-        "subtitle": "Coordinate Inversion · Smart De-Watermarking · Zero OCR Drift",
-        "description": "The lethal flaw in enterprise AI: 90% of RAG failures stem from missing layout coordinates in pre-ingestion, not weak LLMs. Coordinate inversion fixes tables without expensive LLM token traps.",
+        "title": "Scanned PDFs & Watermarked Tables Stalling Downstream Work",
+        "subtitle": "Coordinate Alignment · Watermark Cleanup · Automatic Math Audits",
+        "description": "Most document automation breaks not because characters are unreadable, but because columns drift and totals fail to sum. Preserving source coordinates plus math verification eliminates 90% of manual rework.",
         "tags": [
-          "PDF",
-          "OCR",
-          "Layout",
-          "Structured"
+          "Scanned Tables",
+          "Watermark Cleanup",
+          "Coordinate Fit",
+          "Math Audits"
         ],
         "icon": "📄",
         "accent": "#6366f1",
         "status": "production",
         "highlights": [
-          "Raw coordinate extraction + multi-level fallback table reconstruction to Markdown",
-          "Rule-based image de-watermarking middleware elevating downstream vector clarity",
-          "50-doc benchmark dataset sealed for objective 95% pass rate sign-off"
+          "Reconstructs tables and multi-level outlines from true page coordinates into clean structured files",
+          "Cleans stamps and heavy background watermarks before extracting financial figures",
+          "Validated against 50 real hard files with automatic red-flagging whenever totals don’t balance"
         ]
       },
       {
         "id": "group_management_bot",
-        "title": "Scaling Community Transactions Beyond Manual Human Capacity",
-        "subtitle": "Commercial Bot · Escrow Reconciliation · 24/7 Risk Control",
-        "description": "High-volume commercial groups and cross-border businesses leak cash when audited manually. We ship state-machine accounting, escrow automation, and anti-fraud tripwires.",
+        "title": "Scaling Payment Checks & Ops Beyond Manual Human Capacity",
+        "subtitle": "Automated Reconciliation · Auditable Tickets · 24/7 Reliability",
+        "description": "High-volume commercial communities and multi-store teams lose hours and miss errors when reconciling receipts by hand. One unified workflow tracks orders, flags missing proofs, and escalates exceptions cleanly.",
         "tags": [
-          "Bot",
-          "Risk",
-          "Escrow",
-          "Redis"
+          "Reconciliation",
+          "Risk Alerts",
+          "Review Queue",
+          "Async Queue"
         ],
         "icon": "🤖",
         "accent": "#1db954",
         "status": "production",
         "highlights": [
-          "One system handles ledger entries, payment checks and support tickets. Longer checks run in a background queue using FastAPI, Redis and Celery.",
-          "Each escrow transaction has an audit trail. If a balance looks unusual, the system alerts the team so they can trace what happened.",
-          "Zero human reconciliation errors across high-volume active communities"
+          "One unified system handles ledger entries, payment checks, and support tickets via reliable background queues",
+          "Every order and review attempt keeps a full audit trail; missing or mismatched receipts trigger instant alerts",
+          "Supports high-activity business operations 24/7 without manual copy-paste reconciliation mistakes"
         ]
       }
     ]
   },
   "experience": {
-    "title": "Track record",
-    "subtitle": "Production delivery paths — not a demo gallery",
+    "title": "8-Year Track Record",
+    "subtitle": "From senior full-stack engineering to a Shanghai one-person company shipping real software",
     "items": [
       {
-        "period": "2024 — Present",
-        "title": "Enterprise AI architecture and delivery",
-        "description": "Led agents, complex RAG, and multimodal apps from POC to HA production — with eval, observability, rollback, and handoff, not just demos.",
+        "period": "2025 — Present",
+        "title": "Shanghai One-Person Company (OPC) · Live Products & Co-Build",
+        "description": "Independently built and operate Glide (native Mac app), CrossLeads (global export buyer finder), and File2QBO (bank statement converter), while shipping custom enterprise AI systems and partnering with distribution leads.",
         "tags": [
-          "Agents",
-          "RAG",
-          "FastAPI",
-          "Observability"
+          "One-Person Company",
+          "Own Products",
+          "Full-Stack",
+          "Co-Build"
         ]
       },
       {
-        "period": "2022 — 2024",
-        "title": "Document intelligence and unstructured data",
-        "description": "Built million-scale finance document pipelines — complex layouts, OCR, chunking — so retrieval rests on correct parsing.",
+        "period": "2023 — 2025",
+        "title": "Private Knowledge Bases & Document Intelligence Delivery",
+        "description": "Shipped private retrieval and scanned-document extraction systems for research, policy, and finance teams—solving shifted tables, stale citations, and on-premise deployment.",
         "tags": [
-          "PDF",
-          "OCR",
-          "ETL"
+          "Private Search",
+          "Table Extraction",
+          "Document Parsing"
         ]
       },
       {
-        "period": "2020 — Present",
-        "title": "High-concurrency IM bots and backend",
-        "description": "Designed commercial community bots and ops hubs; async frameworks and queues protect trading and support stability.",
+        "period": "2020 — 2023",
+        "title": "High-Concurrency Bots, Reconciliation & Team Automation",
+        "description": "Architected commercial community hubs, escrow reconciliation systems, and Lark/WeCom automation pipelines with reliable queues and auditable exception workflows.",
         "tags": [
-          "Bot",
-          "Feishu API",
-          "Redis"
+          "Reconciliation",
+          "Lark / WeCom",
+          "Async Backend"
         ]
       },
       {
-        "period": "Ongoing",
-        "title": "MCP and Agent engineering",
-        "description": "Embed tool orchestration, code-act, and Text2SQL into auditable, reproducible flows — Agents that ship, not just demo.",
+        "period": "2018 — 2020",
+        "title": "Cross-Platform Full-Stack Engineering Foundation",
+        "description": "Built backend services, web frontends, and data pipelines—forging the stack-agnostic end-to-end execution behind my desktop, web, and AI products today.",
         "tags": [
-          "MCP",
-          "Agent",
-          "Text2SQL"
+          "Full-Stack",
+          "Data Systems",
+          "Architecture"
         ]
       }
     ]
   },
   "skills": {
-    "title": "Core capabilities",
-    "motto": "Not just model wiring — <strong>shipping AI that belongs in production</strong>: observable, rollback-ready, maintainable.",
+    "title": "Cross-Stack Capabilities",
+    "motto": "Never boxed into a single stack — <strong>turning complex business logic into calm, reliable software</strong> you can actually run.",
     "items": [
       {
-        "title": "AI application engineering",
-        "description": "Full RAG path / Agents in prod / LLM services / Multi-Agent / MCP toolchains",
+        "title": "Desktop & Commercial Full-Stack Web",
+        "description": "Native Swift Mac utilities plus modern commercial websites and global checkout flows with minimalist polish",
         "tags": [
-          "RAG",
-          "Agent",
-          "MCP",
-          "Eval"
+          "Native macOS",
+          "Full-Stack Web",
+          "Global Launch"
         ],
         "icon": "🤖"
       },
       {
-        "title": "Domain text and knowledge bases",
-        "description": "Report/filing chunking and vectors, recall rerank, chart recall, tagging, Q&A gateways",
+        "title": "Private Knowledge Bases & Verifiable Search",
+        "description": "Smart chunking of reports & contracts, joint text-and-chart search, authority ranking, and exact page citations",
         "tags": [
-          "Vectors",
-          "Rerank",
-          "Reports"
+          "Private Search",
+          "Chart Search",
+          "Page Citations"
         ],
         "icon": "📊"
       },
       {
-        "title": "Document intelligence",
-        "description": "PDF parsing / OCR-VL / watermark cleanup / tables / TOC / structured extract",
+        "title": "Complex PDF & Scanned Table Recovery",
+        "description": "Watermark & stamp cleanup, exact coordinate alignment, multi-page table stitching, and automatic math audits",
         "tags": [
-          "PDF",
-          "OCR",
-          "Pipeline"
+          "Scanned Tables",
+          "Watermark Cleanup",
+          "Math Audits"
         ],
         "icon": "📄"
       },
       {
-        "title": "Platform integration and automation",
-        "description": "IM bots / Feishu / email RPA / Celery scheduling and reconciliation loops",
+        "title": "Lark / WeCom & 24/7 Workflow Automation",
+        "description": "Automated inbox capture, multi-store account reconciliation, two-version contract diffing, and human-in-the-loop alerts",
         "tags": [
-          "Bot",
-          "Feishu",
-          "Celery"
+          "Lark / WeCom",
+          "Reconciliation",
+          "Contract Diff"
         ],
         "icon": "⚡"
       }
@@ -984,142 +1195,140 @@
     "summary": [
       {
         "icon": "🏗️",
-        "text": "Full-Stack"
+        "text": "Cross-Stack"
       },
       {
         "icon": "🧠",
-        "text": "AI Engineering"
+        "text": "Applied AI"
       },
       {
         "icon": "🚀",
-        "text": "Agile Delivery"
+        "text": "End-to-End"
       }
     ]
   },
   "services": {
-    "title": "Ways to work together",
+    "title": "Ways to Work Together",
     "items": [
       {
-        "title": "15-Min Problem Triage & Fit Check",
-        "description": "Align on problem scope and mutual fit. Bring your raw scenario. Direct guidance on whether an audit or build makes sense.",
+        "title": "15-Min Free Scope & Fit Chat",
+        "description": "No slide deck required. Bring one redacted sample or a quick idea and talk straight with Abu to verify fit and spot the real bottleneck.",
         "technologies": [
-          "1-on-1 Call",
-          "Feasibility"
+          "1-on-1 Direct",
+          "Honest Fit Check"
         ],
-        "badge": "Free · Time-boxed",
+        "badge": "Free First Step",
         "icon": "💬"
       },
       {
-        "title": "Production Readiness Audit Package",
-        "description": "Bring your dirtiest 30 documents for a closed-door benchmark test. Receive an architecture sketch, risk radar, and prioritized backlog. 100% credited toward full delivery.",
+        "title": "Real-Sample Feasibility Benchmark",
+        "description": "For underperforming search or messy PDF workflows, test your hardest redacted files first and get a clear root-cause roadmap.",
         "technologies": [
-          "3-5 Days",
-          "Benchmark",
-          "100% Credited"
+          "Real Samples",
+          "Clear Roadmap"
         ],
-        "badge": "$2,000 · High Intent",
+        "badge": "Verify First",
         "icon": "🩺"
       },
       {
-        "title": "Turnkey Engine Delivery",
-        "description": "Abu implements the hardest pre-ingestion & rerank pipelines, shipping a private Docker image. Replaces 3-4 analyst roles with >200% first-year ROI.",
+        "title": "End-to-End Product & System Delivery",
+        "description": "From workflow scoping and clean interface design to private hosting or live checkout, built directly by Abu and handed over cleanly.",
         "technologies": [
-          "2-3 Wk Agile",
-          "Private Docker",
-          "FTE Replacement"
+          "Full-Stack Build",
+          "Private Deploy",
+          "Full Ownership"
         ],
-        "badge": "$18K~$22K · Recommended",
+        "badge": "Full Delivery",
         "icon": "🚀"
       },
       {
-        "title": "Fractional AI Advisory Retainer",
-        "description": "Act as your external fractional CTO. Weekly architecture reviews, design sign-offs, 2-hour emergency escalation, and strict anti-scope-creep defense.",
+        "title": "Traffic × Tech Co-Build & Ongoing Advisory",
+        "description": "You bring distribution, audience, or channels; I handle the full-stack build and evolution. Also open to monthly architecture guidance.",
         "technologies": [
-          "Monthly Advisory",
-          "Escalation",
-          "Code Review"
+          "Revenue Share",
+          "0→1 Co-Build",
+          "Monthly Partner"
         ],
-        "badge": "$2.5K~$3K/Mo · 2 Slots",
+        "badge": "Co-Build",
         "icon": "📚"
       },
       {
-        "title": "Modular Pipeline Delivery",
-        "description": "Fixed-scope modules: PDF coordinate parsing pipeline, temporal authority Rerank, or Bot reconciliation. Sealed 50-doc benchmark acceptance.",
+        "title": "Focused Module Delivery",
+        "description": "Fixed scope for one hard bottleneck: complex table extraction, citation repair, workplace automation, or automated reconciliation.",
         "technologies": [
-          "Parse Pipeline",
-          "Rerank Gateway",
-          "Benchmark Sign-off"
+          "Fixed Scope",
+          "Sample Sign-Off"
         ],
-        "badge": "Priced Modules",
+        "badge": "Clear Scope",
         "icon": "📦"
       }
     ],
     "partners": {
-      "title": "Best-fit partners",
+      "title": "Best-Fit Conversations",
       "types": [
         {
-          "icon": "🏗️",
-          "type": "Tech leads / architects",
-          "description": "Demos look great but will not ship; RAG is inaccurate; pipelines are not observable"
+          "icon": "🚀",
+          "type": "Traffic, Channel & Distribution Partners",
+          "description": "You have audience, outbound channels, or overseas reach and want a reliable full-stack builder to co-create or co-market"
         },
         {
           "icon": "🏢",
-          "type": "Business owners (finance / education / communities)",
-          "description": "Too many docs, expensive labor, broken workflows — need pipelines, KB Q&A, or bot automation"
+          "type": "Founders & Operations Leads",
+          "description": "Manual research lookup, table re-typing, contract checks, or reconciliation are eating team hours—you want software that sticks"
         },
         {
-          "icon": "🚀",
-          "type": "Startup CTOs",
-          "description": "Need speed and stability with someone who can own the hard modules"
+          "icon": "🏗️",
+          "type": "Tech Leads & Startup Founders",
+          "description": "Need a senior builder to own a tough parsing, private search, or automation module without agency overhead"
         }
       ],
-      "note": "No pure pitch-deck theater, no free proof-of-concept tests. Prefer <strong>sending your 30 dirty sample docs</strong>, then booking an audit."
+      "note": "No long brief needed—share one redacted sample or a quick note on your idea, and we’ll align on fit and scope in 15 minutes."
     }
   },
   "projects": {
-    "title": "Independent software",
-    "subtitle": "Native macOS workspace control and global B2B buyer intelligence, live from my studio.",
+    "title": "Flagship Self-Built Software",
+    "subtitle": "Two live commercial products I built from scratch—try them interactively here or visit their official sites.",
     "status": "production",
     "items": [
       {
         "id": "glide_ai",
-        "name": "Glide",
+        "name": "Glide 妙划",
         "icon": "🚀",
         "accent": "#6366f1",
         "url": "https://www.glidemac.com/",
         "repo": "wgestures_abu",
-        "platform": "macOS 13+ · Swift 6",
-        "badge": "Native macOS · v1.1.45",
-        "title": "4-in-1 mouse gestures, smooth scroll & window snapping for Mac",
-        "description": "Combines 8-way mouse gestures, independent wheel inversion with 120Hz smooth scrolling, 21 layouts to snap windows plus Option-drag/resize, and a zero-Screen-Recording switcher in 25 MB RAM — core free forever.",
+        "platform": "Native macOS App · Apple Notarized",
+        "badge": "Live · Free Core Forever",
+        "title": "Mouse gestures, smooth reverse scroll & window snapping for Mac",
+        "description": "One lightweight native Mac utility replacing four conflicting background tools and bloated drivers. Unifies 8-way mouse gestures, independent smooth reverse scrolling, 21 window snaps, driverless side buttons, and privacy-first window switching. Includes 14 active-day free trial (idle days never count), free core forever, and one-time Pro unlock.",
         "tags": [
-          "Native Swift 6",
+          "Lightweight Native Mac App",
+          "Apple Notarized",
           "8-Way Mouse Gestures",
           "21 Window Snaps",
-          "120Hz Wheel & Inversion",
-          "Option Drag & Resize",
-          "Zero-Permission Switcher"
+          "14 Active-Day Free Trial",
+          "Free Core · One-Time Pro"
         ],
-        "cta": "Visit Glide",
+        "cta": "Visit Glide Website",
         "cover": "assets/img/glide-gesture.webp"
       },
       {
         "id": "crossleads_soumaijia",
-        "name": "CrossLeads (SouMaiJia)",
+        "name": "CrossLeads · 搜买家",
         "icon": "🌐",
         "accent": "#0ea5e9",
         "url": "https://app.soumaijia.cn/",
         "repo": "freight-ai-agent",
-        "platform": "Web SaaS · B2B Trade",
-        "badge": "Commercial SaaS · Live",
-        "title": "Match global buyers and decision-makers from customs trade data",
-        "description": "Find active overseas buyers in customs bills of lading and public trade data, verify key decision-makers into your prospect pool, and follow up with multilingual outreach and side-by-side translated replies.",
+        "platform": "B2B Export Lead Platform · Live",
+        "badge": "Commercial Export Tool · Live",
+        "title": "Find real overseas buyers from customs records and follow up bilingually",
+        "description": "An end-to-end export lead platform built for factories and trade teams: search global customs bills of lading and public trade data to match active overseas buyers, verify key decision-makers into a shared prospect pool, and follow up with multilingual outreach and side-by-side bilingual replies.",
         "tags": [
-          "B2B Export SaaS",
-          "Customs & Public Trade Data",
-          "Decision-Maker Discovery",
+          "Global Customs Buyer Search",
+          "Verified Decision-Makers",
+          "Shared Prospect Pool",
           "Multilingual Outreach",
-          "Side-by-Side Reply Desk"
+          "Bilingual Reply Desk"
         ],
         "cta": "Open CrossLeads",
         "cover": "assets/img/crossleads-globe.webp"
@@ -1127,86 +1336,142 @@
     ],
     "innovation": {
       "icon": "💡",
-      "title": "Technical Philosophy",
-      "text": "AI value is production — observable, rollback-ready, maintainable. I do not sell concepts; I deliver systems that actually run in the business."
+      "title": "Engineering Philosophy",
+      "text": "Good software removes daily friction and holds up in real business use. I skip buzzwords and ship clean, maintainable systems that earn trust every day."
     }
   },
   "contact": {
-    "title": "Let's Talk",
+    "eyebrow": "START A CONVERSATION",
+    "title": "No pitch deck needed — just say hello",
+    "subtitle": "Whether you want to explore a traffic × tech co-build, scope a custom enterprise tool, or share feedback on my products, pick a topic below or copy a quick opener.",
+    "availabilityText": "Shanghai · Usually replies within 2–4 hrs on weekdays",
+    "intents": [
+      {
+        "id": "partner",
+        "icon": "🤝",
+        "label": "Traffic × Tech Co-Build",
+        "subject": "Traffic × Tech Partnership",
+        "icebreaker": "Hi Abu, I saw your co-build invitation. I work on [your channel / niche] with access to [audience / market], and would love to explore co-building or co-marketing a product together.",
+        "placeholder": "Tell me about your audience, distribution channel, validated niche idea, or which live product you’d like to co-market…"
+      },
+      {
+        "id": "enterprise",
+        "icon": "🏢",
+        "label": "Custom Enterprise AI",
+        "subject": "Custom Knowledge Base / PDF Tables / Workflow Automation",
+        "icebreaker": "Hi Abu, our team wants to automate a repetitive workflow around [document search / PDF tables / reconciliation / team ops]. Happy to share a redacted sample to check fit.",
+        "placeholder": "Describe the workflow taking too much manual time, rough file volume, and what a useful outcome looks like…"
+      },
+      {
+        "id": "products",
+        "icon": "🧰",
+        "label": "Product Feedback & Support",
+        "subject": "Glide / CrossLeads / File2QBO Question",
+        "icebreaker": "Hi Abu, I’m trying [Glide / CrossLeads / File2QBO] and wanted to share feedback or ask a quick question:",
+        "placeholder": "Let me know which product you’re using (Glide, CrossLeads, File2QBO, or NeatClip) and how I can help…"
+      },
+      {
+        "id": "chat",
+        "icon": "☕",
+        "label": "OPC Peer Chat",
+        "subject": "Solo Founder / OPC Hello",
+        "icebreaker": "Hi Abu, I’m also building as a solo founder / indie maker and enjoyed your homepage—would love to connect!",
+        "placeholder": "Tell me what you’re building or just say hello…"
+      }
+    ],
+    "quickCopy": {
+      "title": "Not sure how to start? Copy a quick opener",
+      "subtitle": "Pick a topic above to tailor the note, then paste it into an email or the form below.",
+      "copyLabel": "Copy Opener",
+      "copiedLabel": "Opener Copied ✓",
+      "emailLabel": "Public Email",
+      "email": "support@mail.glidemac.com",
+      "emailCopyLabel": "Copy Email",
+      "emailCopiedLabel": "Email Copied ✓"
+    },
+    "trustStrip": [
+      "Direct with the builder · Zero agency handoffs",
+      "Start from one real sample · Clear scope first",
+      "Clean, maintainable handoff you fully own"
+    ],
     "intro": {
       "icon": "✨",
-      "title": "Tell me one task you want to simplify",
-      "description": "No technical brief needed. Tell me who does the task, how it works today, and what takes the most time."
+      "title": "Tell me one thing you want built or simplified",
+      "description": "No technical brief needed. Share who does the task, what slows you down, or the traffic/idea you want to co-build."
     },
     "methods": [],
     "availability": {
       "icon": "⏰",
       "title": "Response Time",
       "responseTime": "2–4 hours",
-      "timezone": "UTC+8 (Beijing)",
+      "timezone": "UTC+8 (Shanghai)",
       "labels": {
         "usuallyWithin": "Weekdays usually within",
         "response": "",
-        "timezoneLabel": "Timezone"
+        "timezoneLabel": "Base & Timezone"
       }
     },
     "collaboration": {
       "icon": "🤝",
-      "title": "Collaboration",
+      "title": "Easy ways to start",
       "types": [
         {
-          "icon": "📄",
-          "text": "Review a sample"
+          "icon": "🩺",
+          "text": "Review 1 sample"
+        },
+        {
+          "icon": "🚀",
+          "text": "Try a live product"
         },
         {
           "icon": "📦",
-          "text": "Try one tool"
+          "text": "Build one clear step"
         },
         {
-          "icon": "🤝",
-          "text": "Agree on scope"
+          "icon": "📚",
+          "text": "Traffic × Tech Co-Build"
         }
       ]
     },
     "footer": {
       "highlights": [
-        "Engineering first",
-        "Zero free POCs",
-        "Benchmark sign-off"
+        "Direct with the builder · Zero agency handoffs",
+        "Start from one real sample · Clear scope first",
+        "Clean, maintainable handoff you fully own"
       ]
     },
     "support": {
       "badge": "Verified Creator",
       "title": "Buy Abu a Coffee",
-      "text": "If you enjoy my open tools or practical notes, feel free to sponsor my work on Afdian to keep new projects coming.",
+      "text": "If Glide, my free utilities, or my practical notes helped you, feel free to sponsor my indie builds on Afdian.",
       "platform": "Afdian",
       "url": "https://afdian.com/a/abuai"
     },
     "form": {
-      "title": "Have a similar problem? Let’s talk.",
-      "subtitle": "Bring a specific task and we can see whether an existing tool can help.",
+      "title": "Got an idea or bottleneck? Send a quick note",
+      "subtitle": "Goes straight to me—usually reply within 2–4 hours on weekdays.",
       "fields": {
         "name": {
-          "label": "Your name & title",
-          "placeholder": "What should I call you? (e.g. Alex / Tech Lead)"
+          "label": "Your name",
+          "placeholder": "What should I call you?"
         },
         "contact": {
-          "label": "Contact",
-          "placeholder": "WeChat / Email / Telegram"
+          "label": "How to reach you",
+          "placeholder": "Email / WeChat / Telegram"
         },
         "topic": {
-          "label": "Task to simplify",
-          "placeholder": "Collect reports, sort news, or avoid duplicate data entry"
+          "label": "What you want to chat about",
+          "placeholder": "Co-Build / PDF Tables / Private Search / Product Feedback"
         },
         "message": {
-          "label": "How it works today",
-          "placeholder": "Who does it? How many items each day? What takes the most time? What result would help?"
+          "label": "How it works today or what you have in mind",
+          "placeholder": "A few simple lines: who does it, where it gets stuck, or what you’d like to build together…"
         }
       },
-      "submit": "Send this request",
+      "submit": "Send to Abu",
       "submitting": "Sending…",
-      "success": "Got it! I will reply soon with a preliminary feasibility assessment",
-      "error": "Send failed — retry later or reach me directly"
+      "success": "Got it! I’ll read this personally and reply soon.",
+      "error": "Something went wrong—please retry or email support@mail.glidemac.com"
     }
   },
   "businessFlows": {
@@ -1714,11 +1979,11 @@
               },
               {
                 "id": "smart_clipboard",
-                "title": "AI-Enhanced Smart Clipboard",
-                "how": "Rust-based desktop tool that listens and reshapes clipboard content with LLMs in real time, bridging workflows",
+                "title": "NeatClip 妙贴 · Native Mac Clipboard",
+                "how": "Local-first native Swift macOS clipboard utility with instant full-screen recall, fast search, and offline secret scrubbing",
                 "tags": [
-                  "Tauri",
-                  "Rust"
+                  "Swift",
+                  "macOS"
                 ],
                 "icon": "📋",
                 "accent": "#818cf8"
