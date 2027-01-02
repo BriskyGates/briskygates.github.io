@@ -1619,6 +1619,28 @@ body.site-body:has(.studio-homepage) { overflow-x: clip; background: #fafaf9; co
     }
 }
 
+/* Avoid mid-clause CJK line-breaks from text-wrap: balance on desktop */
+html[lang^="zh"] .studio-homepage .studio-feature .hero-title,
+html[lang^="zh"] .studio-homepage .section-head h2 {
+    text-wrap: auto;
+    line-break: strict;
+}
+@media (min-width: 960px) {
+    html[lang^="zh"] .studio-homepage .studio-feature-intro {
+        max-width: 960px;
+    }
+    html[lang^="zh"] .studio-homepage .studio-feature .hero-title {
+        max-width: none;
+        font-size: clamp(2.1rem, 3.65vw, 3.35rem);
+    }
+    html[lang^="zh"] .studio-homepage .section-head {
+        max-width: 900px;
+    }
+    html[lang^="zh"] .studio-homepage .section-head h2 {
+        font-size: clamp(1.72rem, 2.55vw, 2.35rem);
+    }
+}
+
 /* ── Responsive Tablet & Mobile Breakpoints ── */
 @media (max-width: 1024px) {
     .studio-homepage .more-products-grid {

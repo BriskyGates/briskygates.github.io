@@ -596,6 +596,10 @@ function renderWithVue(config) {
                     if (node.tagName === 'DETAILS') node.open = true;
                     node = node.parentElement;
                 }
+                if (target.id === 'case-studies' || target.closest('#case-studies')) {
+                    const toggle = document.querySelector('#case-studies [data-case-toggle][aria-expanded="false"]');
+                    if (toggle) toggle.click();
+                }
                 const top = target.getBoundingClientRect().top + window.scrollY - this.getScrollOffset();
                 window.scrollTo({ top: Math.max(0, top), behavior });
             },

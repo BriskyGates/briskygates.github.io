@@ -11,6 +11,7 @@ const control = (lab, name) => lab.locator(`[data-case-change="${name}"]`);
 
 async function openCase(page, lang, kind) {
     await page.goto(`/?lang=${lang}#case-studies`);
+    await expect(page.locator('#case-studies [data-case-toggle]')).toHaveAttribute('aria-expanded', 'true');
     await expect(link(page, 'report')).toHaveAttribute('aria-current', 'true');
     await link(page, kind).press('Enter');
     const lab = entry(page, kind);
@@ -18,6 +19,28 @@ async function openCase(page, lang, kind) {
     await expect(link(page, kind)).toHaveAttribute('aria-current', 'true');
     return lab;
 }
+
+test('320px default load keeps interactive labs collapsed until toggled or tab-clicked', async ({ page }) => {
+    await page.goto('/');
+    const toggle = page.locator('#case-studies [data-case-toggle]');
+    const entries = page.locator('#casebook-entries');
+    await expect(toggle).toHaveAttribute('aria-expanded', 'false');
+    await expect(entries).toBeHidden();
+
+    // Clicking toggle opens and closes cleanly
+    await toggle.click();
+    await expect(toggle).toHaveAttribute('aria-expanded', 'true');
+    await expect(entries).toBeVisible();
+    await toggle.click();
+    await expect(toggle).toHaveAttribute('aria-expanded', 'false');
+    await expect(entries).toBeHidden();
+
+    // Clicking any lab pill directly opens that lab
+    await link(page, 'scan').click();
+    await expect(toggle).toHaveAttribute('aria-expanded', 'true');
+    await expect(entry(page, 'scan')).toBeVisible();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+});
 
 for (const [lang, config] of [['zh', zh], ['en', en]]) {
     const examples = config.ui.studio.casebook.examples;

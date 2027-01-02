@@ -22,6 +22,8 @@ async function expandAllDetails(page) {
         document.querySelectorAll('details').forEach(details => {
             details.open = true;
         });
+        const labsToggle = document.querySelector('#case-studies [data-case-toggle][aria-expanded="false"]');
+        if (labsToggle) labsToggle.click();
         document.querySelectorAll('.motion-reveal').forEach(el => {
             el.classList.add('is-revealed');
         });

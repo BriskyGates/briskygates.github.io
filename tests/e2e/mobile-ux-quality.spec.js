@@ -248,6 +248,7 @@ test.describe('Mobile UX Quality Matrix (320 / 375 / 390 x 6 languages)', () => 
                             { selector: '.enterprise-process-cta', requireWidth: true },
                             { selector: '.partner-cta-btn', requireWidth: true },
                             { selector: '.work-link', requireWidth: true },
+                            { selector: '.casebook-toggle-btn', requireWidth: true },
                             { selector: '.casebook-index a', requireWidth: true },
                             { selector: '.casebook article:not([hidden]) .case-jumps button', requireWidth: true },
                             { selector: '.casebook article:not([hidden]) .lab-reset', requireWidth: true },
@@ -475,6 +476,8 @@ test.describe('Mobile UX Quality Matrix (320 / 375 / 390 x 6 languages)', () => 
                     if (vp.width >= 375) {
                         await page.evaluate(() => {
                             document.querySelectorAll('details').forEach(d => { d.open = true; });
+                            const labsToggle = document.querySelector('#case-studies [data-case-toggle][aria-expanded="false"]');
+                            if (labsToggle) labsToggle.click();
                         });
                         const contrastViolations = await collectContrastViolations(page);
                         expect(contrastViolations, `${vp.name} ${route.name} WCAG AA contrast`).toEqual([]);

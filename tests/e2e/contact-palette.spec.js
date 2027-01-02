@@ -18,6 +18,10 @@ async function expectFlatSurface(control) {
 test('contact actions share the case palette and have visible keyboard focus', async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'no-preference' });
     await page.goto('/');
+    const toggle = page.locator('#case-studies [data-case-toggle]');
+    if ((await toggle.getAttribute('aria-expanded')) === 'false') {
+        await toggle.click();
+    }
     const primary = page.locator('#case-studies [data-case-kind="report"] [data-case-action="cite"]');
     const submit = page.locator('#contact form button[type="submit"]');
     const support = page.locator('#contact a.btn-support-link');

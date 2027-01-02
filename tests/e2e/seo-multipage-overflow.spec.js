@@ -2,6 +2,8 @@
 
 const { test, expect } = require('@playwright/test');
 const seoPagesData = require('../../assets/data/seoPages.json');
+const enConfig = require('../../assets/data/homeConfig.en.json');
+const expectedEnHero = enConfig.hero?.title || enConfig.profile.heroTitle;
 
 const ALL_SEO_TOPIC_ROUTES = seoPagesData.groups.flatMap(group => [
     { name: `${group.id} (zh)`, path: group.zh.path, lang: 'zh-CN', altPath: group.en.path },
@@ -14,10 +16,16 @@ test.describe('独立多语言主页 (/en/, /zh-hant/) 静态化与运行时验�
         const response = await page.goto('/en/');
         expect(response.status()).toBe(200);
 
-        await page.waitForFunction(() => {
+        await page.waitForFunction((expected) => {
             const title = document.querySelector('.hero-title');
-            return title && /software/i.test(title.textContent || '');
-        });
+            const langBtn = document.querySelector('.lang-dropdown .lang-btn');
+            return Boolean(
+                title &&
+                (title.textContent || '').includes(expected) &&
+                langBtn &&
+                (langBtn.textContent || '').includes('English')
+            );
+        }, expectedEnHero);
 
         await expect(page.locator('html')).toHaveAttribute('lang', 'en');
         await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', /\/en\/$/);
